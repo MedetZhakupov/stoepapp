@@ -50,15 +50,31 @@ struct MapControls: View {
                 .accessibilityLabel(Text("Close layers"))
             }
             ForEach(MapDataLayer.allCases) { layer in
-                Toggle(isOn: binding(for: layer)) {
-                    Label(layer.title, systemImage: layer.systemImage)
+                if layer.opensExplorer {
+                    Button {
+                        guard subscriptions.isPro else {
+                            requestPaywall()
+                            return
+                        }
+                        withAnimation { showsLayers = false }
+                        map.openExplorer(for: layer)
+                    } label: {
+                        Label(layer.title, systemImage: layer.systemImage)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.vertical, 6)
+                } else {
+                    Toggle(isOn: binding(for: layer)) {
+                        Label(layer.title, systemImage: layer.systemImage)
+                    }
+                    .toggleStyle(.button)
+                    .buttonStyle(.plain)
+                    .padding(.vertical, 6)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .foregroundStyle(map.activeLayers.contains(layer) ? Color.accentColor : .primary)
+                    .accessibilityValue(Text(map.activeLayers.contains(layer) ? "On" : "Off"))
                 }
-                .toggleStyle(.button)
-                .buttonStyle(.plain)
-                .padding(.vertical, 6)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .foregroundStyle(map.activeLayers.contains(layer) ? Color.accentColor : .primary)
-                .accessibilityValue(Text(map.activeLayers.contains(layer) ? "On" : "Off"))
             }
         }
         .padding(14)

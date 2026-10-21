@@ -38,7 +38,17 @@ struct MapboxMapView: View {
                 }
 
                 ForEvery(Array(state.activeLayers), id: \.self) { layer in
-                    if let tileset = MapLayerCatalog.tilesets[layer] {
+                    if layer == .noise, let tiles = MapLayerCatalog.noiseTiles[state.noiseTimeOfDay] {
+                        let sourceId = "src-noise-\(state.noiseTimeOfDay.rawValue)"
+                        let noiseSource: RasterSource = {
+                            var source = RasterSource(id: sourceId).tiles(tiles)
+                            source.tileSize = 256
+                            return source
+                        }()
+                        noiseSource
+                        RasterLayer(id: "lyr-\(sourceId)", source: sourceId)
+                            .rasterOpacity(0.7)
+                    } else if let tileset = MapLayerCatalog.tilesets[layer] {
                         RasterSource(id: "src-\(layer.rawValue)").url(tileset)
                         RasterLayer(id: "lyr-\(layer.rawValue)", source: "src-\(layer.rawValue)")
                             .rasterOpacity(0.6)

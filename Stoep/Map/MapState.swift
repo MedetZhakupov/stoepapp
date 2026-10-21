@@ -47,7 +47,7 @@ struct MapArea: Identifiable {
 }
 
 enum MapDataLayer: String, CaseIterable, Identifiable {
-    case liveability, flood, noise, nearby
+    case liveability, flood, noise, sunlight, nearby
 
     var id: String { rawValue }
 
@@ -56,6 +56,7 @@ enum MapDataLayer: String, CaseIterable, Identifiable {
         case .liveability: "Liveability"
         case .flood: "Flood risk"
         case .noise: "Noise"
+        case .sunlight: "Sunlight"
         case .nearby: "Nearby places"
         }
     }
@@ -65,7 +66,30 @@ enum MapDataLayer: String, CaseIterable, Identifiable {
         case .liveability: "heart.text.square"
         case .flood: "water.waves"
         case .noise: "speaker.wave.3"
+        case .sunlight: "sun.max"
         case .nearby: "mappin.and.ellipse"
+        }
+    }
+
+    /// Flood, noise and sunlight open a dedicated bottom sheet with a chart instead of a plain toggle.
+    var opensExplorer: Bool {
+        switch self {
+        case .flood, .noise, .sunlight: true
+        case .liveability, .nearby: false
+        }
+    }
+}
+
+/// Which time-of-day variant of the noise overlay (and its RIVM tile source) is shown.
+enum NoiseTimeOfDay: String, CaseIterable, Identifiable {
+    case day, night
+
+    var id: String { rawValue }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .day: "All day"
+        case .night: "Night"
         }
     }
 }
@@ -84,6 +108,10 @@ final class MapState {
     var pins: [MapPin] = []
     var areas: [MapArea] = []
     var activeLayers: Set<MapDataLayer> = []
+    /// The layer shown in the layer explorer sheet, if it's open.
+    var focusedLayer: MapDataLayer?
+    var isLayerExplorerPresented = false
+    var noiseTimeOfDay: NoiseTimeOfDay = .day
     var is3D = true
     /// Points at the bottom covered by UI (e.g. the report sheet). The camera centres in the area above it.
     var bottomInset: CGFloat = 0
@@ -113,5 +141,19 @@ final class MapState {
         var target = camera
         target.pitch = value ? max(camera.pitch, 45) : 0
         move(to: target)
+    }
+
+    /// Opens the layer explorer sheet focused on one layer, swapping out any previously focused layer.
+    func openExplorer(for layer: MapDataLayer) {
+        if let focusedLayer, focusedLayer != layer { activeLayers.remove(focusedLayer) }
+        focusedLayer = layer
+        activeLayers.insert(layer)
+        isLayerExplorerPresented = true
+    }
+
+    func closeExplorer() {
+        if let focusedLayer { activeLayers.remove(focusedLayer) }
+        focusedLayer = nil
+        isLayerExplorerPresented = false
     }
 }
