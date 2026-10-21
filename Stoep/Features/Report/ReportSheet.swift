@@ -5,37 +5,45 @@ struct ReportSheet: View {
 
     var body: some View {
         Group {
-            switch model.sheet {
-            case .resolving, .none:
-                ReportView(report: .placeholder)
-                    .redacted(reason: .placeholder)
-                    .allowsHitTesting(false)
-            case .loading:
-                ReportView(report: .placeholder)
-                    .redacted(reason: .placeholder)
-                    .allowsHitTesting(false)
-            case .matches(let candidates):
-                MatchPicker(candidates: candidates, select: model.select)
-            case .noMatch(let query):
-                InlineMessage(
-                    systemImage: "mappin.slash",
-                    title: "We couldn't find this address",
-                    message: query.isEmpty ? Text("Try typing the address instead.") : Text("Check the address and search again: \(query)"),
-                    actionTitle: "Search instead"
-                ) {
-                    model.dismissSheet()
-                    model.isSearching = true
-                }
-            case .loaded(let report):
-                ReportView(report: report)
-            case .failed(let failure):
-                InlineMessage(
-                    systemImage: failure == .offline ? "wifi.slash" : "exclamationmark.triangle",
-                    title: failure.title,
-                    message: failure.message,
-                    actionTitle: "Try again",
-                    action: model.retry
+            if model.map.isLayerExplorerPresented {
+                LayerExplorerSheet(
+                    map: model.map,
+                    report: model.currentReport,
+                    coordinate: model.currentReport?.address.coordinate ?? model.map.camera.center
                 )
+            } else {
+                switch model.sheet {
+                case .resolving, .none:
+                    ReportView(report: .placeholder)
+                        .redacted(reason: .placeholder)
+                        .allowsHitTesting(false)
+                case .loading:
+                    ReportView(report: .placeholder)
+                        .redacted(reason: .placeholder)
+                        .allowsHitTesting(false)
+                case .matches(let candidates):
+                    MatchPicker(candidates: candidates, select: model.select)
+                case .noMatch(let query):
+                    InlineMessage(
+                        systemImage: "mappin.slash",
+                        title: "We couldn't find this address",
+                        message: query.isEmpty ? Text("Try typing the address instead.") : Text("Check the address and search again: \(query)"),
+                        actionTitle: "Search instead"
+                    ) {
+                        model.dismissSheet()
+                        model.isSearching = true
+                    }
+                case .loaded(let report):
+                    ReportView(report: report)
+                case .failed(let failure):
+                    InlineMessage(
+                        systemImage: failure == .offline ? "wifi.slash" : "exclamationmark.triangle",
+                        title: failure.title,
+                        message: failure.message,
+                        actionTitle: "Try again",
+                        action: model.retry
+                    )
+                }
             }
         }
         .animation(.default, value: model.sheet)

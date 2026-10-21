@@ -77,8 +77,12 @@ struct ExploreView: View {
 
     private var sheetBinding: Binding<Bool> {
         Binding(
-            get: { model.sheet != nil },
-            set: { if !$0 { model.dismissSheet() } }
+            get: { model.sheet != nil || model.map.isLayerExplorerPresented },
+            set: { isPresented in
+                guard !isPresented else { return }
+                model.map.closeExplorer()
+                model.dismissSheet()
+            }
         )
     }
 
