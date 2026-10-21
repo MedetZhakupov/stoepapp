@@ -1,0 +1,117 @@
+import CoreLocation
+import SwiftUI
+
+nonisolated struct MapCamera: Equatable, Sendable {
+    var center: CLLocationCoordinate2D
+    var zoom: Double
+    var pitch: Double = 0
+    var bearing: Double = 0
+
+    static let amsterdam = MapCamera(center: .init(latitude: 52.3676, longitude: 4.8941), zoom: 13, pitch: 45)
+
+    /// Close-up on a single building, slightly pitched so it reads as 3D.
+    static func building(_ coordinate: CLLocationCoordinate2D, bearing: Double = 20) -> MapCamera {
+        MapCamera(center: coordinate, zoom: 17.2, pitch: 60, bearing: bearing)
+    }
+
+    static func == (lhs: MapCamera, rhs: MapCamera) -> Bool {
+        lhs.center.latitude == rhs.center.latitude && lhs.center.longitude == rhs.center.longitude
+            && lhs.zoom == rhs.zoom && lhs.pitch == rhs.pitch && lhs.bearing == rhs.bearing
+    }
+}
+
+enum CameraTransition: Equatable {
+    /// Animated flight. Providers downgrade this to `.jump` when Reduce Motion is on.
+    case fly
+    case jump
+}
+
+struct MapPin: Identifiable, Equatable {
+    var id: String
+    var coordinate: CLLocationCoordinate2D
+    var label: String
+    var isSelected = false
+
+    static func == (lhs: MapPin, rhs: MapPin) -> Bool {
+        lhs.id == rhs.id && lhs.isSelected == rhs.isSelected && lhs.label == rhs.label
+            && lhs.coordinate.latitude == rhs.coordinate.latitude && lhs.coordinate.longitude == rhs.coordinate.longitude
+    }
+}
+
+/// A filled area, e.g. a neighbourhood shaded by liveability score.
+struct MapArea: Identifiable {
+    var id: String
+    var ring: [CLLocationCoordinate2D]
+    var color: Color
+    var opacity: Double = 0.45
+}
+
+enum MapDataLayer: String, CaseIterable, Identifiable {
+    case liveability, flood, noise, nearby
+
+    var id: String { rawValue }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .liveability: "Liveability"
+        case .flood: "Flood risk"
+        case .noise: "Noise"
+        case .nearby: "Nearby places"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .liveability: "heart.text.square"
+        case .flood: "water.waves"
+        case .noise: "speaker.wave.3"
+        case .nearby: "mappin.and.ellipse"
+        }
+    }
+}
+
+/// Provider-agnostic description of what the map shows.
+///
+/// Screens talk only to `MapState`; a `MapProvider` renders it. Gesture callbacks report plain coordinates,
+/// so hit-testing (e.g. "which neighbourhood was tapped") stays in app code and works with any provider.
+@Observable
+final class MapState {
+    private(set) var camera: MapCamera
+    private(set) var cameraTransition: CameraTransition = .jump
+    /// Bumped on every `move`, so providers re-apply the camera even when the target is unchanged (recenter).
+    private(set) var cameraRevision = 0
+
+    var pins: [MapPin] = []
+    var areas: [MapArea] = []
+    var activeLayers: Set<MapDataLayer> = []
+    var is3D = true
+    /// Points at the bottom covered by UI (e.g. the report sheet). The camera centres in the area above it.
+    var bottomInset: CGFloat = 0
+    /// Building drawn in the accent colour.
+    var highlightedBuilding: CLLocationCoordinate2D?
+    var interactive = true
+
+    @ObservationIgnored var onTap: ((CLLocationCoordinate2D) -> Void)?
+    @ObservationIgnored var onPinTap: ((MapPin) -> Void)?
+    /// Called when the user starts a pan, pinch or rotate.
+    @ObservationIgnored var onUserGesture: (() -> Void)?
+
+    init(camera: MapCamera = .amsterdam) {
+        self.camera = camera
+    }
+
+    func move(to camera: MapCamera, transition: CameraTransition = .fly) {
+        var camera = camera
+        if !is3D { camera.pitch = 0 }
+        self.camera = camera
+        cameraTransition = transition
+        cameraRevision &+= 1
+    }
+
+    func setIs3D(_ value: Bool) {
+        is3D = value
+        var target = camera
+        target.pitch = value ? max(camera.pitch, 45) : 0
+        move(to: target)
+    }
+}

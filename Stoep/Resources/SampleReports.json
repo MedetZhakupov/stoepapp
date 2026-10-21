@@ -1,0 +1,542 @@
+[
+  {
+    "id": "rpt_sample_1",
+    "generatedAt": "2026-10-21T10:00:00Z",
+    "address": {
+      "bagId": "0363010000990001",
+      "street": "Bloemgracht",
+      "number": "72",
+      "suffix": null,
+      "postcode": "1015TL",
+      "city": "Amsterdam",
+      "lat": 52.37375,
+      "lon": 4.88095
+    },
+    "sourceUrl": null,
+    "building": {
+      "buildYear": 1665,
+      "areaM2": 96,
+      "use": "woonfunctie",
+      "unitsInBuilding": 3,
+      "monument": true
+    },
+    "energy": {
+      "label": "D",
+      "registeredOn": "2019-11-14"
+    },
+    "value": {
+      "woz": [
+        {
+          "year": 2022,
+          "eur": 742000
+        },
+        {
+          "year": 2023,
+          "eur": 768000
+        },
+        {
+          "year": 2024,
+          "eur": 801000
+        },
+        {
+          "year": 2025,
+          "eur": 845000
+        }
+      ],
+      "estimateLow": 880000,
+      "estimateHigh": 960000,
+      "method": "woz_indexed"
+    },
+    "neighbourhood": {
+      "code": "BU0363AA01",
+      "name": "Jordaan-Zuid",
+      "households": 4210,
+      "familiesPct": 14.0,
+      "ownerOccupiedPct": 38.0,
+      "avgIncomeEur": 52300,
+      "liveability": {
+        "score": 4.6,
+        "cityAvg": 4.1
+      }
+    },
+    "risks": {
+      "floodDepthM": 0.3,
+      "heatStress": "high",
+      "foundationRisk": "medium",
+      "noiseDb": 52
+    },
+    "nearby": [
+      {
+        "type": "tram",
+        "name": "Westermarkt",
+        "distanceM": 450
+      },
+      {
+        "type": "train",
+        "name": "Amsterdam Centraal",
+        "distanceM": 1500
+      },
+      {
+        "type": "supermarket",
+        "name": "Westerstraat",
+        "distanceM": 220
+      },
+      {
+        "type": "school",
+        "name": "Basisschool De Kleine Wereld",
+        "distanceM": 380
+      },
+      {
+        "type": "park",
+        "name": "Westerpark",
+        "distanceM": 900
+      }
+    ],
+    "expat": {
+      "erfpacht": true,
+      "vveLikely": true
+    },
+    "sources": [
+      {
+        "section": "building",
+        "name": "BAG (Kadaster)",
+        "asOf": "2026-10-20"
+      },
+      {
+        "section": "energy",
+        "name": "EP-Online",
+        "asOf": "2026-10-20"
+      },
+      {
+        "section": "value",
+        "name": "WOZ-waardeloket, CBS",
+        "asOf": "2026-02-28"
+      },
+      {
+        "section": "neighbourhood",
+        "name": "CBS, Leefbaarometer",
+        "asOf": "2025-07-01"
+      },
+      {
+        "section": "risks",
+        "name": "Klimaateffectatlas, RIVM",
+        "asOf": "2026-09-01"
+      },
+      {
+        "section": "nearby",
+        "name": "Mapbox",
+        "asOf": "2026-10-21"
+      },
+      {
+        "section": "expat",
+        "name": "Gemeente Amsterdam",
+        "asOf": "2026-10-01"
+      }
+    ]
+  },
+  {
+    "id": "rpt_sample_2",
+    "generatedAt": "2026-10-21T10:00:00Z",
+    "address": {
+      "bagId": "0363010000990021",
+      "street": "Van Baerlestraat",
+      "number": "45",
+      "suffix": "1",
+      "postcode": "1071AP",
+      "city": "Amsterdam",
+      "lat": 52.35795,
+      "lon": 4.87815
+    },
+    "sourceUrl": null,
+    "building": {
+      "buildYear": 1903,
+      "areaM2": 74,
+      "use": "woonfunctie",
+      "unitsInBuilding": 8,
+      "monument": false
+    },
+    "energy": {
+      "label": "C",
+      "registeredOn": "2021-05-03"
+    },
+    "value": {
+      "woz": [
+        {
+          "year": 2022,
+          "eur": 498000
+        },
+        {
+          "year": 2023,
+          "eur": 505000
+        },
+        {
+          "year": 2024,
+          "eur": 512000
+        },
+        {
+          "year": 2025,
+          "eur": 541000
+        }
+      ],
+      "estimateLow": 560000,
+      "estimateHigh": 610000,
+      "method": "woz_indexed"
+    },
+    "neighbourhood": {
+      "code": "BU0363KA02",
+      "name": "Museumkwartier",
+      "households": 5120,
+      "familiesPct": 21.0,
+      "ownerOccupiedPct": 47.0,
+      "avgIncomeEur": 71800,
+      "liveability": {
+        "score": 4.8,
+        "cityAvg": 4.1
+      }
+    },
+    "risks": {
+      "floodDepthM": 0.1,
+      "heatStress": "medium",
+      "foundationRisk": "high",
+      "noiseDb": 61
+    },
+    "nearby": [
+      {
+        "type": "tram",
+        "name": "Van Baerlestraat",
+        "distanceM": 80
+      },
+      {
+        "type": "train",
+        "name": "Amsterdam Zuid",
+        "distanceM": 1900
+      },
+      {
+        "type": "supermarket",
+        "name": "Cornelis Schuytstraat",
+        "distanceM": 300
+      },
+      {
+        "type": "school",
+        "name": "Montessorischool Zuid",
+        "distanceM": 450
+      },
+      {
+        "type": "park",
+        "name": "Vondelpark",
+        "distanceM": 350
+      }
+    ],
+    "expat": {
+      "erfpacht": true,
+      "vveLikely": true
+    },
+    "sources": [
+      {
+        "section": "building",
+        "name": "BAG (Kadaster)",
+        "asOf": "2026-10-20"
+      },
+      {
+        "section": "energy",
+        "name": "EP-Online",
+        "asOf": "2026-10-20"
+      },
+      {
+        "section": "value",
+        "name": "WOZ-waardeloket, CBS",
+        "asOf": "2026-02-28"
+      },
+      {
+        "section": "neighbourhood",
+        "name": "CBS, Leefbaarometer",
+        "asOf": "2025-07-01"
+      },
+      {
+        "section": "risks",
+        "name": "Klimaateffectatlas, RIVM",
+        "asOf": "2026-09-01"
+      },
+      {
+        "section": "nearby",
+        "name": "Mapbox",
+        "asOf": "2026-10-21"
+      },
+      {
+        "section": "expat",
+        "name": "Gemeente Amsterdam",
+        "asOf": "2026-10-01"
+      }
+    ]
+  },
+  {
+    "id": "rpt_sample_3",
+    "generatedAt": "2026-10-21T10:00:00Z",
+    "address": {
+      "bagId": "0363010000990022",
+      "street": "Van Baerlestraat",
+      "number": "45",
+      "suffix": "2",
+      "postcode": "1071AP",
+      "city": "Amsterdam",
+      "lat": 52.35795,
+      "lon": 4.87815
+    },
+    "sourceUrl": null,
+    "building": {
+      "buildYear": 1903,
+      "areaM2": 81,
+      "use": "woonfunctie",
+      "unitsInBuilding": 8,
+      "monument": false
+    },
+    "energy": {
+      "label": "B",
+      "registeredOn": "2023-02-17"
+    },
+    "value": {
+      "woz": [
+        {
+          "year": 2022,
+          "eur": 529000
+        },
+        {
+          "year": 2023,
+          "eur": 541000
+        },
+        {
+          "year": 2024,
+          "eur": 552000
+        },
+        {
+          "year": 2025,
+          "eur": 579000
+        }
+      ],
+      "estimateLow": 600000,
+      "estimateHigh": 655000,
+      "method": "woz_indexed"
+    },
+    "neighbourhood": {
+      "code": "BU0363KA02",
+      "name": "Museumkwartier",
+      "households": 5120,
+      "familiesPct": 21.0,
+      "ownerOccupiedPct": 47.0,
+      "avgIncomeEur": 71800,
+      "liveability": {
+        "score": 4.8,
+        "cityAvg": 4.1
+      }
+    },
+    "risks": {
+      "floodDepthM": 0.1,
+      "heatStress": "medium",
+      "foundationRisk": "high",
+      "noiseDb": 61
+    },
+    "nearby": [
+      {
+        "type": "tram",
+        "name": "Van Baerlestraat",
+        "distanceM": 80
+      },
+      {
+        "type": "train",
+        "name": "Amsterdam Zuid",
+        "distanceM": 1900
+      },
+      {
+        "type": "supermarket",
+        "name": "Cornelis Schuytstraat",
+        "distanceM": 300
+      },
+      {
+        "type": "school",
+        "name": "Montessorischool Zuid",
+        "distanceM": 450
+      },
+      {
+        "type": "park",
+        "name": "Vondelpark",
+        "distanceM": 350
+      }
+    ],
+    "expat": {
+      "erfpacht": true,
+      "vveLikely": true
+    },
+    "sources": [
+      {
+        "section": "building",
+        "name": "BAG (Kadaster)",
+        "asOf": "2026-10-20"
+      },
+      {
+        "section": "energy",
+        "name": "EP-Online",
+        "asOf": "2026-10-20"
+      },
+      {
+        "section": "value",
+        "name": "WOZ-waardeloket, CBS",
+        "asOf": "2026-02-28"
+      },
+      {
+        "section": "neighbourhood",
+        "name": "CBS, Leefbaarometer",
+        "asOf": "2025-07-01"
+      },
+      {
+        "section": "risks",
+        "name": "Klimaateffectatlas, RIVM",
+        "asOf": "2026-09-01"
+      },
+      {
+        "section": "nearby",
+        "name": "Mapbox",
+        "asOf": "2026-10-21"
+      },
+      {
+        "section": "expat",
+        "name": "Gemeente Amsterdam",
+        "asOf": "2026-10-01"
+      }
+    ]
+  },
+  {
+    "id": "rpt_sample_4",
+    "generatedAt": "2026-10-21T10:00:00Z",
+    "address": {
+      "bagId": "0362010000990004",
+      "street": "Dorpsstraat",
+      "number": "20",
+      "suffix": null,
+      "postcode": "1182JE",
+      "city": "Amstelveen",
+      "lat": 52.30105,
+      "lon": 4.86415
+    },
+    "sourceUrl": null,
+    "building": {
+      "buildYear": 1934,
+      "areaM2": 128,
+      "use": "woonfunctie",
+      "unitsInBuilding": 1,
+      "monument": false
+    },
+    "energy": {
+      "label": "A",
+      "registeredOn": "2024-08-30"
+    },
+    "value": {
+      "woz": [
+        {
+          "year": 2022,
+          "eur": 690000
+        },
+        {
+          "year": 2023,
+          "eur": 702000
+        },
+        {
+          "year": 2024,
+          "eur": 728000
+        },
+        {
+          "year": 2025,
+          "eur": 771000
+        }
+      ],
+      "estimateLow": 800000,
+      "estimateHigh": 870000,
+      "method": "woz_indexed"
+    },
+    "neighbourhood": {
+      "code": "BU0362AB01",
+      "name": "Dorp",
+      "households": 1830,
+      "familiesPct": 33.0,
+      "ownerOccupiedPct": 61.0,
+      "avgIncomeEur": 58900,
+      "liveability": {
+        "score": 4.5,
+        "cityAvg": 4.3
+      }
+    },
+    "risks": {
+      "floodDepthM": 0.5,
+      "heatStress": "low",
+      "foundationRisk": "low",
+      "noiseDb": 48
+    },
+    "nearby": [
+      {
+        "type": "tram",
+        "name": "Amstelveen Stadshart",
+        "distanceM": 700
+      },
+      {
+        "type": "bus",
+        "name": "Dorpsstraat",
+        "distanceM": 150
+      },
+      {
+        "type": "supermarket",
+        "name": "Stadsplein",
+        "distanceM": 650
+      },
+      {
+        "type": "school",
+        "name": "Openbare Basisschool Amstelveen",
+        "distanceM": 400
+      },
+      {
+        "type": "park",
+        "name": "Amsterdamse Bos",
+        "distanceM": 1200
+      }
+    ],
+    "expat": {
+      "erfpacht": false,
+      "vveLikely": false
+    },
+    "sources": [
+      {
+        "section": "building",
+        "name": "BAG (Kadaster)",
+        "asOf": "2026-10-20"
+      },
+      {
+        "section": "energy",
+        "name": "EP-Online",
+        "asOf": "2026-10-20"
+      },
+      {
+        "section": "value",
+        "name": "WOZ-waardeloket, CBS",
+        "asOf": "2026-02-28"
+      },
+      {
+        "section": "neighbourhood",
+        "name": "CBS, Leefbaarometer",
+        "asOf": "2025-07-01"
+      },
+      {
+        "section": "risks",
+        "name": "Klimaateffectatlas, RIVM",
+        "asOf": "2026-09-01"
+      },
+      {
+        "section": "nearby",
+        "name": "Mapbox",
+        "asOf": "2026-10-21"
+      },
+      {
+        "section": "expat",
+        "name": "Gemeente Amsterdam",
+        "asOf": "2026-10-01"
+      }
+    ]
+  }
+]

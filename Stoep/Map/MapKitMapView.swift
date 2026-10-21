@@ -1,0 +1,68 @@
+import MapKit
+import SwiftUI
+
+/// Fallback provider used when no Mapbox token is configured. Data-layer tilesets are Mapbox-only.
+struct MapKitMapView: View {
+    @Bindable var state: MapState
+    @State private var position: MapCameraPosition
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    init(state: MapState) {
+        self.state = state
+        _position = State(initialValue: .camera(Self.camera(for: state.camera)))
+    }
+
+    var body: some View {
+        MapReader { proxy in
+            Map(position: $position, interactionModes: state.interactive ? .all : []) {
+                ForEach(state.areas) { area in
+                    MapPolygon(coordinates: area.ring)
+                        .foregroundStyle(area.color.opacity(area.opacity))
+                }
+                if let building = state.highlightedBuilding {
+                    MapCircle(center: building, radius: 9)
+                        .foregroundStyle(Color("AccentColor").opacity(0.6))
+                }
+                ForEach(state.pins) { pin in
+                    Annotation(pin.label, coordinate: pin.coordinate, anchor: .bottom) {
+                        HomePin(isSelected: pin.isSelected)
+                            .onTapGesture { state.onPinTap?(pin) }
+                            .accessibilityAddTraits(.isButton)
+                    }
+                    .annotationTitles(.hidden)
+                }
+            }
+            .mapStyle(.standard(
+                elevation: state.is3D ? .realistic : .flat,
+                pointsOfInterest: state.activeLayers.contains(.nearby)
+                    ? .including([.publicTransport, .school, .park, .foodMarket, .store])
+                    : .excludingAll
+            ))
+            .mapControls { }
+            .safeAreaPadding(.bottom, state.bottomInset)
+            .onTapGesture { point in
+                if let coordinate = proxy.convert(point, from: .local) {
+                    state.onTap?(coordinate)
+                }
+            }
+            .simultaneousGesture(DragGesture(minimumDistance: 4).onChanged { _ in state.onUserGesture?() })
+            .simultaneousGesture(MagnifyGesture().onChanged { _ in state.onUserGesture?() })
+            .ignoresSafeArea()
+            .animation(reduceMotion ? nil : .smooth(duration: 0.35), value: state.bottomInset)
+            .onChange(of: state.cameraRevision) {
+                let target = MapCameraPosition.camera(Self.camera(for: state.camera))
+                if state.cameraTransition == .fly && !reduceMotion {
+                    withAnimation(.smooth(duration: 1.4)) { position = target }
+                } else {
+                    position = target
+                }
+            }
+        }
+    }
+
+    /// Converts a Mapbox-style zoom level into a MapKit camera distance.
+    private static func camera(for camera: MapCamera) -> MapKit.MapCamera {
+        let distance = 40_000_000 / pow(2, camera.zoom) * cos(camera.center.latitude * .pi / 180) * 2.2
+        return MapKit.MapCamera(centerCoordinate: camera.center, distance: distance, heading: camera.bearing, pitch: camera.pitch)
+    }
+}

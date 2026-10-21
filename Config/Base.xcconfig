@@ -1,0 +1,8 @@
+// Shared settings. Secrets (Mapbox token) live in Secrets.xcconfig, which is git-ignored.
+// Copy Secrets.example.xcconfig to Secrets.xcconfig and fill in your values.
+
+// Stoep backend. Empty = bundled sample data (see SampleStoepAPI).
+STOEP_API_BASE_URL =
+MAPBOX_ACCESS_TOKEN =
+
+#include? "Secrets.xcconfig"

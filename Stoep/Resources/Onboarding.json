@@ -1,0 +1,254 @@
+{
+  "house": {
+    "name": "Bloemgracht 72",
+    "lat": 52.37375,
+    "lon": 4.88095,
+    "bagId": "0363010000990001"
+  },
+  "neighbourhoods": [
+    {
+      "code": "jordaan",
+      "name": "Jordaan",
+      "score": 4.6,
+      "summary": {
+        "en": "Lively canal streets, small shops, little green space.",
+        "nl": "Levendige grachten, kleine winkels, weinig groen."
+      },
+      "polygon": [
+        [
+          4.877,
+          52.379
+        ],
+        [
+          4.886,
+          52.38
+        ],
+        [
+          4.8885,
+          52.372
+        ],
+        [
+          4.879,
+          52.37
+        ]
+      ]
+    },
+    {
+      "code": "grachtengordel-west",
+      "name": "Grachtengordel-West",
+      "score": 4.4,
+      "summary": {
+        "en": "Historic canal houses, busy with visitors in summer.",
+        "nl": "Historische grachtenpanden, druk met toeristen in de zomer."
+      },
+      "polygon": [
+        [
+          4.886,
+          52.38
+        ],
+        [
+          4.894,
+          52.379
+        ],
+        [
+          4.893,
+          52.37
+        ],
+        [
+          4.8885,
+          52.372
+        ]
+      ]
+    },
+    {
+      "code": "westerpark",
+      "name": "Westerpark",
+      "score": 4.2,
+      "summary": {
+        "en": "Young families, a big park and lots of cafés.",
+        "nl": "Jonge gezinnen, een groot park en veel cafés."
+      },
+      "polygon": [
+        [
+          4.87,
+          52.388
+        ],
+        [
+          4.883,
+          52.388
+        ],
+        [
+          4.886,
+          52.38
+        ],
+        [
+          4.877,
+          52.379
+        ],
+        [
+          4.87,
+          52.382
+        ]
+      ]
+    },
+    {
+      "code": "oud-west",
+      "name": "Oud-West",
+      "score": 3.9,
+      "summary": {
+        "en": "Busy shopping streets close to the Vondelpark.",
+        "nl": "Drukke winkelstraten vlak bij het Vondelpark."
+      },
+      "polygon": [
+        [
+          4.865,
+          52.37
+        ],
+        [
+          4.879,
+          52.37
+        ],
+        [
+          4.88,
+          52.362
+        ],
+        [
+          4.866,
+          52.361
+        ]
+      ]
+    }
+  ],
+  "floodCells": [
+    {
+      "depth": 0.3,
+      "polygon": [
+        [
+          4.879,
+          52.37
+        ],
+        [
+          4.8885,
+          52.372
+        ],
+        [
+          4.89,
+          52.368
+        ],
+        [
+          4.881,
+          52.366
+        ]
+      ]
+    },
+    {
+      "depth": 0.8,
+      "polygon": [
+        [
+          4.87,
+          52.382
+        ],
+        [
+          4.877,
+          52.379
+        ],
+        [
+          4.879,
+          52.37
+        ],
+        [
+          4.87,
+          52.372
+        ]
+      ]
+    }
+  ],
+  "heatCells": [
+    {
+      "level": "high",
+      "polygon": [
+        [
+          4.881,
+          52.376
+        ],
+        [
+          4.8885,
+          52.377
+        ],
+        [
+          4.889,
+          52.373
+        ],
+        [
+          4.881,
+          52.372
+        ]
+      ]
+    },
+    {
+      "level": "medium",
+      "polygon": [
+        [
+          4.8885,
+          52.377
+        ],
+        [
+          4.894,
+          52.378
+        ],
+        [
+          4.8935,
+          52.372
+        ],
+        [
+          4.889,
+          52.373
+        ]
+      ]
+    }
+  ],
+  "noiseCells": [
+    {
+      "db": 68,
+      "polygon": [
+        [
+          4.883,
+          52.376
+        ],
+        [
+          4.8845,
+          52.3762
+        ],
+        [
+          4.885,
+          52.37
+        ],
+        [
+          4.8835,
+          52.37
+        ]
+      ]
+    },
+    {
+      "db": 58,
+      "polygon": [
+        [
+          4.877,
+          52.379
+        ],
+        [
+          4.886,
+          52.38
+        ],
+        [
+          4.8862,
+          52.379
+        ],
+        [
+          4.8772,
+          52.378
+        ]
+      ]
+    }
+  ]
+}

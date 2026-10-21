@@ -1,0 +1,46 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "No address found": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen adres gevonden"
+          }
+        }
+      }
+    },
+    "Open Stoep to search for the address instead.": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Stoep om het adres te zoeken."
+          }
+        }
+      }
+    },
+    "Open in Stoep": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Stoep"
+          }
+        }
+      }
+    },
+    "Stoep": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoep"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

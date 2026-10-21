@@ -1,0 +1,36 @@
+# Stoep (iOS)
+
+Share a Dutch listing link (or type an address) and get a property report with a 3D map, built on open data only. See the POC spec for scope.
+
+## Setup
+
+```bash
+brew install xcodegen
+cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig   # add your Mapbox public token (pk.…)
+xcodegen generate
+open Stoep.xcodeproj
+```
+
+- **Xcode 26+, iOS 26+.** The `.xcodeproj` is generated from `project.yml` and git-ignored; rerun `xcodegen generate` after adding files.
+- **Mapbox:** without a `pk.` token in `Config/Secrets.xcconfig` the app falls back to MapKit (`StoepMap` picks the provider).
+- **Backend:** `STOEP_API_BASE_URL` empty (default) serves the bundled `SampleReports.json` (a "sample data" badge shows in Explore). Set it in `Secrets.xcconfig` to use the Ktor API.
+- **StoreKit:** the Stoep scheme runs with `Stoep.storekit` (monthly plan, 3-day free trial). In Debug, launch with `-unlockPro` to skip the paywall when running outside Xcode.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `Stoep/App` | App entry, root/tab views, deep-link routing (`AppModel`) |
+| `Stoep/Features` | Explore, Report sheet, Saved, About, Onboarding, Paywall |
+| `Stoep/Map` | `MapState` + `MapProvider` (Mapbox, MapKit fallback) |
+| `Stoep/Networking` | `StoepAPI` (`/v1/resolve`, `/v1/suggest`, `/v1/report`), live + sample clients |
+| `Stoep/Models` | Report contract, `SavedHome` (SwiftData) |
+| `Shared` | Listing URL parser and `stoep://` links, shared with the share extension |
+| `StoepShare` | Share extension |
+| `Stoep/Resources` | String Catalogs (en, nl), sample/onboarding JSON, assets |
+
+## Open items
+
+- Data-layer tilesets (`MapLayerCatalog`) are empty until the import job publishes them.
+- Subscription group ID, product ID, price and the Terms/Privacy URLs are placeholders.
+- App icon is not designed yet.
