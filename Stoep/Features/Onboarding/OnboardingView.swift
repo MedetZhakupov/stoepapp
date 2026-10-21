@@ -5,6 +5,7 @@ struct OnboardingView: View {
     var onFinish: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(SubscriptionStore.self) private var subscriptions
     @State private var map = MapState()
     @State private var page = 0
     @State private var interactedPages: Set<Int> = []
@@ -156,7 +157,12 @@ struct OnboardingView: View {
 
     private func presentPaywall() {
         showsSampleReport = false
-        showsPaywall = true
+        // Subscribers (e.g. replaying onboarding from About) go straight to Explore.
+        if subscriptions.isPro {
+            onFinish()
+        } else {
+            showsPaywall = true
+        }
     }
 
     private func markInteracted(_ page: Int) {
