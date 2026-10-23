@@ -81,7 +81,7 @@ private struct LayerDetailCard: View {
         switch layer {
         case .flood: FloodLayerCard(report: report)
         case .noise: NoiseLayerCard(report: report, map: map)
-        case .sunlight: SunlightLayerCard(coordinate: coordinate)
+        case .sunlight: SunlightLayerCard(coordinate: coordinate, map: map)
         case .liveability, .nearby: EmptyView()
         }
     }

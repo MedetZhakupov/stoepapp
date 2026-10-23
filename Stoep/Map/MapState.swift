@@ -112,6 +112,8 @@ final class MapState {
     var focusedLayer: MapDataLayer?
     var isLayerExplorerPresented = false
     var noiseTimeOfDay: NoiseTimeOfDay = .day
+    /// Sun position, shadows and sun path for one moment. Mapbox only; MapKit ignores it.
+    var sunStudy: SunStudy?
     var is3D = true
     /// Points at the bottom covered by UI (e.g. the report sheet). The camera centres in the area above it.
     var bottomInset: CGFloat = 0
@@ -146,6 +148,7 @@ final class MapState {
     /// Opens the layer explorer sheet focused on one layer, swapping out any previously focused layer.
     func openExplorer(for layer: MapDataLayer) {
         if let focusedLayer, focusedLayer != layer { activeLayers.remove(focusedLayer) }
+        if layer != .sunlight { sunStudy = nil }
         focusedLayer = layer
         activeLayers.insert(layer)
         isLayerExplorerPresented = true
@@ -153,6 +156,7 @@ final class MapState {
 
     func closeExplorer() {
         if let focusedLayer { activeLayers.remove(focusedLayer) }
+        sunStudy = nil
         focusedLayer = nil
         isLayerExplorerPresented = false
     }

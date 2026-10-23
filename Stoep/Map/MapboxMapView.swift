@@ -58,6 +58,10 @@ struct MapboxMapView: View {
                 if let selectedBuilding {
                     FeatureState(selectedBuilding, .init(select: true))
                 }
+
+                if let study = state.sunStudy {
+                    SunStudyContent(geometry: SunPathGeometry(study: study))
+                }
             }
             .mapStyle(.standard(
                 lightPreset: colorScheme == .dark ? .dusk : .day,

@@ -4,6 +4,7 @@ import SwiftUI
 /// Entirely on-device: sun position and sunrise/sunset come from `SolarCalculator`, no backend needed.
 struct SunlightLayerCard: View {
     let coordinate: CLLocationCoordinate2D
+    let map: MapState
 
     @State private var date = Date()
     @State private var hour = Self.currentHourFraction()
@@ -42,6 +43,17 @@ struct SunlightLayerCard: View {
             .font(.caption)
             .foregroundStyle(.secondary)
         }
+        .onAppear {
+            // Close, pitched view so the shadows and the sun path around the building read in 3D.
+            map.move(to: MapCamera(center: coordinate, zoom: 17, pitch: 60, bearing: 20))
+            updateSunStudy()
+        }
+        .onChange(of: sampleDate) { updateSunStudy() }
+        .onDisappear { map.sunStudy = nil }
+    }
+
+    private func updateSunStudy() {
+        map.sunStudy = SunStudy(center: coordinate, date: sampleDate)
     }
 
     private var sampleDate: Date {
