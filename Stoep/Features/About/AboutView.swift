@@ -8,7 +8,9 @@ struct AboutView: View {
     var body: some View {
         List {
             Section {
-                Button("Manage subscription") { showsManageSubscription = true }
+                if SubscriptionStore.paywallEnabled {
+                    Button("Manage subscription") { showsManageSubscription = true }
+                }
                 Button("Replay onboarding") { onboardingDone = false }
                 Button("Language") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
