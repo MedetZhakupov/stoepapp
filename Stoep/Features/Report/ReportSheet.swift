@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ReportSheet: View {
     let model: ExploreModel
+    @Environment(SubscriptionStore.self) private var subscriptions
 
     var body: some View {
         Group {
@@ -34,7 +35,13 @@ struct ReportSheet: View {
                         model.isSearching = true
                     }
                 case .loaded(let report):
-                    ReportView(report: report)
+                    ReportView(report: report) { layer in
+                        guard subscriptions.isPro else {
+                            model.isPaywallPresented = true
+                            return
+                        }
+                        model.map.openExplorer(for: layer)
+                    }
                 case .failed(let failure):
                     InlineMessage(
                         systemImage: failure == .offline ? "wifi.slash" : "exclamationmark.triangle",

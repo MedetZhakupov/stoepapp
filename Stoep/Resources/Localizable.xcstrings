@@ -271,6 +271,16 @@
         }
       }
     },
+    "Building, energy, value and risk details aren't available for this address yet. You can already explore its sunlight and noise." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gegevens over het gebouw, energie, waarde en risico’s zijn voor dit adres nog niet beschikbaar. Zonlicht en geluid kun je al wel bekijken."
+          }
+        }
+      }
+    },
     "Bus stop" : {
       "localizations" : {
         "nl" : {

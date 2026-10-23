@@ -4,11 +4,19 @@ import SwiftUI
 /// The full property report. The peek detent shows the header; medium shows key facts; large shows everything.
 struct ReportView: View {
     let report: Report
+    /// Opens a map layer for this address. `nil` where the map isn't interactive (onboarding).
+    var openLayer: ((MapDataLayer) -> Void)?
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 ReportHeader(report: report)
+                if report.isBasic {
+                    BasicReportNotice()
+                }
+                if let openLayer {
+                    LayerShortcutsSection(openLayer: openLayer)
+                }
                 BuildingSection(report: report)
                 EnergySection(report: report)
                 ValueSection(report: report)
@@ -102,5 +110,46 @@ extension FormatStyle where Self == IntegerFormatStyle<Int>.Currency {
     /// Whole euros in the current locale: "€512,000" (en) / "€ 512.000" (nl).
     static var euros: IntegerFormatStyle<Int>.Currency {
         .currency(code: "EUR").precision(.fractionLength(0))
+    }
+}
+
+extension Report {
+    /// Only the address and neighbourhood are known, e.g. a searched address outside the sample data.
+    var isBasic: Bool {
+        building == nil && energy == nil && value == nil && risks == nil
+    }
+}
+
+struct BasicReportNotice: View {
+    var body: some View {
+        Label {
+            Text("Building, energy, value and risk details aren't available for this address yet. You can already explore its sunlight and noise.")
+                .font(.callout)
+        } icon: {
+            Image(systemName: "info.circle")
+                .foregroundStyle(Color.accentColor)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.background.secondary, in: .rect(cornerRadius: 16))
+    }
+}
+
+/// Map layers that work for any address, straight from public data.
+struct LayerShortcutsSection: View {
+    let openLayer: (MapDataLayer) -> Void
+
+    var body: some View {
+        HStack(spacing: 10) {
+            ForEach([MapDataLayer.sunlight, .noise]) { layer in
+                Button {
+                    openLayer(layer)
+                } label: {
+                    Label(layer.title, systemImage: layer.systemImage)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.glass)
+            }
+        }
     }
 }

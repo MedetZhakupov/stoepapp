@@ -30,7 +30,7 @@ enum ReportFailure: Equatable {
 final class ExploreModel {
     let map = MapState()
 
-    var searchText = ""
+    var searchText = "" { didSet { if searchText != oldValue { selectedFromSuggestion = nil } } }
     var isSearching = false
     private(set) var suggestions: [AddressCandidate] = []
 
@@ -46,6 +46,8 @@ final class ExploreModel {
     /// The report the user asked for while not subscribed; opened if they subscribe on the paywall.
     private var gatedBagId: String?
     private var lastAction: (() -> Void)?
+    /// Search text at the moment a suggestion was picked, to ignore the submit iOS sends right after.
+    private var selectedFromSuggestion: String?
     private var task: Task<Void, Never>?
 
     private static let log = Logger(subsystem: "com.medetzhakupov.stoep", category: "explore")
@@ -85,6 +87,10 @@ final class ExploreModel {
     }
 
     func submitSearch(_ query: String) {
+        if let selected = selectedFromSuggestion, selected == query {
+            selectedFromSuggestion = nil
+            return
+        }
         let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return }
         isSearching = false
@@ -97,6 +103,8 @@ final class ExploreModel {
     }
 
     func select(_ candidate: AddressCandidate) {
+        // Tapping a suggestion also submits the search field (iOS 26); that submit must not replace this report.
+        selectedFromSuggestion = searchText
         isSearching = false
         loadReport(bagId: candidate.bagId, candidate: candidate)
     }
@@ -106,20 +114,18 @@ final class ExploreModel {
         loadReport(bagId: bagId, candidate: nil)
     }
 
-    func updateSuggestions() {
+    /// Debounced autocomplete. Run from `.task(id: searchText)`, which cancels it when the text changes again.
+    func loadSuggestions() async {
         let text = searchText
-        task?.cancel()
         guard text.count >= 3 else {
             suggestions = []
             return
         }
-        task = Task { [api] in
-            try? await Task.sleep(for: .milliseconds(250))
-            guard !Task.isCancelled else { return }
-            let results = (try? await api.suggest(text)) ?? []
-            guard !Task.isCancelled else { return }
-            suggestions = results
-        }
+        try? await Task.sleep(for: .milliseconds(250))
+        guard !Task.isCancelled else { return }
+        let results = (try? await api.suggest(text)) ?? []
+        guard !Task.isCancelled, text == searchText else { return }
+        suggestions = results
     }
 
     func retry() {

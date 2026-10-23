@@ -38,7 +38,7 @@ struct ExploreView: View {
                 .searchable(text: $model.searchText, isPresented: $model.isSearching, prompt: Text("Search an address"))
                 .searchSuggestions { suggestionList }
                 .onSubmit(of: .search) { model.submitSearch(model.searchText) }
-                .onChange(of: model.searchText) { model.updateSuggestions() }
+                .task(id: model.searchText) { await model.loadSuggestions() }
         }
         .sheet(isPresented: sheetBinding, onDismiss: model.dismissSheet) {
             ReportSheet(model: model)
