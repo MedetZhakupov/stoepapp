@@ -1,86 +1,125 @@
 {
-  "identifier": "5C1E7A3B",
-  "nonRenewingSubscriptions": [],
-  "products": [],
-  "settings": {
-    "_applicationInternalID": "6740000000",
-    "_askToBuyEnabled": false,
-    "_billingGracePeriodEnabled": false,
-    "_billingIssuesEnabled": false,
-    "_developerTeamID": "",
-    "_disableDialogs": false,
-    "_failTransactionsEnabled": false,
-    "_lastSynchronizedDate": 0,
-    "_locale": "en_US",
-    "_storefront": "NLD",
-    "_storeKitErrors": [],
-    "_timeRate": 0
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
   },
-  "subscriptionGroups": [
+  "identifier" : "5C1E7A3B",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6740000000",
+    "_askToBuyEnabled" : false,
+    "_billingGracePeriodEnabled" : false,
+    "_billingIssuesEnabled" : false,
+    "_developerTeamID" : "",
+    "_disableDialogs" : false,
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "en_US",
+    "_renewalBillingIssuesEnabled" : false,
+    "_storefront" : "NLD",
+    "_storeKitErrors" : [
+
+    ],
+    "_timeRate" : 0
+  },
+  "subscriptionBundleGroups" : [
+
+  ],
+  "subscriptionGroups" : [
     {
-      "id": "21500001",
-      "localizations": [
+      "id" : "21500001",
+      "localizations" : [
         {
-          "description": "",
-          "displayName": "Stoep Pro",
-          "locale": "en_US"
+          "description" : "",
+          "displayName" : "Stoep Pro",
+          "locale" : "en_US"
         },
         {
-          "description": "",
-          "displayName": "Stoep Pro",
-          "locale": "nl_NL"
+          "description" : "",
+          "displayName" : "Stoep Pro",
+          "locale" : "nl"
         }
       ],
-      "name": "Stoep Pro",
-      "subscriptions": [
+      "name" : "Stoep Pro",
+      "subscriptions" : [
         {
-          "adHocOffers": [],
-          "codeOffers": [],
-          "displayPrice": "6.99",
-          "familyShareable": false,
-          "groupNumber": 1,
-          "internalID": "6740000001",
-          "introductoryOffer": {
-            "internalID": "6740000002",
-            "numberOfPeriods": 1,
-            "paymentMode": "free",
-            "subscriptionPeriod": "P3D",
-            "displayPrice": "0"
-          },
-          "localizations": [
+          "adHocOffers" : [
+
+          ],
+          "billingPlans" : [
             {
-              "description": "3D reports, neighbourhood and risk layers, unlimited reports.",
-              "displayName": "Stoep Pro Monthly",
-              "locale": "en_US"
-            },
-            {
-              "description": "3D-rapporten, buurt- en risicolagen, onbeperkt rapporten.",
-              "displayName": "Stoep Pro maandelijks",
-              "locale": "nl_NL"
+              "billingPlanType" : "BILLED_UPFRONT",
+              "commitmentDisplayPrice" : "6.99",
+              "displayPrice" : "6.99",
+              "internalID" : "66AAA546",
+              "isEnabled" : true
             }
           ],
-          "productID": "com.medetzhakupov.stoep.pro.monthly",
-          "recurringSubscriptionPeriod": "P1M",
-          "referenceName": "Stoep Pro Monthly",
-          "subscriptionGroupID": "21500001",
-          "type": "RecurringSubscription",
-          "winbackOffers": []
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "6.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6740000001",
+          "introductoryOffer" : {
+            "billingPlanType" : "BILLED_UPFRONT",
+            "displayPrice" : "0",
+            "internalID" : "6740000002",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P3D"
+          },
+          "introductoryOffers" : [
+            {
+              "billingPlanType" : "BILLED_UPFRONT",
+              "displayPrice" : "0",
+              "internalID" : "6740000002",
+              "numberOfPeriods" : 1,
+              "paymentMode" : "free",
+              "subscriptionPeriod" : "P3D"
+            }
+          ],
+          "localizations" : [
+            {
+              "description" : "3D reports, neighbourhood and risk layers, unlimited reports.",
+              "displayName" : "Stoep Pro Monthly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "3D-rapporten, buurt- en risicolagen, onbeperkt rapporten.",
+              "displayName" : "Stoep Pro maandelijks",
+              "locale" : "nl"
+            }
+          ],
+          "productID" : "com.medetzhakupov.stoep.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Stoep Pro Monthly",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
         }
       ]
     }
   ],
-  "version": {
-    "major": 4,
-    "minor": 0
-  },
-  "appPolicies": {
-    "eula": "",
-    "policies": [
-      {
-        "locale": "en_US",
-        "policyText": "",
-        "policyURL": ""
-      }
-    ]
+  "subscriptionSuiteGroups" : [
+
+  ],
+  "version" : {
+    "major" : 6,
+    "minor" : 3
   }
 }

@@ -77,7 +77,10 @@ struct SunlightLayerCard: View {
     }
 
     private static func compassDirection(for azimuth: Double) -> String {
-        let names = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"]
+        let names = [
+            String(localized: "north"), String(localized: "north-east"), String(localized: "east"), String(localized: "south-east"),
+            String(localized: "south"), String(localized: "south-west"), String(localized: "west"), String(localized: "north-west"),
+        ]
         let index = Int((azimuth / 45).rounded()) % 8
         return names[index]
     }

@@ -1,69 +1,69 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "%@ vs %@ city average": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ vs %2$@ gemiddeld in de stad"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ vs %@ city average" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ vs %2$@ gemiddeld in de stad"
           }
         }
       }
     },
-    "%@ – %@": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ – %2$@"
+    "%@ – %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ – %2$@"
           }
         }
       }
     },
-    "%lld dB": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld dB"
+    "%lld dB" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dB"
           }
         }
       }
     },
-    "%lld homes": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld home"
+    "%lld homes" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld home"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld homes"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld homes"
                 }
               }
             }
           }
         },
-        "nl": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld woning"
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld woning"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld woningen"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld woningen"
                 }
               }
             }
@@ -71,1626 +71,1896 @@
         }
       }
     },
-    "3D reports for any home": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3D-rapporten voor elke woning"
+    "3D reports for any home" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D-rapporten voor elke woning"
           }
         }
       }
     },
-    "About": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Over Stoep"
+    "45" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "45"
           }
         }
       }
     },
-    "About average. Some insulation could still lower your bills.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rond het gemiddelde. Met wat isolatie kan je energierekening nog omlaag."
+    "80+ dB" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "80+ dB"
           }
         }
       }
     },
-    "Address search and coordinates": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adressen zoeken en coördinaten"
+    "About" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over Stoep"
           }
         }
       }
     },
-    "Around you": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In de buurt"
+    "About average. Some insulation could still lower your bills." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rond het gemiddelde. Met wat isolatie kan je energierekening nog omlaag."
           }
         }
       }
     },
-    "Assembly": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bijeenkomst"
+    "Address search and coordinates" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adressen zoeken en coördinaten"
           }
         }
       }
     },
-    "Average income": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gemiddeld inkomen"
+    "All day" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hele dag"
           }
         }
       }
     },
-    "Average noise from traffic, trains and planes over 24 hours (Lden). Above 55 dB counts as noisy.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gemiddeld geluid van verkeer, treinen en vliegtuigen over 24 uur (Lden). Boven 55 dB geldt als lawaaiig."
+    "Approximate address" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adres bij benadering"
           }
         }
       }
     },
-    "Average yearly income per household in the neighbourhood (CBS).": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gemiddeld jaarinkomen per huishouden in de buurt (CBS)."
+    "Approximate location" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locatie bij benadering"
           }
         }
       }
     },
-    "Base map and places": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Basiskaart en plaatsen"
+    "Around you" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In de buurt"
           }
         }
       }
     },
-    "Below average. Budget for insulation or higher energy bills.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Onder het gemiddelde. Reken op isolatiekosten of een hogere energierekening."
+    "Assembly" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bijeenkomst"
           }
         }
       }
     },
-    "Bidding above the asking price, common in tight markets.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meer bieden dan de vraagprijs, gebruikelijk als er weinig aanbod is."
+    "At this address" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Op dit adres"
           }
         }
       }
     },
-    "Build year": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bouwjaar"
+    "Average income" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemiddeld inkomen"
           }
         }
       }
     },
-    "Build year, living area, use": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bouwjaar, woonoppervlak, gebruik"
+    "Average noise from traffic, trains and planes over 24 hours (Lden). Above 55 dB counts as noisy." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemiddeld geluid van verkeer, treinen en vliegtuigen over 24 uur (Lden). Boven 55 dB geldt als lawaaiig."
           }
         }
       }
     },
-    "Bus stop": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bushalte"
+    "Average yearly income per household in the neighbourhood (CBS)." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemiddeld jaarinkomen per huishouden in de buurt (CBS)."
           }
         }
       }
     },
-    "Buyer's costs: transfer tax, notary and other fees on top of the price, usually 2–6%.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overdrachtsbelasting, notaris en andere kosten bovenop de prijs, meestal 2–6%."
+    "Base map and places" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basiskaart en plaatsen"
           }
         }
       }
     },
-    "Chance of foundation problems from wooden piles or sinking ground. Common in older canal houses.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kans op funderingsproblemen door houten palen of dalende grond. Komt vaak voor bij oude grachtenpanden."
+    "Below average. Budget for insulation or higher energy bills." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onder het gemiddelde. Reken op isolatiekosten of een hogere energierekening."
           }
         }
       }
     },
-    "Check the address and search again: %@": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Controleer het adres en zoek opnieuw: %@"
+    "Bidding above the asking price, common in tight markets." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer bieden dan de vraagprijs, gebruikelijk als er weinig aanbod is."
           }
         }
       }
     },
-    "Close": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sluiten"
+    "Build year" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bouwjaar"
           }
         }
       }
     },
-    "Close layers": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lagen sluiten"
+    "Build year, living area, use" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bouwjaar, woonoppervlak, gebruik"
           }
         }
       }
     },
-    "Connect to the internet and try again.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maak verbinding met internet en probeer het opnieuw."
+    "Bus stop" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bushalte"
           }
         }
       }
     },
-    "Continue": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Doorgaan"
+    "Buyer's costs: transfer tax, notary and other fees on top of the price, usually 2–6%." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overdrachtsbelasting, notaris en andere kosten bovenop de prijs, meestal 2–6%."
           }
         }
       }
     },
-    "Data sources": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Databronnen"
+    "Chance of foundation problems from wooden piles or sinking ground. Common in older canal houses." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kans op funderingsproblemen door houten palen of dalende grond. Komt vaak voor bij oude grachtenpanden."
           }
         }
       }
     },
-    "Disclaimer": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disclaimer"
+    "Check the address and search again: %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controleer het adres en zoek opnieuw: %@"
           }
         }
       }
     },
-    "Drag the sheet up": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sleep het paneel omhoog"
+    "Close" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluiten"
           }
         }
       }
     },
-    "Drag to rotate": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sleep om te draaien"
+    "Close layers" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagen sluiten"
           }
         }
       }
     },
-    "Energielabel": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energielabel"
+    "Connect to the internet and try again." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak verbinding met internet en probeer het opnieuw."
           }
         }
       }
     },
-    "Energy": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energie"
+    "Continue" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doorgaan"
           }
         }
       }
     },
-    "Energy label %@": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energielabel %@"
+    "Data sources" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Databronnen"
           }
         }
       }
     },
-    "Energy labels": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energielabels"
+    "Disclaimer" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disclaimer"
           }
         }
       }
     },
-    "Erfpacht": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erfpacht"
+    "Drag the sheet up" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep het paneel omhoog"
           }
         }
       }
     },
-    "Erfpacht areas": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erfpachtgebieden"
+    "Drag to rotate" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep om te draaien"
           }
         }
       }
     },
-    "Estimate": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schatting"
+    "Energielabel" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energielabel"
           }
         }
       }
     },
-    "Every report starts with the building itself, right on the map.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elk rapport begint bij het gebouw zelf, gewoon op de kaart."
+    "Energy" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energie"
           }
         }
       }
     },
-    "Expat notes": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Goed om te weten"
+    "Energy label %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energielabel %@"
           }
         }
       }
     },
-    "Expected water depth in a rare, major flood (Klimaateffectatlas).": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verwachte waterdiepte bij een zeldzame, grote overstroming (Klimaateffectatlas)."
+    "Energy labels" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energielabels"
           }
         }
       }
     },
-    "Explore": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ontdek"
+    "Erfpacht" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfpacht"
           }
         }
       }
     },
-    "Families with children": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gezinnen met kinderen"
+    "Erfpacht areas" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfpachtgebieden"
           }
         }
       }
     },
-    "Flood": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overstroming"
+    "Estimate" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schatting"
           }
         }
       }
     },
-    "Flood depth": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overstromingsdiepte"
+    "Every report starts with the building itself, right on the map." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elk rapport begint bij het gebouw zelf, gewoon op de kaart."
           }
         }
       }
     },
-    "Flood depth, heat and noise, from official Dutch data.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overstroming, hitte en geluid, uit officiële Nederlandse data."
+    "Expat notes" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goed om te weten"
           }
         }
       }
     },
-    "Flood risk": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overstromingsrisico"
+    "Expected depth in a major flood" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwachte diepte bij een grote overstroming"
           }
         }
       }
     },
-    "Flood, heat and foundation risk": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overstroming, hitte en funderingsrisico"
+    "Expected water depth in a rare, major flood (Klimaateffectatlas)." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwachte waterdiepte bij een zeldzame, grote overstroming (Klimaateffectatlas)."
           }
         }
       }
     },
-    "Foundation and subsidence": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fundering en bodemdaling"
+    "Explore" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontdek"
           }
         }
       }
     },
-    "Free for 3 days, then %@ per month. Your subscription renews automatically until you cancel in Settings.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3 dagen gratis, daarna %@ per maand. Je abonnement wordt automatisch verlengd tot je het opzegt in Instellingen."
+    "Families with children" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gezinnen met kinderen"
           }
         }
       }
     },
-    "Free for 3 days, then a monthly price. Your subscription renews automatically until you cancel in Settings.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3 dagen gratis, daarna een maandbedrag. Je abonnement wordt automatisch verlengd tot je het opzegt in Instellingen."
+    "Flood" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overstroming"
           }
         }
       }
     },
-    "Glossary": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Begrippen"
+    "Flood depth" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overstromingsdiepte"
           }
         }
       }
     },
-    "Ground lease. You own the house but rent the land from the municipality.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je bent eigenaar van het huis, maar de grond huur je van de gemeente."
+    "Flood depth, heat and noise, from official Dutch data." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overstroming, hitte en geluid, uit officiële Nederlandse data."
           }
         }
       }
     },
-    "Ground lease: the municipality owns the land and you pay ground rent (canon) or have bought it off for a period.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De gemeente is eigenaar van de grond. Je betaalt canon, of je hebt die voor een periode afgekocht."
+    "Flood risk" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overstromingsrisico"
           }
         }
       }
     },
-    "Heat": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hitte"
+    "Flood, heat and foundation risk" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overstroming, hitte en funderingsrisico"
           }
         }
       }
     },
-    "Heat stress": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hittestress"
+    "Foundation and subsidence" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fundering en bodemdaling"
           }
         }
       }
     },
-    "High": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hoog"
+    "Free for 3 days, then %@ per month. Your subscription renews automatically until you cancel in Settings." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 dagen gratis, daarna %@ per maand. Je abonnement wordt automatisch verlengd tot je het opzegt in Instellingen."
           }
         }
       }
     },
-    "Homes in the building": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Woningen in het gebouw"
+    "Free for 3 days, then a monthly price. Your subscription renews automatically until you cancel in Settings." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 dagen gratis, daarna een maandbedrag. Je abonnement wordt automatisch verlengd tot je het opzegt in Instellingen."
           }
         }
       }
     },
-    "Households": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Huishoudens"
+    "From the Klimaateffectatlas flood scenarios." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uit de overstromingsscenario’s van de Klimaateffectatlas."
           }
         }
       }
     },
-    "How hot the area gets on summer days compared with the surroundings.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hoe warm het hier op zomerdagen wordt vergeleken met de omgeving."
+    "Glossary" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begrippen"
           }
         }
       }
     },
-    "Indicative, not a valuation": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Indicatief, geen taxatie"
+    "Ground lease. You own the house but rent the land from the municipality." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je bent eigenaar van het huis, maar de grond huur je van de gemeente."
           }
         }
       }
     },
-    "Inefficient. Expect high energy bills and plan for insulation.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Niet zuinig. Reken op een hoge energierekening en plan isolatie in."
+    "Ground lease: the municipality owns the land and you pay ground rent (canon) or have bought it off for a period." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De gemeente is eigenaar van de grond. Je betaalt canon, of je hebt die voor een periode afgekocht."
           }
         }
       }
     },
-    "Know the neighbourhood": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ken de buurt"
+    "Heat" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hitte"
           }
         }
       }
     },
-    "Language": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Taal"
+    "Heat stress" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hittestress"
           }
         }
       }
     },
-    "Layers": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lagen"
+    "High" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoog"
           }
         }
       }
     },
-    "Leefbaarometer score from 1 to 5, based on housing, safety, services and environment.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leefbaarometer-score van 1 tot 5, op basis van woningen, veiligheid, voorzieningen en omgeving."
+    "Homes in the building" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woningen in het gebouw"
           }
         }
       }
     },
-    "Listed buildings have stricter rules for renovations, and sometimes subsidies.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voor monumenten gelden strengere regels bij verbouwen, en soms subsidies."
+    "Households" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huishoudens"
           }
         }
       }
     },
-    "Liveability": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leefbaarheid"
+    "How hot the area gets on summer days compared with the surroundings." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoe warm het hier op zomerdagen wordt vergeleken met de omgeving."
           }
         }
       }
     },
-    "Liveability score": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leefbaarheidsscore"
+    "Indicative, not a valuation" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indicatief, geen taxatie"
           }
         }
       }
     },
-    "Liveability, families and incomes for every neighbourhood.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leefbaarheid, gezinnen en inkomens voor elke buurt."
+    "Inefficient. Expect high energy bills and plan for insulation." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet zuinig. Reken op een hoge energierekening en plan isolatie in."
           }
         }
       }
     },
-    "Living area": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Woonoppervlak"
+    "Know the neighbourhood" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ken de buurt"
           }
         }
       }
     },
-    "Low": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Laag"
+    "Language" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taal"
           }
         }
       }
     },
-    "Manage subscription": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abonnement beheren"
+    "Layers" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagen"
           }
         }
       }
     },
-    "Map layers": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaartlagen"
+    "Leefbaarometer score from 1 to 5, based on housing, safety, services and environment." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leefbaarometer-score van 1 tot 5, op basis van woningen, veiligheid, voorzieningen en omgeving."
           }
         }
       }
     },
-    "Medium": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gemiddeld"
+    "Listed buildings have stricter rules for renovations, and sometimes subsidies." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor monumenten gelden strengere regels bij verbouwen, en soms subsidies."
           }
         }
       }
     },
-    "Metro": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Metro"
+    "Liveability" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leefbaarheid"
           }
         }
       }
     },
-    "Monument": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monument"
+    "Liveability score" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leefbaarheidsscore"
           }
         }
       }
     },
-    "Monument status": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monumentstatus"
+    "Liveability, families and incomes for every neighbourhood." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leefbaarheid, gezinnen en inkomens voor elke buurt."
           }
         }
       }
     },
-    "More info": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meer info"
+    "Living area" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woonoppervlak"
           }
         }
       }
     },
-    "Nearby places": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plaatsen in de buurt"
+    "Low" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laag"
           }
         }
       }
     },
-    "Neighbourhood": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buurt"
+    "Manage subscription" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement beheren"
           }
         }
       }
     },
-    "Neighbourhood and risk layers": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buurt- en risicolagen"
+    "Map layers" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaartlagen"
           }
         }
       }
     },
-    "Neighbourhood figures": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buurtcijfers"
+    "Medium" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemiddeld"
           }
         }
       }
     },
-    "No": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nee"
+    "Metro" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metro"
           }
         }
       }
     },
-    "No backend is configured. Reports come from bundled sample data.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Er is geen backend ingesteld. Rapporten komen uit meegeleverde voorbeelddata."
+    "Monument" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monument"
           }
         }
       }
     },
-    "No report for this address": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geen rapport voor dit adres"
+    "Monument status" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monumentstatus"
           }
         }
       }
     },
-    "No saved homes yet": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nog geen bewaarde woningen"
+    "More info" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer info"
           }
         }
       }
     },
-    "Noise": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geluid"
+    "Nearby places" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaatsen in de buurt"
           }
         }
       }
     },
-    "Noise and air quality": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geluid en luchtkwaliteit"
+    "Neighbourhood" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buurt"
           }
         }
       }
     },
-    "Off": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uit"
+    "Neighbourhood and risk layers" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buurt- en risicolagen"
           }
         }
       }
     },
-    "Office": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kantoor"
+    "Neighbourhood figures" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buurtcijfers"
           }
         }
       }
     },
-    "On": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aan"
+    "Night" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nacht"
           }
         }
       }
     },
-    "Open listing": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open advertentie"
+    "No" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nee"
           }
         }
       }
     },
-    "Other": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overig"
+    "No backend is configured. Reports come from bundled sample data." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is geen backend ingesteld. Rapporten komen uit meegeleverde voorbeelddata."
           }
         }
       }
     },
-    "Owner-occupied": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Koopwoningen"
+    "No report for this address" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen rapport voor dit adres"
           }
         }
       }
     },
-    "Owners' association. All apartment owners in a building share maintenance costs through it.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vereniging van Eigenaren. Alle eigenaren in een gebouw delen via de VvE de onderhoudskosten."
+    "No saved homes yet" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen bewaarde woningen"
           }
         }
       }
     },
-    "Page %lld of %lld": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pagina %1$lld van %2$lld"
+    "No zones within 1 km" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen zones binnen 1 km"
           }
         }
       }
     },
-    "Park": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Park"
+    "Noise" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geluid"
           }
         }
       }
     },
-    "Paste link": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plak link"
+    "Noise and air quality" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geluid en luchtkwaliteit"
           }
         }
       }
     },
-    "Place": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plaats"
+    "Noise over a whole day" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geluid over een hele dag"
           }
         }
       }
     },
-    "Primary school": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Basisschool"
+    "Noise scale from 45 to over 80 decibels" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geluidsschaal van 45 tot meer dan 80 decibel"
           }
         }
       }
     },
-    "Privacy Policy": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Privacybeleid"
+    "Off" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uit"
           }
         }
       }
     },
-    "Recenter": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Centreren"
+    "Office" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kantoor"
           }
         }
       }
     },
-    "Registered on": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geregistreerd op"
+    "On" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aan"
           }
         }
       }
     },
-    "Replay onboarding": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Introductie opnieuw bekijken"
+    "Open listing" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open advertentie"
           }
         }
       }
     },
-    "Residential": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wonen"
+    "Other" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overig"
           }
         }
       }
     },
-    "Retail": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Winkel"
+    "Owner-occupied" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koopwoningen"
           }
         }
       }
     },
-    "Risks": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Risico’s"
+    "Owners' association. All apartment owners in a building share maintenance costs through it." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vereniging van Eigenaren. Alle eigenaren in een gebouw delen via de VvE de onderhoudskosten."
           }
         }
       }
     },
-    "Sample data": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voorbeelddata"
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina %1$lld van %2$lld"
           }
         }
       }
     },
-    "Save": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bewaar"
+    "Park" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Park"
           }
         }
       }
     },
-    "Saved": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bewaard"
+    "Paste link" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plak link"
           }
         }
       }
     },
-    "Search an address": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zoek een adres"
+    "Place" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaats"
           }
         }
       }
     },
-    "Search instead": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zoek handmatig"
+    "Primary school" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basisschool"
           }
         }
       }
     },
-    "See any home in 3D": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bekijk elke woning in 3D"
+    "Privacy Policy" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacybeleid"
           }
         }
       }
     },
-    "Share a link from any listing app and get a clear report in seconds.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deel een link vanuit elke woningapp en krijg binnen seconden een helder rapport."
+    "RIVM road traffic noise, Atlas Leefomgeving." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geluid van wegverkeer van het RIVM, Atlas Leefomgeving."
           }
         }
       }
     },
-    "Share a listing to Stoep or paste a link, then tap Save on the report.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deel een woning met Stoep of plak een link, en tik dan op Bewaar in het rapport."
+    "Recenter" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centreren"
           }
         }
       }
     },
-    "Share any listing, get the facts": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deel een woning, krijg de feiten"
+    "Registered on" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geregistreerd op"
           }
         }
       }
     },
-    "Share of homes lived in by their owner, the rest is rented out.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aandeel woningen waar de eigenaar zelf woont, de rest wordt verhuurd."
+    "Replay onboarding" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introductie opnieuw bekijken"
           }
         }
       }
     },
-    "Share of households with children living at home (CBS).": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aandeel huishoudens met thuiswonende kinderen (CBS)."
+    "Residential" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wonen"
           }
         }
       }
     },
-    "Short stay": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Logies"
+    "Retail" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Winkel"
           }
         }
       }
     },
-    "Skip": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overslaan"
+    "Risks" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risico’s"
           }
         }
       }
     },
-    "Something went wrong": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Er ging iets mis"
+    "River flood" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overstroming vanuit een rivier"
           }
         }
       }
     },
-    "Source: %@": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bron: %@"
+    "Sample data" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorbeelddata"
           }
         }
       }
     },
-    "Source: %@, %@": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bron: %1$@, %2$@"
+    "Save" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaar"
           }
         }
       }
     },
-    "Spot the risks before you bid": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zie de risico’s voordat je biedt"
+    "Saved" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaard"
           }
         }
       }
     },
-    "Stoep combines Dutch open data. Figures can be out of date; check them before you make an offer.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stoep combineert Nederlandse open data. Cijfers kunnen verouderd zijn; controleer ze voordat je een bod doet."
+    "Search an address" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoek een adres"
           }
         }
       }
     },
-    "Stoep combines public data to give you a first impression of a home. Values are indicative, not a valuation, and data can be incomplete or out of date. Always check with a surveyor, estate agent or notary before you make an offer.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stoep combineert openbare data voor een eerste indruk van een woning. Waarden zijn indicatief, geen taxatie, en data kan onvolledig of verouderd zijn. Check altijd bij een bouwkundige, makelaar of notaris voordat je een bod doet."
+    "Search instead" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoek handmatig"
           }
         }
       }
     },
-    "Stoep only reads the address from a shared link. It never loads or stores the listing itself.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stoep leest alleen het adres uit een gedeelde link. De advertentie zelf wordt nooit geladen of opgeslagen."
+    "See any home in 3D" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijk elke woning in 3D"
           }
         }
       }
     },
-    "Supermarket": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supermarkt"
+    "Share a link from any listing app and get a clear report in seconds." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deel een link vanuit elke woningapp en krijg binnen seconden een helder rapport."
           }
         }
       }
     },
-    "Switch to 2D": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Naar 2D"
+    "Share a listing to Stoep or paste a link, then tap Save on the report." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deel een woning met Stoep of plak een link, en tik dan op Bewaar in het rapport."
           }
         }
       }
     },
-    "Switch to 3D": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Naar 3D"
+    "Share any listing, get the facts" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deel een woning, krijg de feiten"
           }
         }
       }
     },
-    "Tap a neighbourhood": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tik op een buurt"
+    "Share of homes lived in by their owner, the rest is rented out." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aandeel woningen waar de eigenaar zelf woont, de rest wordt verhuurd."
           }
         }
       }
     },
-    "Terms of Use": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gebruiksvoorwaarden"
+    "Share of households with children living at home (CBS)." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aandeel huishoudens met thuiswonende kinderen (CBS)."
           }
         }
       }
     },
-    "The WOZ value is the municipality's yearly valuation for property tax, set on 1 January of the year before.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De WOZ-waarde is de jaarlijkse waardering van de gemeente voor de belastingen, vastgesteld op 1 januari van het jaar ervoor."
+    "Short stay" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logies"
           }
         }
       }
     },
-    "The building": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Het gebouw"
+    "Skip" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overslaan"
           }
         }
       }
     },
-    "The latest WOZ value indexed with the CBS house price index. A rough guide, not a valuation.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De laatste WOZ-waarde, geïndexeerd met de CBS-prijsindex voor woningen. Een grove indicatie, geen taxatie."
+    "Something went wrong" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er ging iets mis"
           }
         }
       }
     },
-    "The municipality's yearly value of a home, used for property tax.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De jaarlijkse waarde die de gemeente aan een woning geeft, voor de belastingen."
+    "Source: %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bron: %@"
           }
         }
       }
     },
-    "The official Dutch energy label, from A++++ (very efficient) to G (very inefficient).": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Het officiële energielabel, van A++++ (heel zuinig) tot G (heel onzuinig)."
+    "Source: %@, %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bron: %1$@, %2$@"
           }
         }
       }
     },
-    "The official energy rating, from A++++ to G.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De officiële energiescore, van A++++ tot G."
+    "Spot the risks before you bid" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zie de risico’s voordat je biedt"
           }
         }
       }
     },
-    "The year construction was finished, from the national building register (BAG).": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Het jaar waarin de bouw klaar was, uit de Basisregistratie Adressen en Gebouwen (BAG)."
+    "Stoep combines Dutch open data. Figures can be out of date; check them before you make an offer." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoep combineert Nederlandse open data. Cijfers kunnen verouderd zijn; controleer ze voordat je een bod doet."
           }
         }
       }
     },
-    "This is an apartment building, so there is likely a VvE. You pay a monthly fee for shared maintenance; ask for the minutes and the reserve fund.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dit is een appartementengebouw, dus er is waarschijnlijk een VvE. Je betaalt maandelijks voor gezamenlijk onderhoud; vraag naar de notulen en de reserves."
+    "Stoep combines public data to give you a first impression of a home. Values are indicative, not a valuation, and data can be incomplete or out of date. Always check with a surveyor, estate agent or notary before you make an offer." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoep combineert openbare data voor een eerste indruk van een woning. Waarden zijn indicatief, geen taxatie, en data kan onvolledig of verouderd zijn. Check altijd bij een bouwkundige, makelaar of notaris voordat je een bod doet."
           }
         }
       }
     },
-    "This looks like a single-family home, so there is probably no VvE. You pay for all maintenance yourself.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dit lijkt een eengezinswoning, dus er is waarschijnlijk geen VvE. Je betaalt al het onderhoud zelf."
+    "Stoep only reads the address from a shared link. It never loads or stores the listing itself." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoep leest alleen het adres uit een gedeelde link. De advertentie zelf wordt nooit geladen of opgeslagen."
           }
         }
       }
     },
-    "Train station": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Treinstation"
+    "Sunlight" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zonlicht"
           }
         }
       }
     },
-    "Tram stop": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tramhalte"
+    "Sunny side: %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zonnige kant: %@"
           }
         }
       }
     },
-    "Try Stoep Pro free for 3 days": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probeer Stoep Pro 3 dagen gratis"
+    "Supermarket" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supermarkt"
           }
         }
       }
     },
-    "Try a layer": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probeer een laag"
+    "Switch to 2D" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naar 2D"
           }
         }
       }
     },
-    "Try again": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probeer opnieuw"
+    "Switch to 3D" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naar 3D"
           }
         }
       }
     },
-    "Try typing the address instead.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Typ het adres in plaats daarvan."
+    "Tap a neighbourhood" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik op een buurt"
           }
         }
       }
     },
-    "Unknown": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Onbekend"
+    "Terms of Use" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruiksvoorwaarden"
           }
         }
       }
     },
-    "Unlimited reports": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Onbeperkt rapporten"
+    "The WOZ value is the municipality's yearly valuation for property tax, set on 1 January of the year before." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De WOZ-waarde is de jaarlijkse waardering van de gemeente voor de belastingen, vastgesteld op 1 januari van het jaar ervoor."
           }
         }
       }
     },
-    "Usable floor area in square metres as registered in the BAG.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gebruiksoppervlakte in vierkante meters zoals geregistreerd in de BAG."
+    "The building" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het gebouw"
           }
         }
       }
     },
-    "Use": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gebruik"
+    "The latest WOZ value indexed with the CBS house price index. A rough guide, not a valuation." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De laatste WOZ-waarde, geïndexeerd met de CBS-prijsindex voor woningen. Een grove indicatie, geen taxatie."
           }
         }
       }
     },
-    "Value": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waarde"
+    "The municipality's yearly value of a home, used for property tax." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De jaarlijkse waarde die de gemeente aan een woning geeft, voor de belastingen."
           }
         }
       }
     },
-    "Version %@": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versie %@"
+    "The official Dutch energy label, from A++++ (very efficient) to G (very inefficient)." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het officiële energielabel, van A++++ (heel zuinig) tot G (heel onzuinig)."
           }
         }
       }
     },
-    "Very efficient. Expect low energy bills.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Heel zuinig. Reken op een lage energierekening."
+    "The official energy rating, from A++++ to G." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De officiële energiescore, van A++++ tot G."
           }
         }
       }
     },
-    "WOZ": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WOZ"
+    "The sun is down" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De zon is onder"
           }
         }
       }
     },
-    "WOZ value %@": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WOZ-waarde %@"
+    "The sun is up" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De zon is op"
           }
         }
       }
     },
-    "WOZ value history": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verloop WOZ-waarde"
+    "The year construction was finished, from the national building register (BAG)." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het jaar waarin de bouw klaar was, uit de Basisregistratie Adressen en Gebouwen (BAG)."
           }
         }
       }
     },
-    "We couldn't find data for this home yet.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We hebben nog geen data voor deze woning."
+    "This is an apartment building, so there is likely a VvE. You pay a monthly fee for shared maintenance; ask for the minutes and the reserve fund." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit is een appartementengebouw, dus er is waarschijnlijk een VvE. Je betaalt maandelijks voor gezamenlijk onderhoud; vraag naar de notulen en de reserves."
           }
         }
       }
     },
-    "We couldn't find this address": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We konden dit adres niet vinden"
+    "This looks like a single-family home, so there is probably no VvE. You pay for all maintenance yourself." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit lijkt een eengezinswoning, dus er is waarschijnlijk geen VvE. Je betaalt al het onderhoud zelf."
           }
         }
       }
     },
-    "We couldn't load this report. Please try again.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We konden dit rapport niet laden. Probeer het opnieuw."
+    "Time of day" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tijdstip"
           }
         }
       }
     },
-    "What the building is registered for. Only residential use can be lived in without a permit.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waarvoor het gebouw is geregistreerd. Alleen met een woonfunctie mag je er zonder vergunning wonen."
+    "Train station" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treinstation"
           }
         }
       }
     },
-    "Which home?": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Welke woning?"
+    "Tram stop" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tramhalte"
           }
         }
       }
     },
-    "With more than one home in the building there is usually a VvE (owners' association).": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Met meer dan één woning in het gebouw is er meestal een VvE (Vereniging van Eigenaren)."
+    "Try Stoep Pro free for 3 days" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probeer Stoep Pro 3 dagen gratis"
           }
         }
       }
     },
-    "Year": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jaar"
+    "Try a layer" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probeer een laag"
           }
         }
       }
     },
-    "Yes": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ja"
+    "Try again" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probeer opnieuw"
           }
         }
       }
     },
-    "You're offline": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je bent offline"
+    "Try typing the address instead." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typ het adres in plaats daarvan."
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onbekend"
+          }
+        }
+      }
+    },
+    "Unlimited reports" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onbeperkt rapporten"
+          }
+        }
+      }
+    },
+    "Usable floor area in square metres as registered in the BAG." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruiksoppervlakte in vierkante meters zoals geregistreerd in de BAG."
+          }
+        }
+      }
+    },
+    "Use" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruik"
+          }
+        }
+      }
+    },
+    "Value" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waarde"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versie %@"
+          }
+        }
+      }
+    },
+    "Very efficient. Expect low energy bills." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heel zuinig. Reken op een lage energierekening."
+          }
+        }
+      }
+    },
+    "WOZ" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WOZ"
+          }
+        }
+      }
+    },
+    "WOZ value %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WOZ-waarde %@"
+          }
+        }
+      }
+    },
+    "WOZ value history" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verloop WOZ-waarde"
+          }
+        }
+      }
+    },
+    "We couldn't find data for this home yet." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We hebben nog geen data voor deze woning."
+          }
+        }
+      }
+    },
+    "We couldn't find this address" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We konden dit adres niet vinden"
+          }
+        }
+      }
+    },
+    "We couldn't load this report. Please try again." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We konden dit rapport niet laden. Probeer het opnieuw."
+          }
+        }
+      }
+    },
+    "What the building is registered for. Only residential use can be lived in without a permit." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waarvoor het gebouw is geregistreerd. Alleen met een woonfunctie mag je er zonder vergunning wonen."
+          }
+        }
+      }
+    },
+    "Which home?" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welke woning?"
+          }
+        }
+      }
+    },
+    "With more than one home in the building there is usually a VvE (owners' association)." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met meer dan één woning in het gebouw is er meestal een VvE (Vereniging van Eigenaren)."
+          }
+        }
+      }
+    },
+    "Year" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaar"
+          }
+        }
+      }
+    },
+    "Yes" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
+          }
+        }
+      }
+    },
+    "You're offline" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je bent offline"
+          }
+        }
+      }
+    },
+    "east" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "oost"
+          }
+        }
+      }
+    },
+    "north" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "noord"
+          }
+        }
+      }
+    },
+    "north-east" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "noordoost"
+          }
+        }
+      }
+    },
+    "north-west" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "noordwest"
+          }
+        }
+      }
+    },
+    "south" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zuid"
+          }
+        }
+      }
+    },
+    "south-east" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zuidoost"
+          }
+        }
+      }
+    },
+    "south-west" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zuidwest"
+          }
+        }
+      }
+    },
+    "west" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "west"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }
