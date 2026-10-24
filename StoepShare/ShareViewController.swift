@@ -1,3 +1,4 @@
+import MapKit
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
@@ -48,6 +49,8 @@ final class ShareModel {
     }
 
     private(set) var phase: Phase = .loading
+    /// A map snapshot around the parsed address, or `nil` while it's made or if the address can't be placed.
+    private(set) var preview: UIImage?
 
     var appLink: AppLink? {
         switch phase {
@@ -61,10 +64,44 @@ final class ShareModel {
         let url = await Self.firstURL(in: items)
         if let url, let address = ListingURLParser.parse(url) {
             phase = .parsed(address, url)
+            preview = await Self.mapPreview(for: address)
         } else {
             phase = .unreadable(url)
         }
     }
+
+    /// Places the address with Apple's geocoder and snapshots the map around it. MapKit, not Mapbox:
+    /// a snapshot stays well inside the extension's memory limit.
+    private static func mapPreview(for address: ParsedListingAddress) async -> UIImage? {
+        let query = [ "\(address.street) \(address.number)", address.city, "Nederland"].compactMap { $0 }.joined(separator: ", ")
+        guard let request = MKGeocodingRequest(addressString: query),
+              let location = try? await request.mapItems.first?.location else { return nil }
+
+        let options = MKMapSnapshotter.Options()
+        options.region = MKCoordinateRegion(center: location.coordinate, latitudinalMeters: 450, longitudinalMeters: 450)
+        options.size = previewSize
+        options.pointOfInterestFilter = .excludingAll
+        guard let snapshot = try? await MKMapSnapshotter(options: options).start() else { return nil }
+
+        let accent = UIColor(named: "AccentColor") ?? .systemBlue
+        let onAccent = UIColor(named: "OnAccent") ?? .white
+        return UIGraphicsImageRenderer(size: previewSize).image { _ in
+            snapshot.image.draw(at: .zero)
+            let point = snapshot.point(for: location.coordinate)
+            let pin = CGRect(x: point.x - 18, y: point.y - 18, width: 36, height: 36)
+            UIColor.white.setFill()
+            UIBezierPath(ovalIn: pin.insetBy(dx: -2, dy: -2)).fill()
+            accent.setFill()
+            UIBezierPath(ovalIn: pin).fill()
+            let house = UIImage(systemName: "house.fill", withConfiguration: UIImage.SymbolConfiguration(pointSize: 15, weight: .semibold))?
+                .withTintColor(onAccent, renderingMode: .alwaysOriginal)
+            if let house {
+                house.draw(at: CGPoint(x: point.x - house.size.width / 2, y: point.y - house.size.height / 2))
+            }
+        }
+    }
+
+    private static let previewSize = CGSize(width: 360, height: 230)
 
     private static func firstURL(in items: [NSExtensionItem]) async -> URL? {
         for provider in items.flatMap({ $0.attachments ?? [] }) {
@@ -89,41 +126,59 @@ struct ShareView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
+            VStack(alignment: .leading, spacing: 16) {
                 switch model.phase {
                 case .loading:
                     ProgressView()
+                        .frame(maxWidth: .infinity)
                 case .parsed(let address, _):
-                    VStack(spacing: 6) {
-                        Image(systemName: "house.fill")
-                            .font(.largeTitle)
-                            .foregroundStyle(Color.accentColor)
+                    mapPreview
+                    VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: "\(address.street) \(address.number)\(address.suffix.map { "-\($0.uppercased())" } ?? "")")
                             .stoepFont(.title)
+                            .foregroundStyle(.stoepInk)
                         if let city = address.city {
-                            Text(verbatim: city).foregroundStyle(.secondary)
+                            Text(verbatim: city)
+                                .font(.stoep(.subheadline))
+                                .foregroundStyle(.stoepInkSecondary)
                         }
                     }
                     .accessibilityElement(children: .combine)
+                    Text("Stoep only reads the address from a shared link. It never loads or stores the listing itself.")
+                        .font(.stoep(.footnote))
+                        .foregroundStyle(.stoepInkSecondary)
                 case .unreadable:
-                    ContentUnavailableView(
-                        "No address found",
-                        systemImage: "mappin.slash",
-                        description: Text("Open Stoep to search for the address instead.")
-                    )
+                    ContentUnavailableView {
+                        Label {
+                            Text("No address found")
+                                .font(.stoep(.section))
+                                .foregroundStyle(.stoepInk)
+                        } icon: {
+                            Image(systemName: "mappin.slash")
+                                .foregroundStyle(.stoepInkSecondary)
+                        }
+                    } description: {
+                        Text("Open Stoep to search for the address instead.")
+                            .font(.stoep(.subheadline))
+                            .foregroundStyle(.stoepInkSecondary)
+                    }
                 }
 
-                Spacer()
+                Spacer(minLength: 0)
 
                 Button(action: open) {
                     Text("Open in Stoep")
-                        .frame(maxWidth: .infinity)
+                        .font(.stoep(.headline))
+                        .foregroundStyle(.stoepOnAccent)
+                        .frame(maxWidth: .infinity, minHeight: 54)
+                        .background(.stoepAccent, in: .capsule)
                 }
-                .buttonStyle(.glassProminent)
-                .controlSize(.large)
+                .buttonStyle(.plain)
+                .opacity(model.appLink == nil ? 0.4 : 1)
                 .disabled(model.appLink == nil)
             }
             .padding(24)
+            .background(.stoepSurface)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(role: .cancel, action: cancel)
@@ -134,5 +189,26 @@ struct ShareView: View {
         }
         .tint(.stoepAccent)
         .font(.stoep(.body))
+    }
+
+    private var mapPreview: some View {
+        ZStack {
+            Rectangle().fill(.stoepTile)
+            if let preview = model.preview {
+                Image(uiImage: preview)
+                    .resizable()
+                    .scaledToFill()
+                    .transition(.opacity)
+            } else {
+                Image(systemName: "map")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.stoepInkTertiary)
+            }
+        }
+        .frame(height: 230)
+        .frame(maxWidth: .infinity)
+        .clipShape(.rect(cornerRadius: 24))
+        .animation(.easeOut(duration: 0.25), value: model.preview != nil)
+        .accessibilityHidden(true)
     }
 }

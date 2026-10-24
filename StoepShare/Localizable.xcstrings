@@ -40,6 +40,16 @@
           }
         }
       }
+    },
+    "Stoep only reads the address from a shared link. It never loads or stores the listing itself.": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoep leest alleen het adres uit een gedeelde link. De advertentie zelf wordt nooit geladen of opgeslagen."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
