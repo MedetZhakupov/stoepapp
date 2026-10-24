@@ -32,23 +32,36 @@ struct OnboardingView: View {
             }
 
             VStack(spacing: 12) {
-                if page == 3 { Spacer().frame(height: 50) } else { Spacer() }
-                if page == 2 {
-                    RiskLayerChips(selection: $riskLayer)
+                if page == 3 {
+                    // The panel moves up; the sample report sits at peek with the hint just above it.
+                    Spacer().frame(height: 50)
+                    panel
+                    Spacer()
+                    if !interactedPages.contains(page) {
+                        HintLabel(text: hint)
+                            .transition(.opacity)
+                            .padding(.bottom, PresentationDetent.peekHeight + 8)
+                    }
+                } else {
+                    Spacer()
+                    if page == 2 {
+                        RiskLayerChips(selection: $riskLayer)
+                    }
+                    if !interactedPages.contains(page) {
+                        HintLabel(text: hint)
+                            .transition(.opacity)
+                    }
+                    panel
                 }
-                if !interactedPages.contains(page) {
-                    HintLabel(text: hint)
-                        .transition(.opacity)
-                }
-                panel
-                if page == 3 { Spacer() }
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 8)
         }
         .overlay(alignment: .topTrailing) {
             Button("Skip") { presentPaywall() }
+                .font(.stoep(.headline))
                 .buttonStyle(.glass)
+                .buttonBorderShape(.capsule)
                 .padding(.trailing, 16)
         }
         .animation(.spring, value: page)
@@ -64,10 +77,12 @@ struct OnboardingView: View {
         }
         .sheet(isPresented: $showsSampleReport) {
             Group {
-                if let sampleReport { ReportView(report: sampleReport, detent: sampleDetent) }
+                if let sampleReport { ReportView(report: sampleReport, detent: sampleDetent, expand: { sampleDetent = $0 }) }
             }
             .presentationDetents([.peek, .medium], selection: $sampleDetent)
             .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+            .presentationBackground(.stoepSurface)
+            .presentationCornerRadius(StoepRadius.sheet)
             .interactiveDismissDisabled()
         }
         .fullScreenCover(isPresented: $showsPaywall) {
@@ -85,10 +100,11 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(headline)
                     .stoepFont(.display)
+                    .foregroundStyle(.stoepInk)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(subtitle)
                     .font(.stoep(.body))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.stoepInkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .id(page)
@@ -100,15 +116,18 @@ struct OnboardingView: View {
                 Button {
                     next()
                 } label: {
-                    Text("Continue").padding(.horizontal, 8)
+                    Text("Continue")
+                        .font(.stoep(.headline))
+                        .padding(.horizontal, 8)
                 }
                 .buttonStyle(.glassProminent)
+                .tint(.stoepAccent)
                 .controlSize(.large)
             }
         }
         .padding(22)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassEffect(.regular, in: .rect(cornerRadius: 32))
+        .glassEffect(.regular, in: .rect(cornerRadius: StoepRadius.panel))
         .gesture(
             DragGesture(minimumDistance: 30).onEnded { value in
                 if value.translation.width < -50 { next() }
@@ -276,10 +295,10 @@ private struct RiskLayerChips: View {
                             .font(.stoep(.subheadline, weight: .semibold))
                             .padding(.horizontal, 14)
                             .padding(.vertical, 10)
-                            .foregroundStyle(selection == layer ? Color.white : .primary)
+                            .foregroundStyle(selection == layer ? Color.stoepOnAccent : .stoepInk)
                     }
                     .buttonStyle(.plain)
-                    .glassEffect(selection == layer ? .regular.tint(.accentColor).interactive() : .regular.interactive(), in: .capsule)
+                    .glassEffect(selection == layer ? .regular.tint(.stoepAccent).interactive() : .regular.interactive(), in: .capsule)
                     .accessibilityAddTraits(selection == layer ? .isSelected : [])
                 }
             }
@@ -293,19 +312,19 @@ private struct NeighbourhoodCallout: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text(verbatim: neighbourhood.name).font(.stoep(.headline))
+                Text(verbatim: neighbourhood.name).font(.stoep(.headline)).foregroundStyle(.stoepInk)
                 Spacer()
                 Text(neighbourhood.score, format: .number.precision(.fractionLength(1)))
                     .font(.stoep(.value))
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(.stoepAccentText)
             }
             Text(verbatim: neighbourhood.localizedSummary)
                 .font(.stoep(.subheadline))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.stoepInkSecondary)
         }
         .padding(16)
         .frame(maxWidth: 320)
-        .glassEffect(.regular, in: .rect(cornerRadius: 20))
+        .glassEffect(.regular, in: .rect(cornerRadius: StoepRadius.card))
         .accessibilityElement(children: .combine)
     }
 }
@@ -330,8 +349,8 @@ private struct PageDots: View {
         HStack(spacing: 6) {
             ForEach(0..<count, id: \.self) { index in
                 Capsule()
-                    .fill(index == current ? Color.accentColor : Color.secondary.opacity(0.4))
-                    .frame(width: index == current ? 18 : 7, height: 7)
+                    .fill(index == current ? Color.stoepAccent : Color.stoepInk.opacity(0.25))
+                    .frame(width: index == current ? 20 : 8, height: 8)
             }
         }
         .accessibilityElement()

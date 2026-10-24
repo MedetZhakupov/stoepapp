@@ -11,8 +11,11 @@ struct PaywallView: View {
     var body: some View {
         SubscriptionStoreView(groupID: SubscriptionStore.groupID) {
             VStack(alignment: .leading, spacing: 20) {
+                PaywallMapHeader()
+
                 Text("Try Stoep Pro free for 3 days")
                     .stoepFont(.display)
+                    .foregroundStyle(.stoepInk)
                     .fixedSize(horizontal: false, vertical: true)
 
                 VStack(alignment: .leading, spacing: 14) {
@@ -29,12 +32,13 @@ struct PaywallView: View {
                     }
                 }
                 .font(.stoep(.footnote))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.stoepInkSecondary)
             }
             .padding(.horizontal, 24)
-            .padding(.top, 72)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .tint(.stoepAccent)
+        .background(.stoepBackground)
         .storeButton(.visible, for: .restorePurchases)
         .storeButton(.hidden, for: .cancellation)
         .subscriptionStorePolicyDestination(url: Legal.termsURL, for: .termsOfService)
@@ -70,11 +74,40 @@ private struct BenefitRow: View {
 
     var body: some View {
         Label {
-            Text(text).font(.stoep(.body))
+            Text(text).font(.stoep(.body)).foregroundStyle(.stoepInk)
         } icon: {
             Image(systemName: systemImage)
-                .foregroundStyle(Color.accentColor)
-                .font(.title2)
+                .foregroundStyle(.stoepAccentText)
+                .font(.system(size: 28))
+                .frame(width: 36)
         }
+    }
+}
+
+/// The live map with a sun study around the sample house, fading into the page.
+private struct PaywallMapHeader: View {
+    @State private var map: MapState = {
+        let map = MapState()
+        map.interactive = false
+        return map
+    }()
+
+    var body: some View {
+        StoepMap(state: map)
+            .frame(height: 330)
+            .clipShape(.rect(cornerRadius: StoepRadius.card))
+            .mask {
+                LinearGradient(stops: [.init(color: .black, location: 0.6), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom)
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .task {
+                guard let house = OnboardingData.load()?.house.coordinate else { return }
+                // Mid-afternoon, so the shadows and the sun path read well.
+                let afternoon = Calendar.current.startOfDay(for: .now).addingTimeInterval(15 * 3600)
+                map.highlightedBuilding = house
+                map.sunStudy = SunStudy(center: house, date: afternoon)
+                map.move(to: MapCamera(center: house, zoom: 17, pitch: 60, bearing: 20), transition: .jump)
+            }
     }
 }
