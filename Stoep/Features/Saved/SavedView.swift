@@ -11,9 +11,18 @@ struct SavedView: View {
             Group {
                 if homes.isEmpty {
                     ContentUnavailableView {
-                        Label("No saved homes yet", systemImage: "heart")
+                        Label {
+                            Text("No saved homes yet")
+                                .font(.stoep(.section))
+                                .foregroundStyle(.stoepInk)
+                        } icon: {
+                            Image(systemName: "heart")
+                                .foregroundStyle(.stoepAccentText)
+                        }
                     } description: {
                         Text("Share a listing to Stoep or paste a link, then tap Save on the report.")
+                            .font(.stoep(.subheadline))
+                            .foregroundStyle(.stoepInkSecondary)
                     } actions: {
                         PasteButton(payloadType: String.self) { strings in
                             guard let text = strings.first else { return }
@@ -22,6 +31,8 @@ struct SavedView: View {
                                 app.explore.openPasted(text)
                             }
                         }
+                        .tint(.stoepAccent)
+                        .buttonBorderShape(.capsule)
                     }
                 } else {
                     List {
@@ -33,15 +44,21 @@ struct SavedView: View {
                                 } label: {
                                     SavedHomeRow(home: home)
                                 }
-                                .foregroundStyle(.primary)
+                                .listRowBackground(Color.stoepSurface)
+                                .listRowSeparatorTint(.stoepSeparator)
                             }
                             .onDelete(perform: delete)
                         } footer: {
                             Text("\(homes.count) homes")
+                                .font(.stoep(.footnote))
+                                .foregroundStyle(.stoepInkSecondary)
                         }
                     }
+                    .scrollContentBackground(.hidden)
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(.stoepGroupedBackground)
             .navigationTitle(Text("Saved"))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -67,24 +84,28 @@ struct SavedHomeRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
+            MapThumbnail(bagId: home.bagId, coordinate: .init(latitude: home.lat, longitude: home.lon))
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: home.nickname ?? home.addressLine1)
                     .font(.stoep(.headline))
+                    .foregroundStyle(.stoepInk)
                 Text(verbatim: home.nickname == nil ? home.city : "\(home.addressLine1), \(home.city)")
                     .font(.stoep(.subheadline))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.stoepInkSecondary)
                 if let low = home.estimateLow, let high = home.estimateHigh {
                     ValueRangeText(low: low, high: high)
                         .font(.stoep(.subheadline, weight: .semibold))
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(.stoepAccentText)
                 }
             }
-            Spacer()
+            Spacer(minLength: 8)
             if let label = home.energyLabel {
                 EnergyLabelBadge(label: label)
             }
         }
         .padding(.vertical, 4)
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
     }
 }

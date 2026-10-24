@@ -9,43 +9,74 @@ struct AboutView: View {
         List {
             Section {
                 if SubscriptionStore.paywallEnabled {
-                    Button("Manage subscription") { showsManageSubscription = true }
+                    actionRow("Manage subscription") { showsManageSubscription = true }
                 }
-                Button("Replay onboarding") { onboardingDone = false }
-                Button("Language") {
+                actionRow("Replay onboarding") { onboardingDone = false }
+                actionRow("Language") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
             }
+            .listRowBackground(Color.stoepSurface)
 
             Section {
                 ForEach(DataSource.all) { source in
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: source.name).font(.stoep(.headline))
-                        Text(source.feeds).font(.stoep(.subheadline))
-                        Text(verbatim: source.licence).font(.stoep(.caption)).foregroundStyle(.secondary)
+                        Text(verbatim: source.name).font(.stoep(.headline)).foregroundStyle(.stoepInk)
+                        Text(source.feeds).font(.stoep(.subheadline)).foregroundStyle(.stoepInk)
+                        Text(verbatim: source.licence).font(.stoep(.caption)).foregroundStyle(.stoepInkSecondary)
                     }
                     .accessibilityElement(children: .combine)
                 }
             } header: {
-                Text("Data sources")
+                sectionHeader("Data sources")
             } footer: {
                 Text("Stoep only reads the address from a shared link. It never loads or stores the listing itself.")
+                    .font(.stoep(.footnote))
+                    .foregroundStyle(.stoepInkSecondary)
             }
-
-            Section("Disclaimer") {
-                Text("Stoep combines public data to give you a first impression of a home. Values are indicative, not a valuation, and data can be incomplete or out of date. Always check with a surveyor, estate agent or notary before you make an offer.")
-                    .font(.stoep(.callout))
-            }
+            .listRowBackground(Color.stoepSurface)
 
             Section {
-                Link("Terms of Use", destination: Legal.termsURL)
-                Link("Privacy Policy", destination: Legal.privacyURL)
+                Text("Stoep combines public data to give you a first impression of a home. Values are indicative, not a valuation, and data can be incomplete or out of date. Always check with a surveyor, estate agent or notary before you make an offer.")
+                    .font(.stoep(.callout))
+                    .foregroundStyle(.stoepInk)
+            } header: {
+                sectionHeader("Disclaimer")
+            }
+            .listRowBackground(Color.stoepSurface)
+
+            Section {
+                Link(destination: Legal.termsURL) { actionLabel("Terms of Use") }
+                Link(destination: Legal.privacyURL) { actionLabel("Privacy Policy") }
             } footer: {
                 Text("Version \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
+                    .font(.stoep(.footnote))
+                    .foregroundStyle(.stoepInkSecondary)
             }
+            .listRowBackground(Color.stoepSurface)
         }
+        .listRowSeparatorTint(.stoepSeparator)
+        .scrollContentBackground(.hidden)
+        .background(.stoepGroupedBackground)
         .navigationTitle(Text("About"))
         .manageSubscriptionsSheet(isPresented: $showsManageSubscription, subscriptionGroupID: SubscriptionStore.groupID)
+    }
+
+    private func actionRow(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) { actionLabel(title) }
+    }
+
+    private func actionLabel(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.stoep(.body))
+            .foregroundStyle(.stoepAccentText)
+    }
+
+    private func sectionHeader(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .textCase(.uppercase)
+            .font(.stoep(.caption))
+            .foregroundStyle(.stoepInkSecondary)
     }
 }
 
