@@ -8,9 +8,14 @@ struct ReportSectionView<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label(title, systemImage: systemImage)
-                .font(.stoep(.section))
-                .accessibilityAddTraits(.isHeader)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: systemImage).foregroundStyle(.stoepAccentText)
+            }
+            .font(.stoep(.section))
+            .foregroundStyle(.stoepInk)
+            .accessibilityAddTraits(.isHeader)
             content
             if let source {
                 SourceFootnote(source: source)
@@ -18,7 +23,7 @@ struct ReportSectionView<Content: View>: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background.secondary, in: .rect(cornerRadius: 20))
+        .background(.stoepTile, in: .rect(cornerRadius: StoepRadius.card))
     }
 }
 
@@ -33,11 +38,11 @@ struct FactRow<Value: View>: View {
             HStack(alignment: .firstTextBaseline) {
                 labelView
                 Spacer(minLength: 12)
-                value.font(.stoep(.value)).multilineTextAlignment(.trailing)
+                value.font(.stoep(.value)).foregroundStyle(.stoepInk).multilineTextAlignment(.trailing)
             }
             VStack(alignment: .leading, spacing: 4) {
                 labelView
-                value.font(.stoep(.value))
+                value.font(.stoep(.value)).foregroundStyle(.stoepInk)
             }
         }
         .accessibilityElement(children: .combine)
@@ -45,7 +50,7 @@ struct FactRow<Value: View>: View {
 
     private var labelView: some View {
         HStack(spacing: 4) {
-            Text(label).foregroundStyle(.secondary)
+            Text(label).font(.stoep(.body)).foregroundStyle(.stoepInkSecondary)
             if let info {
                 InfoButton(text: info)
             }
@@ -63,7 +68,7 @@ struct InfoButton: View {
         } label: {
             Image(systemName: "info.circle")
                 .imageScale(.small)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.stoepInkSecondary)
         }
         .buttonStyle(.borderless)
         .accessibilityLabel(Text("More info"))
@@ -90,7 +95,7 @@ struct SourceFootnote: View {
             }
         }
         .font(.stoep(.source))
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.stoepInkSecondary)
     }
 }
 
@@ -100,10 +105,10 @@ struct RiskCapsule: View {
 
     var body: some View {
         Text(level.title)
-            .font(.stoep(.subheadline, weight: .semibold))
+            .font(.stoep(.subheadline, weight: .bold))
             .padding(.horizontal, 10)
             .padding(.vertical, 3)
-            .foregroundStyle(level.color)
+            .foregroundStyle(level.textColor)
             .background(level.color.opacity(0.15), in: .capsule)
     }
 }
@@ -118,6 +123,7 @@ extension RiskLevel {
         }
     }
 
+    /// System status colour, used for tints and map overlays.
     var color: Color {
         switch self {
         case .low: .green
@@ -125,6 +131,26 @@ extension RiskLevel {
         case .high: .red
         case .unknown: .gray
         }
+    }
+
+    /// Text colour for the risk word on a 15% tint of `color` (WCAG AA in both modes).
+    var textColor: Color {
+        switch self {
+        case .low: .stoepRiskLowText
+        case .medium: .stoepRiskMediumText
+        case .high: .stoepRiskHighText
+        case .unknown: .stoepInkSecondary
+        }
+    }
+
+    /// Flood depth in metres: low under 0.2 m, high from 0.5 m.
+    init(floodDepthM depth: Double) {
+        self = depth < 0.2 ? .low : depth < 0.5 ? .medium : .high
+    }
+
+    /// Lden noise in dB: low under 55, high from 65.
+    init(noiseDb db: Int) {
+        self = db < 55 ? .low : db < 65 ? .medium : .high
     }
 }
 
@@ -134,12 +160,15 @@ struct EnergyLabelBadge: View {
     var body: some View {
         Text(verbatim: label)
             .font(.stoep(.energyLetter))
-            .foregroundStyle(.white)
+            // Dark in both modes so every label colour stays readable.
+            .foregroundStyle(Self.letterColor)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
-            .background(color, in: .rect(cornerRadius: 6))
+            .background(color, in: .rect(cornerRadius: StoepRadius.badge))
             .accessibilityLabel(Text("Energy label \(label)"))
     }
+
+    private static let letterColor = Color(red: 0x0F / 255, green: 0x1A / 255, blue: 0x3A / 255)
 
     private var color: Color {
         switch label.prefix(1) {

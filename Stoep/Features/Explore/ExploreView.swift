@@ -45,6 +45,8 @@ struct ExploreView: View {
                 .presentationDetents([.peek, .medium, .large], selection: $model.detent)
                 .presentationBackgroundInteraction(.enabled(upThrough: .medium))
                 .presentationContentInteraction(.scrolls)
+                .presentationBackground(.stoepSurface)
+                .presentationCornerRadius(StoepRadius.sheet)
         }
         .sheet(isPresented: $model.isPaywallPresented, onDismiss: model.paywallDismissed) {
             PaywallView { model.isPaywallPresented = false }

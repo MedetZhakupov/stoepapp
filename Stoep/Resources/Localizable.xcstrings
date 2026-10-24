@@ -31,6 +31,16 @@
         }
       }
     },
+    "%lld h of daylight" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld uur daglicht"
+          }
+        }
+      }
+    },
     "%lld homes" : {
       "localizations" : {
         "en" : {
@@ -71,6 +81,16 @@
         }
       }
     },
+    "3 days free, then %@ per month" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 dagen gratis, daarna %@ per maand"
+          }
+        }
+      }
+    },
     "3D reports for any home" : {
       "localizations" : {
         "nl" : {
@@ -101,6 +121,16 @@
         }
       }
     },
+    "A report and a 3D map for any Dutch address." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een rapport en een 3D-kaart voor elk Nederlands adres."
+          }
+        }
+      }
+    },
     "About" : {
       "localizations" : {
         "nl" : {
@@ -127,6 +157,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adressen zoeken en coördinaten"
+          }
+        }
+      }
+    },
+    "Address search: PDOK Locatieserver" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adressen zoeken: PDOK Locatieserver"
+          }
+        }
+      }
+    },
+    "Addresses" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adressen"
           }
         }
       }
@@ -217,6 +267,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gemiddeld jaarinkomen per huishouden in de buurt (CBS)."
+          }
+        }
+      }
+    },
+    "Back to now" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terug naar nu"
           }
         }
       }
@@ -317,6 +377,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Controleer het adres en zoek opnieuw: %@"
+          }
+        }
+      }
+    },
+    "Clear and search again" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wissen en opnieuw zoeken"
           }
         }
       }
@@ -621,6 +691,16 @@
         }
       }
     },
+    "Gathering open data for this home…" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open data voor deze woning verzamelen…"
+          }
+        }
+      }
+    },
     "Glossary" : {
       "localizations" : {
         "nl" : {
@@ -681,6 +761,16 @@
         }
       }
     },
+    "High · %@ and up" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoog · vanaf %@"
+          }
+        }
+      }
+    },
     "Homes in the building" : {
       "localizations" : {
         "nl" : {
@@ -707,6 +797,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hoe warm het hier op zomerdagen wordt vergeleken met de omgeving."
+          }
+        }
+      }
+    },
+    "If a major river flood happened here" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als hier een grote rivieroverstroming zou zijn"
           }
         }
       }
@@ -827,6 +927,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laag"
+          }
+        }
+      }
+    },
+    "Low · under %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laag · onder %@"
           }
         }
       }
@@ -1071,12 +1181,32 @@
         }
       }
     },
+    "On the map" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Op de kaart"
+          }
+        }
+      }
+    },
     "Open listing" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open advertentie"
+          }
+        }
+      }
+    },
+    "Or share a listing to Stoep from your browser." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Of deel een woning vanuit je browser met Stoep."
           }
         }
       }
@@ -1131,6 +1261,16 @@
         }
       }
     },
+    "Paste a listing link" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plak een woninglink"
+          }
+        }
+      }
+    },
     "Paste link" : {
       "localizations" : {
         "nl" : {
@@ -1147,6 +1287,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plaats"
+          }
+        }
+      }
+    },
+    "Play the day" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speel de dag af"
           }
         }
       }
@@ -1181,6 +1331,26 @@
         }
       }
     },
+    "Read the full report" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lees het volledige rapport"
+          }
+        }
+      }
+    },
+    "Recent" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent"
+          }
+        }
+      }
+    },
     "Recenter" : {
       "localizations" : {
         "nl" : {
@@ -1207,6 +1377,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Introductie opnieuw bekijken"
+          }
+        }
+      }
+    },
+    "Report" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapport"
           }
         }
       }
@@ -1371,6 +1551,36 @@
         }
       }
     },
+    "Show less" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minder tonen"
+          }
+        }
+      }
+    },
+    "Show more of the report" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer van het rapport tonen"
+          }
+        }
+      }
+    },
+    "Show on the map" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon op de kaart"
+          }
+        }
+      }
+    },
     "Skip" : {
       "localizations" : {
         "nl" : {
@@ -1421,6 +1631,26 @@
         }
       }
     },
+    "Start free trial" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start gratis proefperiode"
+          }
+        }
+      }
+    },
+    "Stoep Pro Monthly" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoep Pro maandelijks"
+          }
+        }
+      }
+    },
     "Stoep combines Dutch open data. Figures can be out of date; check them before you make an offer." : {
       "localizations" : {
         "nl" : {
@@ -1447,6 +1677,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stoep leest alleen het adres uit een gedeelde link. De advertentie zelf wordt nooit geladen of opgeslagen."
+          }
+        }
+      }
+    },
+    "Sun in the %@, %lld° up" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zon: %1$@, %2$lld° boven de horizon"
           }
         }
       }
@@ -1607,6 +1847,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Het jaar waarin de bouw klaar was, uit de Basisregistratie Adressen en Gebouwen (BAG)."
+          }
+        }
+      }
+    },
+    "This address has more than one home." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Op dit adres zijn meerdere woningen."
           }
         }
       }
@@ -1891,12 +2141,42 @@
         }
       }
     },
+    "Zoom in" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inzoomen"
+          }
+        }
+      }
+    },
+    "Zoom out" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitzoomen"
+          }
+        }
+      }
+    },
     "east" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "oost"
+          }
+        }
+      }
+    },
+    "expected water depth" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "verwachte waterdiepte"
           }
         }
       }
@@ -1927,6 +2207,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "noordwest"
+          }
+        }
+      }
+    },
+    "out of 5 · city average %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "van de 5 · stadsgemiddelde %@"
+          }
+        }
+      }
+    },
+    "risk at this address" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "risico op dit adres"
           }
         }
       }

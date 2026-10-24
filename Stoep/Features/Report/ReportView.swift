@@ -1,4 +1,3 @@
-import SwiftData
 import SwiftUI
 
 /// The full property report. The peek detent shows the header; medium shows key facts; large shows everything.
@@ -26,7 +25,7 @@ struct ReportView: View {
                 ExpatSection(report: report)
                 Text("Stoep combines Dutch open data. Figures can be out of date; check them before you make an offer.")
                     .font(.stoep(.footnote))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.stoepInkSecondary)
             }
             .padding(.horizontal, 20)
             .padding(.top, 20)
@@ -39,60 +38,44 @@ struct ReportView: View {
 struct ReportHeader: View {
     let report: Report
 
-    @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
-    @Query private var saved: [SavedHome]
-    @State private var savedCount = 0
-
-    init(report: Report) {
-        self.report = report
-        let bagId = report.address.bagId
-        _saved = Query(filter: #Predicate<SavedHome> { $0.bagId == bagId })
-    }
-
-    private var isSaved: Bool { !saved.isEmpty }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: report.address.line1)
-                    .stoepFont(.title)
-                Text(verbatim: report.address.line2)
-                    .foregroundStyle(.secondary)
+            HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: report.address.line1)
+                        .stoepFont(.title)
+                        .foregroundStyle(.stoepInk)
+                    Text(verbatim: report.address.line2)
+                        .font(.stoep(.subheadline))
+                        .foregroundStyle(.stoepInkSecondary)
+                }
+                .accessibilityElement(children: .combine)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+                SaveButton(report: report)
             }
-            .accessibilityElement(children: .combine)
 
             if let value = report.value, let low = value.estimateLow, let high = value.estimateHigh {
                 ValueRangeText(low: low, high: high)
-                    .font(.stoep(.headline))
-                    .foregroundStyle(Color.accentColor)
+                    .font(.stoep(.value))
+                    .foregroundStyle(.stoepAccentText)
             }
 
-            HStack(spacing: 10) {
-                Button(action: toggleSaved) {
-                    Label(isSaved ? "Saved" : "Save", systemImage: isSaved ? "heart.fill" : "heart")
+            if let url = report.sourceUrl {
+                Button {
+                    openURL(url)
+                } label: {
+                    Label("Open listing", systemImage: "arrow.up.right.square")
+                        .font(.stoep(.headline))
+                        .foregroundStyle(.stoepAccentText)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(.stoepTile, in: .capsule)
                 }
-                .buttonStyle(.glassProminent)
-
-                if let url = report.sourceUrl {
-                    Button {
-                        openURL(url)
-                    } label: {
-                        Label("Open listing", systemImage: "arrow.up.right.square")
-                    }
-                    .buttonStyle(.glass)
-                }
+                .buttonStyle(.plain)
             }
-            .sensoryFeedback(.success, trigger: savedCount)
-        }
-    }
-
-    private func toggleSaved() {
-        if let home = saved.first {
-            modelContext.delete(home)
-        } else {
-            modelContext.insert(SavedHome(report: report))
-            savedCount += 1
         }
     }
 }
@@ -127,11 +110,11 @@ struct BasicReportNotice: View {
                 .font(.stoep(.callout))
         } icon: {
             Image(systemName: "info.circle")
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(.stoepAccentText)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background.secondary, in: .rect(cornerRadius: 16))
+        .background(.stoepTile, in: .rect(cornerRadius: StoepRadius.tile))
     }
 }
 
@@ -146,9 +129,12 @@ struct LayerShortcutsSection: View {
                     openLayer(layer)
                 } label: {
                     Label(layer.title, systemImage: layer.systemImage)
-                        .frame(maxWidth: .infinity)
+                        .font(.stoep(.headline))
+                        .foregroundStyle(.stoepAccentText)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(.stoepTile, in: .capsule)
                 }
-                .buttonStyle(.glass)
+                .buttonStyle(.plain)
             }
         }
     }

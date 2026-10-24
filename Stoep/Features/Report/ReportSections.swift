@@ -89,11 +89,11 @@ struct ValueSection: View {
                 if let low = value.estimateLow, let high = value.estimateHigh {
                     FactRow(label: "Estimate", info: "The latest WOZ value indexed with the CBS house price index. A rough guide, not a valuation.") {
                         ValueRangeText(low: low, high: high)
-                            .foregroundStyle(Color.accentColor)
+                            .foregroundStyle(.stoepAccentText)
                     }
                     Text("Indicative, not a valuation")
                         .font(.stoep(.caption))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.stoepInkSecondary)
                 }
                 if let latest = value.woz.max(by: { $0.year < $1.year }) {
                     FactRow(label: "WOZ value \(latest.year, format: .number.grouping(.never))", info: "The WOZ value is the municipality's yearly valuation for property tax, set on 1 January of the year before.") {
@@ -114,15 +114,15 @@ struct WOZChart: View {
     var body: some View {
         Chart(points) { point in
             LineMark(x: .value("Year", String(point.year)), y: .value("WOZ", point.eur))
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(.stoepAccent)
                 .interpolationMethod(.monotone)
             PointMark(x: .value("Year", String(point.year)), y: .value("WOZ", point.eur))
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(.stoepAccent)
         }
         .chartYScale(domain: .automatic(includesZero: false))
         .chartYAxis {
             AxisMarks { value in
-                AxisGridLine()
+                AxisGridLine().foregroundStyle(.stoepSeparator)
                 AxisValueLabel {
                     if let eur = value.as(Int.self) {
                         Text(eur / 1000, format: .number).font(.stoep(.source)) + Text(verbatim: "k").font(.stoep(.source))
@@ -181,7 +181,7 @@ struct RisksSection: View {
                     FactRow(label: "Flood depth", info: "Expected water depth in a rare, major flood (Klimaateffectatlas).") {
                         HStack {
                             Text(Measurement(value: depth, unit: UnitLength.meters), format: .measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(1))))
-                            RiskCapsule(level: depth < 0.2 ? .low : depth < 0.5 ? .medium : .high)
+                            RiskCapsule(level: RiskLevel(floodDepthM: depth))
                         }
                     }
                 }
@@ -199,7 +199,7 @@ struct RisksSection: View {
                     FactRow(label: "Noise", info: "Average noise from traffic, trains and planes over 24 hours (Lden). Above 55 dB counts as noisy.") {
                         HStack {
                             Text("\(noise) dB")
-                            RiskCapsule(level: noise < 55 ? .low : noise < 65 ? .medium : .high)
+                            RiskCapsule(level: RiskLevel(noiseDb: noise))
                         }
                     }
                 }
@@ -215,18 +215,20 @@ struct NearbySection: View {
         if !report.nearby.isEmpty {
             ReportSectionView(title: "Around you", systemImage: "figure.walk", source: report.source(for: .nearby)) {
                 ForEach(report.nearby.sorted { $0.distanceM < $1.distanceM }) { place in
-                    HStack {
-                        Label {
-                            VStack(alignment: .leading) {
-                                Text(verbatim: place.name)
-                                Text(place.type.title).font(.stoep(.caption)).foregroundStyle(.secondary)
-                            }
-                        } icon: {
-                            Image(systemName: place.type.systemImage).foregroundStyle(Color.accentColor)
+                    HStack(spacing: 12) {
+                        Image(systemName: place.type.systemImage)
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(.stoepAccentText)
+                            .frame(width: 36, height: 36)
+                            .background(.stoepAccentTint, in: .circle)
+                        VStack(alignment: .leading) {
+                            Text(verbatim: place.name).foregroundStyle(.stoepInk)
+                            Text(place.type.title).font(.stoep(.caption)).foregroundStyle(.stoepInkSecondary)
                         }
                         Spacer()
                         Text(verbatim: place.distanceM.formattedDistance)
-                            .foregroundStyle(.secondary)
+                            .font(.stoep(.value))
+                            .foregroundStyle(.stoepInkSecondary)
                     }
                     .accessibilityElement(children: .combine)
                 }
@@ -305,7 +307,7 @@ struct GlossaryView: View {
     private func term(_ name: String, _ explanation: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(verbatim: name).font(.stoep(.callout, weight: .bold))
-            Text(explanation).font(.stoep(.callout)).foregroundStyle(.secondary)
+            Text(explanation).font(.stoep(.callout)).foregroundStyle(.stoepInkSecondary)
         }
     }
 }

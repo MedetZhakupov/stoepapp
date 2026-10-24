@@ -27,7 +27,7 @@ struct NoiseLayerCard: View {
                     Spacer(minLength: 12)
                     Text("\(db) dB")
                         .font(.stoep(.value))
-                    RiskCapsule(level: db < 55 ? .low : db < 65 ? .medium : .high)
+                    RiskCapsule(level: RiskLevel(noiseDb: db))
                 }
             }
 

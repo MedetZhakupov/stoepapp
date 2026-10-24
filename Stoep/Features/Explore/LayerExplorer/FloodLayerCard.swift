@@ -17,7 +17,7 @@ struct FloodLayerCard: View {
                     Spacer(minLength: 12)
                     Text(Measurement(value: depth, unit: UnitLength.meters), format: .measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(1))))
                         .font(.stoep(.value))
-                    RiskCapsule(level: depth < 0.2 ? .low : depth < 0.5 ? .medium : .high)
+                    RiskCapsule(level: RiskLevel(floodDepthM: depth))
                 }
             } else {
                 Text("No zones within 1 km")
