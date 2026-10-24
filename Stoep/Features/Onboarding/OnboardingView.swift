@@ -56,10 +56,13 @@ struct OnboardingView: View {
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 8)
+            // The panel floats over the live map and has to fit on one screen with the hint and Skip.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         }
         .overlay(alignment: .topTrailing) {
             Button("Skip") { presentPaywall() }
                 .font(.stoep(.headline))
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .buttonStyle(.glass)
                 .buttonBorderShape(.capsule)
                 .padding(.trailing, 16)
@@ -110,19 +113,16 @@ struct OnboardingView: View {
             .id(page)
             .transition(reduceMotion ? .opacity : .push(from: .trailing))
 
-            HStack {
-                PageDots(count: Self.pageCount, current: page)
-                Spacer()
-                Button {
-                    next()
-                } label: {
-                    Text("Continue")
-                        .font(.stoep(.headline))
-                        .padding(.horizontal, 8)
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    PageDots(count: Self.pageCount, current: page)
+                    Spacer()
+                    continueButton
                 }
-                .buttonStyle(.glassProminent)
-                .tint(.stoepAccent)
-                .controlSize(.large)
+                VStack(alignment: .leading, spacing: 12) {
+                    PageDots(count: Self.pageCount, current: page)
+                    continueButton
+                }
             }
         }
         .padding(22)
@@ -135,6 +135,19 @@ struct OnboardingView: View {
             }
         )
         .accessibilityAction(named: Text("Continue")) { next() }
+    }
+
+    private var continueButton: some View {
+        Button {
+            next()
+        } label: {
+            Text("Continue")
+                .font(.stoep(.headline))
+                .padding(.horizontal, 8)
+        }
+        .buttonStyle(.glassProminent)
+        .tint(.stoepAccent)
+        .controlSize(.large)
     }
 
     private var headline: LocalizedStringKey {

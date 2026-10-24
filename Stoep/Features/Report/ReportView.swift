@@ -66,8 +66,11 @@ private struct PeekActions: View {
     let openLayer: ((MapDataLayer) -> Void)?
     let showReport: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
-        HStack(spacing: 8) {
+        let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+        layout {
             if let openLayer {
                 action("Sunlight", systemImage: MapDataLayer.sunlight.systemImage) { openLayer(.sunlight) }
                 action("Noise", systemImage: MapDataLayer.noise.systemImage) { openLayer(.noise) }

@@ -21,6 +21,7 @@ open Stoep.xcodeproj
 | Path | What |
 | --- | --- |
 | `Stoep/App` | App entry, root/tab views, deep-link routing (`AppModel`) |
+| `Stoep/Design` | Delft colour tokens (`StoepColor`), Manrope type styles (`StoepFont`), radii; shared with the share extension |
 | `Stoep/Features` | Explore, Report sheet, Saved, About, Onboarding, Paywall |
 | `Stoep/Map` | `MapState` + `MapProvider` (Mapbox, MapKit fallback) |
 | `Stoep/Networking` | `StoepAPI` (`/v1/resolve`, `/v1/suggest`, `/v1/report`), live + sample clients |

@@ -6,8 +6,27 @@ struct FindView: View {
     let model: ExploreModel
 
     @Query(sort: \RecentHome.openedAt, order: .reverse) private var recents: [RecentHome]
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            // At the largest sizes the title and panel don't fit over the map, so everything scrolls together.
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    header
+                    panelContent
+                        .background(.stoepSurface, in: .rect(cornerRadius: StoepRadius.sheet))
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+            }
+            .background(Color.stoepBackground.opacity(0.85).ignoresSafeArea())
+        } else {
+            standardLayout
+        }
+    }
+
+    private var standardLayout: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
                 .padding(.horizontal, 20)
@@ -28,7 +47,10 @@ struct FindView: View {
     }
 
     private var header: some View {
-        HStack(alignment: .top) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(alignment: .top))
+        return layout {
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: "Stoep")
                     .font(.stoep(.headline))
@@ -42,7 +64,9 @@ struct FindView: View {
                     .foregroundStyle(.stoepInkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer(minLength: 12)
+            if !dynamicTypeSize.isAccessibilitySize {
+                Spacer(minLength: 12)
+            }
             if APIEnvironment.usesSampleData {
                 SampleDataBadge()
             }
@@ -51,36 +75,7 @@ struct FindView: View {
 
     private var panel: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                Button {
-                    model.beginSearch()
-                } label: {
-                    HStack(spacing: 10) {
-                        Image(systemName: "magnifyingglass")
-                        Text("Search an address")
-                        Spacer(minLength: 0)
-                    }
-                    .font(.stoep(.body))
-                    .foregroundStyle(.stoepInkSecondary)
-                    .padding(.horizontal, 16)
-                    .frame(maxWidth: .infinity, minHeight: 48)
-                    .background(.stoepTile, in: .capsule)
-                }
-                .buttonStyle(.plain)
-
-                PasteLinkButton(style: .prominent) { model.openPasted($0) }
-
-                Text("Or share a listing to Stoep from your browser.")
-                    .font(.stoep(.footnote))
-                    .foregroundStyle(.stoepInkSecondary)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
-
-                if !recents.isEmpty {
-                    recentSection
-                }
-            }
-            .padding(20)
+            panelContent
         }
         .scrollBounceBehavior(.basedOnSize)
         .frame(maxWidth: .infinity)
@@ -92,6 +87,39 @@ struct FindView: View {
         }
         .padding(.horizontal, 8)
         .padding(.bottom, 8)
+    }
+
+    private var panelContent: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Button {
+                model.beginSearch()
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "magnifyingglass")
+                    Text("Search an address")
+                    Spacer(minLength: 0)
+                }
+                .font(.stoep(.body))
+                .foregroundStyle(.stoepInkSecondary)
+                .padding(.horizontal, 16)
+                .frame(maxWidth: .infinity, minHeight: 48)
+                .background(.stoepTile, in: .capsule)
+            }
+            .buttonStyle(.plain)
+
+            PasteLinkButton(style: .prominent) { model.openPasted($0) }
+
+            Text("Or share a listing to Stoep from your browser.")
+                .font(.stoep(.footnote))
+                .foregroundStyle(.stoepInkSecondary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+
+            if !recents.isEmpty {
+                recentSection
+            }
+        }
+        .padding(20)
     }
 
     private var recentSection: some View {

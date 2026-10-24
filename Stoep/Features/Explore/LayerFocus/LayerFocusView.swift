@@ -53,6 +53,7 @@ struct LayerFocusView: View {
             }
             .buttonStyle(.plain)
             .glassEffect(.regular.interactive(), in: .circle)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .accessibilityLabel(Text("Close"))
 
             VStack(spacing: 2) {
@@ -67,6 +68,7 @@ struct LayerFocusView: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 6)
             .glassEffect(.regular, in: .capsule)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .combine)
 

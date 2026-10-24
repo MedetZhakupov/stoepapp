@@ -20,6 +20,7 @@ struct LayerCarousel: View {
                 }
             }
             .frame(height: 64)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .contentShape(.rect)
             .gesture(
                 DragGesture(minimumDistance: 20).onEnded { value in

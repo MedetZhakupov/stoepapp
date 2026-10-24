@@ -12,5 +12,6 @@ struct HomePin: View {
             .overlay(Circle().stroke(.white, lineWidth: 2))
             .shadow(radius: 3, y: 1)
             .animation(.spring, value: isSelected)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 }

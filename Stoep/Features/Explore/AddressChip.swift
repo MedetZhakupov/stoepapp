@@ -38,5 +38,6 @@ struct AddressChip: View {
         .padding(.trailing, 8)
         .frame(minHeight: 48)
         .glassEffect(.regular.interactive(), in: .capsule)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }

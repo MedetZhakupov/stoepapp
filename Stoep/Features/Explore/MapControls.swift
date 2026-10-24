@@ -48,6 +48,8 @@ struct MapControls: View {
                 }
             }
         }
+        // Fixed 48 pt glass circles: icons and "2D" stop growing past the largest standard size.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
     private func iconButton(_ systemImage: String, label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
