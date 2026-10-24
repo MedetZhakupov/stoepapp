@@ -9,7 +9,7 @@ struct ReportSectionView<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label(title, systemImage: systemImage)
-                .font(.title3.bold())
+                .font(.stoep(.section))
                 .accessibilityAddTraits(.isHeader)
             content
             if let source {
@@ -33,11 +33,11 @@ struct FactRow<Value: View>: View {
             HStack(alignment: .firstTextBaseline) {
                 labelView
                 Spacer(minLength: 12)
-                value.font(.body.weight(.semibold)).multilineTextAlignment(.trailing)
+                value.font(.stoep(.value)).multilineTextAlignment(.trailing)
             }
             VStack(alignment: .leading, spacing: 4) {
                 labelView
-                value.font(.body.weight(.semibold))
+                value.font(.stoep(.value))
             }
         }
         .accessibilityElement(children: .combine)
@@ -69,7 +69,7 @@ struct InfoButton: View {
         .accessibilityLabel(Text("More info"))
         .popover(isPresented: $isPresented) {
             Text(text)
-                .font(.callout)
+                .font(.stoep(.callout))
                 .padding()
                 .frame(idealWidth: 280)
                 .fixedSize(horizontal: false, vertical: true)
@@ -89,7 +89,7 @@ struct SourceFootnote: View {
                 Text("Source: \(source.name)")
             }
         }
-        .font(.caption2)
+        .font(.stoep(.source))
         .foregroundStyle(.secondary)
     }
 }
@@ -100,7 +100,7 @@ struct RiskCapsule: View {
 
     var body: some View {
         Text(level.title)
-            .font(.subheadline.weight(.semibold))
+            .font(.stoep(.subheadline, weight: .semibold))
             .padding(.horizontal, 10)
             .padding(.vertical, 3)
             .foregroundStyle(level.color)
@@ -133,7 +133,7 @@ struct EnergyLabelBadge: View {
 
     var body: some View {
         Text(verbatim: label)
-            .font(.headline.monospaced())
+            .font(.stoep(.energyLetter))
             .foregroundStyle(.white)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)

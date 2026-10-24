@@ -39,7 +39,7 @@ struct MapControls: View {
     private var layerPicker: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text("Layers").font(.headline)
+                Text("Layers").font(.stoep(.headline))
                 Spacer()
                 Button {
                     withAnimation { showsLayers = false }

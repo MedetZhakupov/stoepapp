@@ -9,7 +9,7 @@ struct NoiseLayerCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label("Noise over a whole day", systemImage: "speaker.wave.3")
-                .font(.headline)
+                .font(.stoep(.headline))
 
             noiseScaleBar
 
@@ -26,24 +26,24 @@ struct NoiseLayerCard: View {
                         .foregroundStyle(.secondary)
                     Spacer(minLength: 12)
                     Text("\(db) dB")
-                        .font(.body.weight(.semibold))
+                        .font(.stoep(.value))
                     RiskCapsule(level: db < 55 ? .low : db < 65 ? .medium : .high)
                 }
             }
 
             Text("RIVM road traffic noise, Atlas Leefomgeving.")
-                .font(.caption2)
+                .font(.stoep(.source))
                 .foregroundStyle(.secondary)
         }
     }
 
     private var noiseScaleBar: some View {
         HStack(spacing: 8) {
-            Text("45").font(.caption2).foregroundStyle(.secondary)
+            Text("45").font(.stoep(.source)).foregroundStyle(.secondary)
             LinearGradient(colors: [.yellow, .orange, .red, .purple, .blue], startPoint: .leading, endPoint: .trailing)
                 .frame(height: 8)
                 .clipShape(.capsule)
-            Text("80+ dB").font(.caption2).foregroundStyle(.secondary)
+            Text("80+ dB").font(.stoep(.source)).foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text("Noise scale from 45 to over 80 decibels"))

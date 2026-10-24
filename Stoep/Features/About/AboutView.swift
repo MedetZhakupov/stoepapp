@@ -20,9 +20,9 @@ struct AboutView: View {
             Section {
                 ForEach(DataSource.all) { source in
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: source.name).font(.headline)
-                        Text(source.feeds).font(.subheadline)
-                        Text(verbatim: source.licence).font(.caption).foregroundStyle(.secondary)
+                        Text(verbatim: source.name).font(.stoep(.headline))
+                        Text(source.feeds).font(.stoep(.subheadline))
+                        Text(verbatim: source.licence).font(.stoep(.caption)).foregroundStyle(.secondary)
                     }
                     .accessibilityElement(children: .combine)
                 }
@@ -34,7 +34,7 @@ struct AboutView: View {
 
             Section("Disclaimer") {
                 Text("Stoep combines public data to give you a first impression of a home. Values are indicative, not a valuation, and data can be incomplete or out of date. Always check with a surveyor, estate agent or notary before you make an offer.")
-                    .font(.callout)
+                    .font(.stoep(.callout))
             }
 
             Section {

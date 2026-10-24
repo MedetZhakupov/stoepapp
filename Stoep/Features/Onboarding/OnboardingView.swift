@@ -84,10 +84,10 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(headline)
-                    .font(.largeTitle.bold())
+                    .stoepFont(.display)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(subtitle)
-                    .font(.body)
+                    .font(.stoep(.body))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -273,7 +273,7 @@ private struct RiskLayerChips: View {
                         withAnimation { selection = layer }
                     } label: {
                         Label(layer.title, systemImage: layer.systemImage)
-                            .font(.subheadline.weight(.semibold))
+                            .font(.stoep(.subheadline, weight: .semibold))
                             .padding(.horizontal, 14)
                             .padding(.vertical, 10)
                             .foregroundStyle(selection == layer ? Color.white : .primary)
@@ -293,14 +293,14 @@ private struct NeighbourhoodCallout: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text(verbatim: neighbourhood.name).font(.headline)
+                Text(verbatim: neighbourhood.name).font(.stoep(.headline))
                 Spacer()
                 Text(neighbourhood.score, format: .number.precision(.fractionLength(1)))
-                    .font(.headline.monospacedDigit())
+                    .font(.stoep(.value))
                     .foregroundStyle(Color.accentColor)
             }
             Text(verbatim: neighbourhood.localizedSummary)
-                .font(.subheadline)
+                .font(.stoep(.subheadline))
                 .foregroundStyle(.secondary)
         }
         .padding(16)
@@ -315,7 +315,7 @@ private struct HintLabel: View {
 
     var body: some View {
         Label(text, systemImage: "hand.draw")
-            .font(.footnote.weight(.semibold))
+            .font(.stoep(.footnote, weight: .semibold))
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .glassEffect(.regular, in: .capsule)

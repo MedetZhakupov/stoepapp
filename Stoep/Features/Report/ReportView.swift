@@ -25,7 +25,7 @@ struct ReportView: View {
                 NearbySection(report: report)
                 ExpatSection(report: report)
                 Text("Stoep combines Dutch open data. Figures can be out of date; check them before you make an offer.")
-                    .font(.footnote)
+                    .font(.stoep(.footnote))
                     .foregroundStyle(.secondary)
             }
             .padding(.horizontal, 20)
@@ -56,7 +56,7 @@ struct ReportHeader: View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: report.address.line1)
-                    .font(.title2.bold())
+                    .stoepFont(.title)
                 Text(verbatim: report.address.line2)
                     .foregroundStyle(.secondary)
             }
@@ -64,7 +64,7 @@ struct ReportHeader: View {
 
             if let value = report.value, let low = value.estimateLow, let high = value.estimateHigh {
                 ValueRangeText(low: low, high: high)
-                    .font(.headline)
+                    .font(.stoep(.headline))
                     .foregroundStyle(Color.accentColor)
             }
 
@@ -124,7 +124,7 @@ struct BasicReportNotice: View {
     var body: some View {
         Label {
             Text("Building, energy, value and risk details aren't available for this address yet. You can already explore its sunlight and noise.")
-                .font(.callout)
+                .font(.stoep(.callout))
         } icon: {
             Image(systemName: "info.circle")
                 .foregroundStyle(Color.accentColor)

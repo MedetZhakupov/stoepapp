@@ -8,7 +8,7 @@ struct FloodLayerCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label("River flood", systemImage: "water.waves")
-                .font(.headline)
+                .font(.stoep(.headline))
 
             if let depth = report?.risks?.floodDepthM {
                 HStack(alignment: .firstTextBaseline) {
@@ -16,7 +16,7 @@ struct FloodLayerCard: View {
                         .foregroundStyle(.secondary)
                     Spacer(minLength: 12)
                     Text(Measurement(value: depth, unit: UnitLength.meters), format: .measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(1))))
-                        .font(.body.weight(.semibold))
+                        .font(.stoep(.value))
                     RiskCapsule(level: depth < 0.2 ? .low : depth < 0.5 ? .medium : .high)
                 }
             } else {
@@ -25,7 +25,7 @@ struct FloodLayerCard: View {
             }
 
             Text("From the Klimaateffectatlas flood scenarios.")
-                .font(.caption2)
+                .font(.stoep(.source))
                 .foregroundStyle(.secondary)
         }
     }

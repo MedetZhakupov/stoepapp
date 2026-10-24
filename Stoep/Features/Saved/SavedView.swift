@@ -69,13 +69,13 @@ struct SavedHomeRow: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: home.nickname ?? home.addressLine1)
-                    .font(.headline)
+                    .font(.stoep(.headline))
                 Text(verbatim: home.nickname == nil ? home.city : "\(home.addressLine1), \(home.city)")
-                    .font(.subheadline)
+                    .font(.stoep(.subheadline))
                     .foregroundStyle(.secondary)
                 if let low = home.estimateLow, let high = home.estimateHigh {
                     ValueRangeText(low: low, high: high)
-                        .font(.subheadline.weight(.semibold))
+                        .font(.stoep(.subheadline, weight: .semibold))
                         .foregroundStyle(Color.accentColor)
                 }
             }

@@ -26,9 +26,9 @@ struct LayerExplorerSheet: View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: report?.address.line1 ?? "Map location")
-                    .font(.title3.bold())
+                    .font(.stoep(.section))
                 Text(report != nil ? "Approximate address" : "Approximate location")
-                    .font(.footnote)
+                    .font(.stoep(.footnote))
                     .foregroundStyle(.secondary)
             }
             Spacer()

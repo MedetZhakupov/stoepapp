@@ -12,7 +12,7 @@ struct PaywallView: View {
         SubscriptionStoreView(groupID: SubscriptionStore.groupID) {
             VStack(alignment: .leading, spacing: 20) {
                 Text("Try Stoep Pro free for 3 days")
-                    .font(.largeTitle.bold())
+                    .stoepFont(.display)
                     .fixedSize(horizontal: false, vertical: true)
 
                 VStack(alignment: .leading, spacing: 14) {
@@ -28,7 +28,7 @@ struct PaywallView: View {
                         Text("Free for 3 days, then a monthly price. Your subscription renews automatically until you cancel in Settings.")
                     }
                 }
-                .font(.footnote)
+                .font(.stoep(.footnote))
                 .foregroundStyle(.secondary)
             }
             .padding(.horizontal, 24)
@@ -70,7 +70,7 @@ private struct BenefitRow: View {
 
     var body: some View {
         Label {
-            Text(text).font(.body.weight(.medium))
+            Text(text).font(.stoep(.body))
         } icon: {
             Image(systemName: systemImage)
                 .foregroundStyle(Color.accentColor)

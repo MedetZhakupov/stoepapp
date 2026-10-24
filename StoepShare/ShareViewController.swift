@@ -99,7 +99,7 @@ struct ShareView: View {
                             .font(.largeTitle)
                             .foregroundStyle(Color.accentColor)
                         Text(verbatim: "\(address.street) \(address.number)\(address.suffix.map { "-\($0.uppercased())" } ?? "")")
-                            .font(.title2.bold())
+                            .stoepFont(.title)
                         if let city = address.city {
                             Text(verbatim: city).foregroundStyle(.secondary)
                         }
@@ -132,6 +132,7 @@ struct ShareView: View {
             .navigationTitle(Text("Stoep"))
             .navigationBarTitleDisplayMode(.inline)
         }
-        .tint(Color("AccentColor", bundle: nil))
+        .tint(.stoepAccent)
+        .font(.stoep(.body))
     }
 }

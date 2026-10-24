@@ -13,9 +13,9 @@ struct SunlightLayerCard: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(position.isAboveHorizon ? "The sun is up" : "The sun is down")
-                    .font(.headline)
+                    .font(.stoep(.headline))
                 Text("Sunny side: \(sunnySide)")
-                    .font(.footnote)
+                    .font(.stoep(.footnote))
                     .foregroundStyle(.secondary)
             }
 
@@ -33,14 +33,14 @@ struct SunlightLayerCard: View {
                 }
                 Spacer()
                 Text(sampleDate.formatted(date: .omitted, time: .shortened))
-                    .font(.body.weight(.semibold))
+                    .font(.stoep(.value))
                     .foregroundStyle(.primary)
                 Spacer()
                 if let sunset = sunriseSunset.sunset {
                     Label(sunset.formatted(date: .omitted, time: .shortened), systemImage: "sunset")
                 }
             }
-            .font(.caption)
+            .font(.stoep(.caption))
             .foregroundStyle(.secondary)
         }
         .onAppear {

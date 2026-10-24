@@ -11,6 +11,7 @@ struct StoepApp: App {
                 .environment(model)
                 .environment(model.subscriptions)
                 .tint(.accentColor)
+                .font(.stoep(.body))
         }
         .modelContainer(for: SavedHome.self)
     }

@@ -108,7 +108,7 @@ struct ExploreView: View {
 private struct SampleDataBadge: View {
     var body: some View {
         Label("Sample data", systemImage: "testtube.2")
-            .font(.caption.weight(.semibold))
+            .font(.stoep(.caption))
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
             .glassEffect(.regular, in: .capsule)

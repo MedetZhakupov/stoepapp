@@ -47,6 +47,7 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
+        UIAppFonts: [Manrope-VariableFont_wght.ttf]
         MBXAccessToken: $(MAPBOX_ACCESS_TOKEN)
         StoepAPIBaseURL: $(STOEP_API_BASE_URL)
         CFBundleURLTypes:
@@ -64,12 +65,16 @@ targets:
     sources:
       - path: StoepShare
       - path: Shared
+      - path: Stoep/Design
+      - path: Stoep/Resources/Fonts
+        buildPhase: resources
     info:
       path: StoepShare/Info.plist
       properties:
         CFBundleDisplayName: Stoep
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, nl]
+        UIAppFonts: [Manrope-VariableFont_wght.ttf]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.share-services
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
@@ -80,6 +85,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.medetzhakupov.stoep.share
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         SKIP_INSTALL: YES
   StoepTests:
     type: bundle.unit-test

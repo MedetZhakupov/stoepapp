@@ -65,7 +65,7 @@ struct EnergySection: View {
                     }
                 }
                 Text(Self.note(for: label))
-                    .font(.callout)
+                    .font(.stoep(.callout))
             }
         }
     }
@@ -92,7 +92,7 @@ struct ValueSection: View {
                             .foregroundStyle(Color.accentColor)
                     }
                     Text("Indicative, not a valuation")
-                        .font(.caption)
+                        .font(.stoep(.caption))
                         .foregroundStyle(.secondary)
                 }
                 if let latest = value.woz.max(by: { $0.year < $1.year }) {
@@ -125,7 +125,7 @@ struct WOZChart: View {
                 AxisGridLine()
                 AxisValueLabel {
                     if let eur = value.as(Int.self) {
-                        Text(eur / 1000, format: .number).font(.caption2) + Text(verbatim: "k").font(.caption2)
+                        Text(eur / 1000, format: .number).font(.stoep(.source)) + Text(verbatim: "k").font(.stoep(.source))
                     }
                 }
             }
@@ -142,7 +142,7 @@ struct NeighbourhoodSection: View {
         if let area = report.neighbourhood {
             ReportSectionView(title: "Neighbourhood", systemImage: "person.3", source: report.source(for: .neighbourhood)) {
                 Text(verbatim: area.name)
-                    .font(.headline)
+                    .font(.stoep(.headline))
                 if let households = area.households {
                     FactRow(label: "Households") { Text(households, format: .number) }
                 }
@@ -219,7 +219,7 @@ struct NearbySection: View {
                         Label {
                             VStack(alignment: .leading) {
                                 Text(verbatim: place.name)
-                                Text(place.type.title).font(.caption).foregroundStyle(.secondary)
+                                Text(place.type.title).font(.stoep(.caption)).foregroundStyle(.secondary)
                             }
                         } icon: {
                             Image(systemName: place.type.systemImage).foregroundStyle(Color.accentColor)
@@ -277,7 +277,7 @@ struct ExpatSection: View {
                 Text(vve
                      ? "This is an apartment building, so there is likely a VvE. You pay a monthly fee for shared maintenance; ask for the minutes and the reserve fund."
                      : "This looks like a single-family home, so there is probably no VvE. You pay for all maintenance yourself.")
-                    .font(.callout)
+                    .font(.stoep(.callout))
             }
             GlossaryView()
         }
@@ -299,13 +299,13 @@ struct GlossaryView: View {
             }
             .padding(.top, 8)
         }
-        .font(.callout)
+        .font(.stoep(.callout))
     }
 
     private func term(_ name: String, _ explanation: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(verbatim: name).font(.callout.bold())
-            Text(explanation).font(.callout).foregroundStyle(.secondary)
+            Text(verbatim: name).font(.stoep(.callout, weight: .bold))
+            Text(explanation).font(.stoep(.callout)).foregroundStyle(.secondary)
         }
     }
 }
