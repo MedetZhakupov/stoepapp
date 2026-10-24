@@ -25,12 +25,18 @@ enum MapLayerCatalog {
 /// (so the app runs out of the box without secrets).
 struct StoepMap: View {
     let state: MapState
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        if MapboxProvider.isConfigured {
-            MapboxProvider().makeMap(state: state)
-        } else {
-            MapKitProvider().makeMap(state: state)
+        Group {
+            if MapboxProvider.isConfigured {
+                MapboxProvider().makeMap(state: state)
+            } else {
+                MapKitProvider().makeMap(state: state)
+            }
+        }
+        .onChange(of: colorScheme, initial: true) {
+            state.appearance = MapAppearance(colorScheme)
         }
     }
 }

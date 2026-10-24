@@ -26,6 +26,10 @@ nonisolated struct SunPathGeometry: Sendable {
     let arc: [Point3D]
     /// The sun's current spot on the dome, or `nil` while it's below the horizon.
     let sunPoint: Point3D?
+    /// Where the sun stands at noon (azimuth, degrees from north): the sunny side of the building.
+    let noonAzimuth: Double
+    /// A ground arc on the ring, centred on `noonAzimuth`, marking the sunny side.
+    let sunnySide: [CLLocationCoordinate2D]
 
     init(study: SunStudy, radius: Double = 55, step: TimeInterval = 10 * 60, calendar: Calendar = .current) {
         let center = study.center
@@ -42,7 +46,14 @@ nonisolated struct SunPathGeometry: Sendable {
             return position.isAboveHorizon ? Self.domePoint(center, position: position, radius: radius) : nil
         }
         sunPoint = sun.isAboveHorizon ? Self.domePoint(center, position: sun, radius: radius) : nil
+
+        noonAzimuth = SolarCalculator.position(at: dayStart.addingTimeInterval(12 * 3600), coordinate: center).azimuthDegrees
+        sunnySide = stride(from: noonAzimuth - Self.sunnySideHalfWidth, through: noonAzimuth + Self.sunnySideHalfWidth, by: 5)
+            .map { Self.offset(center, meters: radius, azimuth: $0) }
     }
+
+    /// Half the angle the sunny-side arc covers, in degrees.
+    static let sunnySideHalfWidth = 45.0
 
     /// `(progress, height)` stops along `points`, where progress is the 0…1 fraction of the line's ground length.
     /// Feeds an `interpolate` on `line-progress`, so one line can rise and fall like the sun.

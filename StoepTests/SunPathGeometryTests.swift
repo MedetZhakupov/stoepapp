@@ -23,6 +23,14 @@ struct SunPathGeometryTests {
         #expect(geometry.ring.count == 73)
     }
 
+    @Test func sunnySideFacesTheNoonSun() throws {
+        let geometry = SunPathGeometry(study: SunStudy(center: amsterdam, date: date(3, 21, 9)), calendar: calendar)
+        #expect(geometry.noonAzimuth > 135 && geometry.noonAzimuth < 225, "Noon sun is in the southern sky")
+        let middle = try #require(geometry.sunnySide.dropFirst(geometry.sunnySide.count / 2).first)
+        #expect(middle.latitude < amsterdam.latitude, "The arc sits on the south side of the ring")
+        #expect(geometry.sunnySide.count == 19, "90° of arc in 5° steps")
+    }
+
     @Test func noSunAtNight() {
         let geometry = SunPathGeometry(study: SunStudy(center: amsterdam, date: date(10, 23, 23)), calendar: calendar)
         #expect(geometry.sunPoint == nil)

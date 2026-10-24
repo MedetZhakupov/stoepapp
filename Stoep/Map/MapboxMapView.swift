@@ -5,7 +5,6 @@ struct MapboxMapView: View {
     @Bindable var state: MapState
     @State private var viewport: Viewport
     @State private var selectedBuilding: StandardBuildingsFeature?
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(state: MapState) {
@@ -63,12 +62,7 @@ struct MapboxMapView: View {
                     SunStudyContent(geometry: SunPathGeometry(study: study))
                 }
             }
-            .mapStyle(.standard(
-                lightPreset: colorScheme == .dark ? .dusk : .day,
-                showPointOfInterestLabels: state.activeLayers.contains(.nearby),
-                show3dObjects: state.is3D,
-                colorBuildingSelect: StyleColor(UIColor(named: "AccentColor") ?? .systemRed)
-            ))
+            .mapStyle(mapStyle)
             .gestureHandlers(MapGestureHandlers(onBegin: { _ in state.onUserGesture?() }))
             .gestureOptions(state.interactive ? GestureOptions() : .disabled)
             .ornamentOptions(OrnamentOptions(scaleBar: ScaleBarViewOptions(visibility: .hidden)))
@@ -86,6 +80,26 @@ struct MapboxMapView: View {
             }
         }
     }
+
+    /// Mapbox Standard: day in light mode; in dark mode the night preset with a night-blue palette,
+    /// where the selected building glows like a lit window.
+    private var mapStyle: MapStyle {
+        let isDark = state.appearance == .dark
+        let selected = UIColor(state.selectedBuildingColor).resolvedColor(with: state.appearance.traitCollection)
+        return .standard(
+            lightPreset: isDark ? .night : .day,
+            showPointOfInterestLabels: state.activeLayers.contains(.nearby),
+            show3dObjects: state.is3D,
+            colorBuildings: isDark ? Self.nightBuildings : nil,
+            colorBuildingSelect: StyleColor(selected),
+            colorLand: isDark ? Self.nightLand : nil,
+            colorWater: isDark ? Self.nightWater : nil
+        )
+    }
+
+    private static let nightLand = StyleColor(UIColor(red: 0x0F / 255, green: 0x15 / 255, blue: 0x28 / 255, alpha: 1))
+    private static let nightWater = StyleColor(UIColor(red: 0x1C / 255, green: 0x2F / 255, blue: 0x5A / 255, alpha: 1))
+    private static let nightBuildings = StyleColor(UIColor(red: 0x22 / 255, green: 0x2A / 255, blue: 0x47 / 255, alpha: 1))
 
     private func applyCamera() {
         let target = Self.viewport(for: state.camera, bottomInset: state.bottomInset)

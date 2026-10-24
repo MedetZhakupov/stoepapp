@@ -7,7 +7,7 @@ struct SunStudyContent: MapStyleContent {
     let geometry: SunPathGeometry
 
     private static let sunColor = UIColor.systemOrange
-    private static let sunUp = UIColor(red: 1, green: 0.82, blue: 0.2, alpha: 1)
+    private static let sunDisc = UIColor(named: "Sun") ?? .systemYellow
 
     var body: some MapStyleContent {
         let sun = geometry.sun
@@ -21,6 +21,15 @@ struct SunStudyContent: MapStyleContent {
             .intensity(isUp ? 0.75 : 0.05)
             .castShadows(isUp)
             .shadowIntensity(0.9)
+
+        // Sunny side: a wide ground arc on the side the sun shines from at noon.
+        GeoJSONSource(id: "sun-side")
+            .data(.geometry(.lineString(LineString(geometry.sunnySide))))
+        LineLayer(id: "sun-side", source: "sun-side")
+            .lineColor(Self.sunColor.withAlphaComponent(0.55))
+            .lineWidth(24)
+            .lineCap(.butt)
+            .lineEmissiveStrength(1)
 
         GeoJSONSource(id: "sun-ring")
             .data(.geometry(.multiLineString(MultiLineString([geometry.ring] + geometry.ticks))))
@@ -38,7 +47,7 @@ struct SunStudyContent: MapStyleContent {
             elevatedLine(id: "sun-ray", points: [.init(coordinate: centerCoordinate, height: 0), sunPoint],
                          color: Self.sunColor.withAlphaComponent(0.8), width: 2)
             // The sun itself: a tiny segment with a wide round cap reads as a dot at the right height.
-            elevatedLine(id: "sun-disc", points: [sunPoint, nudged(sunPoint)], color: Self.sunUp, width: 20)
+            elevatedLine(id: "sun-disc", points: [sunPoint, nudged(sunPoint)], color: Self.sunDisc, width: 20)
         }
     }
 

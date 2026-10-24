@@ -21,7 +21,7 @@ struct MapKitMapView: View {
                 }
                 if let building = state.highlightedBuilding {
                     MapCircle(center: building, radius: 9)
-                        .foregroundStyle(Color("AccentColor").opacity(0.6))
+                        .foregroundStyle(state.selectedBuildingColor.opacity(0.6))
                 }
                 ForEach(state.pins) { pin in
                     Annotation(pin.label, coordinate: pin.coordinate, anchor: .bottom) {

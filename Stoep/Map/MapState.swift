@@ -80,6 +80,19 @@ enum MapDataLayer: String, CaseIterable, Identifiable {
     }
 }
 
+/// Light or dark map, following the system appearance. Dark is the night-blue city.
+enum MapAppearance: Equatable {
+    case light, dark
+
+    init(_ colorScheme: ColorScheme) {
+        self = colorScheme == .dark ? .dark : .light
+    }
+
+    var traitCollection: UITraitCollection {
+        UITraitCollection(userInterfaceStyle: self == .dark ? .dark : .light)
+    }
+}
+
 /// Which time-of-day variant of the noise overlay (and its RIVM tile source) is shown.
 enum NoiseTimeOfDay: String, CaseIterable, Identifiable {
     case day, night
@@ -117,8 +130,11 @@ final class MapState {
     var is3D = true
     /// Points at the bottom covered by UI (e.g. the report sheet). The camera centres in the area above it.
     var bottomInset: CGFloat = 0
-    /// Building drawn in the accent colour.
+    /// Building drawn in `selectedBuildingColor`.
     var highlightedBuilding: CLLocationCoordinate2D?
+    var selectedBuildingColor: Color = .stoepAccent
+    /// Set by `StoepMap` from the colour scheme; providers style the base map from it.
+    var appearance: MapAppearance = .light
     var interactive = true
 
     @ObservationIgnored var onTap: ((CLLocationCoordinate2D) -> Void)?
