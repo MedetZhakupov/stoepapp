@@ -12,6 +12,7 @@ open Stoep.xcodeproj
 ```
 
 - **Xcode 26+, iOS 26+.** The `.xcodeproj` is generated from `project.yml` and git-ignored; rerun `xcodegen generate` after adding files.
+- **Backend secrets:** `cp backend/.env.example backend/.env` and fill in `BAG_API_KEY`, `EP_ONLINE_API_KEY`, `MAPBOX_SERVER_TOKEN` and `MAPBOX_SECRET_TOKEN`. These never go in `Config/*.xcconfig`, which is copied into the app bundle.
 - **Mapbox:** without a `pk.` token in `Config/Secrets.xcconfig` the app falls back to MapKit (`StoepMap` picks the provider).
 - **Backend:** `STOEP_API_BASE_URL` empty (default) serves the bundled `SampleReports.json` (a "sample data" badge shows in Explore). Set it in `Secrets.xcconfig` to use the Ktor API.
 - **Paywall:** off during development (`SubscriptionStore.paywallEnabled = false`), so every Pro feature is open in every build. Set it to `true` before release. The Stoep scheme runs with `Stoep.storekit` (monthly plan, 3-day free trial) for testing purchases.

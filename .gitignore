@@ -64,3 +64,6 @@ fastlane/test_output
 # Stoep
 Config/Secrets.xcconfig
 *.xcodeproj
+.env
+.env.*
+!.env.example
