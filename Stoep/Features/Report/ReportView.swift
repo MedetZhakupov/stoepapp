@@ -1,42 +1,185 @@
 import SwiftUI
 
-/// The full property report. The peek detent shows the header; medium shows key facts; large shows everything.
+/// The property report in the sheet. Peek shows the header and quick actions; medium adds the map tiles and
+/// key facts; large shows every section.
 struct ReportView: View {
     let report: Report
+    var detent: PresentationDetent = .large
+    /// Moves the sheet to another detent. `nil` where the sheet can't be resized from content (onboarding).
+    var expand: ((PresentationDetent) -> Void)?
     /// Opens a map layer for this address. `nil` where the map isn't interactive (onboarding).
     var openLayer: ((MapDataLayer) -> Void)?
 
+    private var isPeek: Bool { detent == .peek }
+    private var isLarge: Bool { detent == .large }
+
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
-                ReportHeader(report: report)
-                if report.isBasic {
-                    BasicReportNotice()
+            VStack(alignment: .leading, spacing: isPeek ? 16 : 24) {
+                ReportHeader(report: report, showsValuationNote: !isPeek)
+
+                if isPeek {
+                    PeekActions(openLayer: openLayer) { expand?(.medium) }
+                } else {
+                    if report.isBasic {
+                        BasicReportNotice()
+                    }
+                    OnTheMapSection(report: report, openLayer: openLayer)
+                    if isLarge {
+                        BuildingSection(report: report)
+                        EnergySection(report: report)
+                        ValueSection(report: report)
+                        NeighbourhoodSection(report: report, openLayer: openLayer)
+                        RisksSection(report: report)
+                        NearbySection(report: report, openLayer: openLayer)
+                        ExpatSection(report: report)
+                        Text("Stoep combines Dutch open data. Figures can be out of date; check them before you make an offer.")
+                            .font(.stoep(.footnote))
+                            .foregroundStyle(.stoepInkSecondary)
+                    } else {
+                        KeyFactsCard(report: report, openLayer: openLayer)
+                        if let expand {
+                            Button {
+                                expand(.large)
+                            } label: {
+                                Text("Read the full report")
+                                    .font(.stoep(.headline))
+                                    .foregroundStyle(.stoepAccentText)
+                                    .frame(maxWidth: .infinity, minHeight: 48)
+                                    .background(.stoepTile, in: .capsule)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
                 }
-                if let openLayer {
-                    LayerShortcutsSection(openLayer: openLayer)
-                }
-                BuildingSection(report: report)
-                EnergySection(report: report)
-                ValueSection(report: report)
-                NeighbourhoodSection(report: report)
-                RisksSection(report: report)
-                NearbySection(report: report)
-                ExpatSection(report: report)
-                Text("Stoep combines Dutch open data. Figures can be out of date; check them before you make an offer.")
-                    .font(.stoep(.footnote))
-                    .foregroundStyle(.stoepInkSecondary)
             }
             .padding(.horizontal, 20)
-            .padding(.top, 20)
+            .padding(.top, 24)
             .padding(.bottom, 40)
         }
         .scrollBounceBehavior(.basedOnSize)
     }
 }
 
+/// Sunlight, Noise and "Report" (expands to medium), at peek.
+private struct PeekActions: View {
+    let openLayer: ((MapDataLayer) -> Void)?
+    let showReport: () -> Void
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if let openLayer {
+                action("Sunlight", systemImage: MapDataLayer.sunlight.systemImage) { openLayer(.sunlight) }
+                action("Noise", systemImage: MapDataLayer.noise.systemImage) { openLayer(.noise) }
+            }
+            action("Report", systemImage: "chevron.up", action: showReport)
+                .accessibilityHint(Text("Show more of the report"))
+        }
+    }
+
+    private func action(_ title: LocalizedStringKey, systemImage: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .labelStyle(.titleAndIcon)
+                .font(.stoep(.subheadline, weight: .bold))
+                .foregroundStyle(.stoepAccentText)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(.stoepTile, in: .capsule)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// Three tiles that each open a map layer: Sunlight, Noise, Flood.
+struct OnTheMapSection: View {
+    let report: Report
+    let openLayer: ((MapDataLayer) -> Void)?
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("On the map")
+                .font(.stoep(.headline))
+                .foregroundStyle(.stoepInk)
+                .accessibilityAddTraits(.isHeader)
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: 8))
+                : AnyLayout(HStackLayout(alignment: .top, spacing: 8))
+            layout {
+                FactTile(systemImage: MapDataLayer.sunlight.systemImage, title: "Sunlight", fact: Text("Sunny side: \(CompassDirection.sunnySide(at: report.address.coordinate))")) {
+                    openLayer?(.sunlight)
+                }
+                FactTile(systemImage: MapDataLayer.noise.systemImage, title: "Noise", fact: noiseFact) {
+                    openLayer?(.noise)
+                }
+                FactTile(systemImage: MapDataLayer.flood.systemImage, title: "Flood", fact: floodFact) {
+                    openLayer?(.flood)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .disabled(openLayer == nil)
+        }
+    }
+
+    private var noiseFact: Text {
+        guard let db = report.risks?.noiseDb else { return Text(verbatim: "–") }
+        return Text("\(db) dB") + Text(verbatim: " · ") + Text(RiskLevel(noiseDb: db).title)
+    }
+
+    private var floodFact: Text {
+        guard let depth = report.risks?.floodDepthM else { return Text("No zones within 1 km") }
+        return Text(depth.formattedDepth) + Text(verbatim: " · ") + Text(RiskLevel(floodDepthM: depth).title)
+    }
+}
+
+/// Built, energy label and liveability on one card, at medium.
+private struct KeyFactsCard: View {
+    let report: Report
+    let openLayer: ((MapDataLayer) -> Void)?
+
+    var body: some View {
+        let rows = rowViews
+        if !rows.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                    if index > 0 { Divider().overlay(Color.stoepSeparator) }
+                    row
+                }
+            }
+            .padding(16)
+            .background(.stoepTile, in: .rect(cornerRadius: StoepRadius.card))
+        }
+    }
+
+    private var rowViews: [AnyView] {
+        var rows: [AnyView] = []
+        if let year = report.building?.buildYear {
+            rows.append(AnyView(FactRow(label: "Built") {
+                if report.building?.monument == true {
+                    Text("\(year, format: .number.grouping(.never)) · Monument")
+                } else {
+                    Text(year, format: .number.grouping(.never))
+                }
+            }))
+        }
+        if let label = report.energy?.label {
+            rows.append(AnyView(FactRow(label: "Energy label") { EnergyLabelBadge(label: label) }))
+        }
+        if let liveability = report.neighbourhood?.liveability {
+            rows.append(AnyView(FactRow(label: "Liveability") {
+                Text("\(liveability.score, format: .number.precision(.fractionLength(1))) vs \(liveability.cityAvg, format: .number.precision(.fractionLength(1))) city average")
+            }))
+        }
+        return rows
+    }
+}
+
 struct ReportHeader: View {
     let report: Report
+    var showsValuationNote = false
 
     @Environment(\.openURL) private var openURL
 
@@ -47,7 +190,7 @@ struct ReportHeader: View {
                     Text(verbatim: report.address.line1)
                         .stoepFont(.title)
                         .foregroundStyle(.stoepInk)
-                    Text(verbatim: report.address.line2)
+                    Text(verbatim: subtitle)
                         .font(.stoep(.subheadline))
                         .foregroundStyle(.stoepInkSecondary)
                 }
@@ -58,9 +201,16 @@ struct ReportHeader: View {
             }
 
             if let value = report.value, let low = value.estimateLow, let high = value.estimateHigh {
-                ValueRangeText(low: low, high: high)
-                    .font(.stoep(.value))
-                    .foregroundStyle(.stoepAccentText)
+                VStack(alignment: .leading, spacing: 2) {
+                    ValueRangeText(low: low, high: high)
+                        .font(.stoep(.value))
+                        .foregroundStyle(.stoepAccentText)
+                    if showsValuationNote {
+                        Text("Indicative, not a valuation")
+                            .font(.stoep(.caption))
+                            .foregroundStyle(.stoepInkSecondary)
+                    }
+                }
             }
 
             if let url = report.sourceUrl {
@@ -77,6 +227,16 @@ struct ReportHeader: View {
                 .buttonStyle(.plain)
             }
         }
+    }
+}
+
+extension ReportHeader {
+    /// "1015 TL · Jordaan-Zuid", or the city when the neighbourhood isn't known.
+    var subtitle: String {
+        let address = report.address
+        let postcode = address.postcode.flatMap { $0.count == 6 ? "\($0.prefix(4)) \($0.suffix(2))" : nil }
+        let place = report.neighbourhood?.name ?? address.city
+        return [postcode, place].compactMap { $0 }.joined(separator: " · ")
     }
 }
 
@@ -115,27 +275,5 @@ struct BasicReportNotice: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.stoepTile, in: .rect(cornerRadius: StoepRadius.tile))
-    }
-}
-
-/// Map layers that work for any address, straight from public data.
-struct LayerShortcutsSection: View {
-    let openLayer: (MapDataLayer) -> Void
-
-    var body: some View {
-        HStack(spacing: 10) {
-            ForEach([MapDataLayer.sunlight, .noise]) { layer in
-                Button {
-                    openLayer(layer)
-                } label: {
-                    Label(layer.title, systemImage: layer.systemImage)
-                        .font(.stoep(.headline))
-                        .foregroundStyle(.stoepAccentText)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(.stoepTile, in: .capsule)
-                }
-                .buttonStyle(.plain)
-            }
-        }
     }
 }

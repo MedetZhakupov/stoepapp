@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ · Monument" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · monument"
+          }
+        }
+      }
+    },
     "%@ – %@" : {
       "localizations" : {
         "nl" : {
@@ -341,6 +351,16 @@
         }
       }
     },
+    "Built" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebouwd"
+          }
+        }
+      }
+    },
     "Bus stop" : {
       "localizations" : {
         "nl" : {
@@ -361,6 +381,16 @@
         }
       }
     },
+    "Cancel" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuleer"
+          }
+        }
+      }
+    },
     "Chance of foundation problems from wooden piles or sinking ground. Common in older canal houses." : {
       "localizations" : {
         "nl" : {
@@ -377,6 +407,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Controleer het adres en zoek opnieuw: %@"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wis"
           }
         }
       }
@@ -487,6 +527,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Energie"
+          }
+        }
+      }
+    },
+    "Energy label" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energielabel"
           }
         }
       }

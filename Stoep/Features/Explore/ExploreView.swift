@@ -38,17 +38,22 @@ struct ExploreView: View {
         }
         .toolbar(model.mode == .find ? .visible : .hidden, for: .tabBar)
         .sheet(isPresented: propertySheetBinding) {
+            // No `.sheet` inside this sheet: it stops model-driven detent changes from applying.
+            // Search shows inside the sheet instead, and the paywall presents once the sheet steps aside.
             ReportSheet(model: model)
                 .presentationDetents([.peek, .medium, .large], selection: $model.detent)
                 .presentationBackgroundInteraction(.enabled(upThrough: .medium))
                 .presentationContentInteraction(.scrolls)
                 .presentationBackground(.stoepSurface)
                 .presentationCornerRadius(StoepRadius.sheet)
-                .interactiveDismissDisabled()
-                // While the sheet is up, search and the paywall present on top of it.
-                .exploreModals(model: model, isActive: true)
         }
-        .exploreModals(model: model, isActive: !isPropertySheetPresented)
+        .sheet(isPresented: searchBinding) {
+            SearchView(model: model)
+                .presentationBackground(.stoepSurface)
+        }
+        .sheet(isPresented: paywallBinding, onDismiss: model.paywallDismissed) {
+            PaywallView { model.isPaywallPresented = false }
+        }
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.containerHeight = $0 }
         .onAppear(perform: syncPins)
         .onChange(of: savedHomes.map(\.bagId)) { syncPins() }
@@ -79,7 +84,18 @@ struct ExploreView: View {
     }
 
     private var isPropertySheetPresented: Bool {
-        model.mode == .property && model.sheet != nil
+        model.mode == .property && model.sheet != nil && !model.isPaywallPresented
+    }
+
+    /// Search as its own sheet, from Find. In Property it shows inside the report sheet.
+    private var searchBinding: Binding<Bool> {
+        let isPresented = model.isSearching && !isPropertySheetPresented
+        return Binding(get: { isPresented }, set: { model.isSearching = $0 })
+    }
+
+    private var paywallBinding: Binding<Bool> {
+        let isPresented = model.isPaywallPresented
+        return Binding(get: { isPresented }, set: { model.isPaywallPresented = $0 })
     }
 
     /// The sheet follows the mode; the user leaves it with the address chip, not by swiping it away.
@@ -97,35 +113,5 @@ struct ExploreView: View {
             pins.append(MapPin(id: report.address.bagId, coordinate: report.address.coordinate, label: report.address.line1, isSelected: true))
         }
         model.map.pins = pins
-    }
-}
-
-private extension View {
-    /// Search and the paywall. Attached to Explore and to the property sheet; only the topmost one is active.
-    func exploreModals(model: ExploreModel, isActive: Bool) -> some View {
-        modifier(ExploreModals(model: model, isActive: isActive))
-    }
-}
-
-private struct ExploreModals: ViewModifier {
-    @Bindable var model: ExploreModel
-    let isActive: Bool
-
-    func body(content: Content) -> some View {
-        // Read here, not only inside the bindings, so Observation re-renders when they change.
-        let isSearching = isActive && model.isSearching
-        let isPaywallPresented = isActive && model.isPaywallPresented
-        content
-            .sheet(isPresented: binding(isSearching, \.isSearching)) {
-                SearchView(model: model)
-                    .presentationBackground(.stoepSurface)
-            }
-            .sheet(isPresented: binding(isPaywallPresented, \.isPaywallPresented), onDismiss: model.paywallDismissed) {
-                PaywallView { model.isPaywallPresented = false }
-            }
-    }
-
-    private func binding(_ value: Bool, _ keyPath: ReferenceWritableKeyPath<ExploreModel, Bool>) -> Binding<Bool> {
-        Binding(get: { value }, set: { model[keyPath: keyPath] = $0 })
     }
 }

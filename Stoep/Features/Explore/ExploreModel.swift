@@ -49,7 +49,20 @@ final class ExploreModel {
     private(set) var mode: ExploreMode = .find { didSet { updateMapInset() } }
 
     var searchText = "" { didSet { if searchText != oldValue { selectedFromSuggestion = nil } } }
-    var isSearching = false
+    var isSearching = false {
+        didSet {
+            // In Property, search opens inside the report sheet at large and closes back to where it was.
+            guard isSearching != oldValue, mode == .property else { return }
+            if isSearching {
+                detentBeforeSearch = detent
+                detent = .large
+            } else if let previous = detentBeforeSearch {
+                detentBeforeSearch = nil
+                if detent == .large { detent = previous }
+            }
+        }
+    }
+    private var detentBeforeSearch: PresentationDetent?
     private(set) var suggestions: [AddressCandidate] = []
 
     var sheet: ReportSheetState? { didSet { updateMapInset() } }

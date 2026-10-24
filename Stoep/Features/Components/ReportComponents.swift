@@ -1,3 +1,4 @@
+import CoreLocation
 import SwiftUI
 
 struct ReportSectionView<Content: View>: View {
@@ -180,6 +181,33 @@ struct EnergyLabelBadge: View {
         case "F": .orange.mix(with: .red, by: 0.5)
         default: .red
         }
+    }
+}
+
+/// Compass names for sun directions, e.g. the sunny side of a building.
+enum CompassDirection {
+    static func name(for azimuth: Double) -> String {
+        let names = [
+            String(localized: "north"), String(localized: "north-east"), String(localized: "east"), String(localized: "south-east"),
+            String(localized: "south"), String(localized: "south-west"), String(localized: "west"), String(localized: "north-west"),
+        ]
+        let index = Int((azimuth / 45).rounded()) % 8
+        return names[index]
+    }
+
+    /// Direction the sun is in at noon on `date` — a simple stand-in for real shadow analysis,
+    /// which would need the building's footprint and orientation.
+    static func sunnySide(at coordinate: CLLocationCoordinate2D, on date: Date = .now) -> String {
+        let noon = Calendar.current.startOfDay(for: date).addingTimeInterval(12 * 3600)
+        return name(for: SolarCalculator.position(at: noon, coordinate: coordinate).azimuthDegrees)
+    }
+}
+
+extension Double {
+    /// Water depth in metres with one decimal: "0.3 m".
+    var formattedDepth: String {
+        Measurement(value: self, unit: UnitLength.meters)
+            .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(1))))
     }
 }
 

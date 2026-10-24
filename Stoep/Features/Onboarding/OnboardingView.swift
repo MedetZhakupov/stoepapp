@@ -64,7 +64,7 @@ struct OnboardingView: View {
         }
         .sheet(isPresented: $showsSampleReport) {
             Group {
-                if let sampleReport { ReportView(report: sampleReport) }
+                if let sampleReport { ReportView(report: sampleReport, detent: sampleDetent) }
             }
             .presentationDetents([.peek, .medium], selection: $sampleDetent)
             .presentationBackgroundInteraction(.enabled(upThrough: .medium))

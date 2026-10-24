@@ -137,6 +137,7 @@ struct WOZChart: View {
 
 struct NeighbourhoodSection: View {
     let report: Report
+    var openLayer: ((MapDataLayer) -> Void)?
 
     var body: some View {
         if let area = report.neighbourhood {
@@ -162,8 +163,22 @@ struct NeighbourhoodSection: View {
                     }
                 }
                 if let liveability = area.liveability {
-                    FactRow(label: "Liveability", info: "Leefbaarometer score from 1 to 5, based on housing, safety, services and environment.") {
+                    let row = FactRow(label: "Liveability", info: "Leefbaarometer score from 1 to 5, based on housing, safety, services and environment.") {
                         Text("\(liveability.score, format: .number.precision(.fractionLength(1))) vs \(liveability.cityAvg, format: .number.precision(.fractionLength(1))) city average")
+                    }
+                    if let openLayer {
+                        Button { openLayer(.liveability) } label: {
+                            HStack(spacing: 6) {
+                                row
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .foregroundStyle(.stoepInkTertiary)
+                            }
+                            .contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
+                    } else {
+                        row
                     }
                 }
             }
@@ -210,6 +225,7 @@ struct RisksSection: View {
 
 struct NearbySection: View {
     let report: Report
+    var openLayer: ((MapDataLayer) -> Void)?
 
     var body: some View {
         if !report.nearby.isEmpty {
@@ -231,6 +247,14 @@ struct NearbySection: View {
                             .foregroundStyle(.stoepInkSecondary)
                     }
                     .accessibilityElement(children: .combine)
+                }
+                if let openLayer {
+                    Button { openLayer(.nearby) } label: {
+                        Label("Show on the map", systemImage: "map")
+                            .font(.stoep(.headline))
+                            .foregroundStyle(.stoepAccentText)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }

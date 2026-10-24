@@ -68,21 +68,8 @@ struct SunlightLayerCard: View {
         SolarCalculator.sunriseSunset(on: date, coordinate: coordinate)
     }
 
-    /// Cardinal direction the sun is in at local solar noon — a simple stand-in for real shadow analysis,
-    /// which would need the building's footprint and orientation.
     private var sunnySide: String {
-        let noon = Calendar.current.startOfDay(for: date).addingTimeInterval(12 * 3600)
-        let noonPosition = SolarCalculator.position(at: noon, coordinate: coordinate)
-        return Self.compassDirection(for: noonPosition.azimuthDegrees)
-    }
-
-    private static func compassDirection(for azimuth: Double) -> String {
-        let names = [
-            String(localized: "north"), String(localized: "north-east"), String(localized: "east"), String(localized: "south-east"),
-            String(localized: "south"), String(localized: "south-west"), String(localized: "west"), String(localized: "north-west"),
-        ]
-        let index = Int((azimuth / 45).rounded()) % 8
-        return names[index]
+        CompassDirection.sunnySide(at: coordinate, on: date)
     }
 
     private static func currentHourFraction() -> Double {
