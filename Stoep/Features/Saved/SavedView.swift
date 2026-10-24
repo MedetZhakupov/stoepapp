@@ -29,7 +29,7 @@ struct SavedView: View {
                             ForEach(homes) { home in
                                 Button {
                                     app.selectedTab = .explore
-                                    app.explore.openReport(bagId: home.bagId, sourceURL: home.sourceURL)
+                                    app.explore.openReport(bagId: home.bagId, coordinate: .init(latitude: home.lat, longitude: home.lon), sourceURL: home.sourceURL)
                                 } label: {
                                     SavedHomeRow(home: home)
                                 }

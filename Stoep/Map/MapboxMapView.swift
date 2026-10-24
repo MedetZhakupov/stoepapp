@@ -65,7 +65,8 @@ struct MapboxMapView: View {
             .mapStyle(mapStyle)
             .gestureHandlers(MapGestureHandlers(onBegin: { _ in state.onUserGesture?() }))
             .gestureOptions(state.interactive ? GestureOptions() : .disabled)
-            .ornamentOptions(OrnamentOptions(scaleBar: ScaleBarViewOptions(visibility: .hidden)))
+            // Stoep has its own Recenter control; the compass would sit under the glass controls.
+            .ornamentOptions(OrnamentOptions(scaleBar: ScaleBarViewOptions(visibility: .hidden), compass: CompassViewOptions(visibility: .hidden)))
             .ignoresSafeArea()
             .onChange(of: state.cameraRevision) {
                 applyCamera()
@@ -74,6 +75,13 @@ struct MapboxMapView: View {
                 // Re-frame the current target when the sheet changes height.
                 let target = Self.viewport(for: state.camera, bottomInset: state.bottomInset)
                 withViewportAnimation(.easeOut(duration: reduceMotion ? 0 : 0.35)) { viewport = target }
+            }
+            .onChange(of: state.zoomRevision) {
+                guard let map = proxy.map else { return }
+                let current = map.cameraState
+                let target = Viewport.camera(center: current.center, zoom: current.zoom + state.zoomDelta,
+                                             bearing: current.bearing, pitch: current.pitch)
+                withViewportAnimation(.easeOut(duration: reduceMotion ? 0 : 0.3)) { viewport = target }
             }
             .onChange(of: state.highlightedBuilding?.latitude) {
                 highlightBuilding(proxy: proxy)

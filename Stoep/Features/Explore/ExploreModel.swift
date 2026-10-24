@@ -1,3 +1,4 @@
+import CoreLocation
 import OSLog
 import SwiftUI
 
@@ -25,10 +26,27 @@ enum ReportFailure: Equatable {
     }
 }
 
-/// Drives Explore: search, link resolution, the match picker, the report sheet and the map camera.
+/// The three modes of the one Explore map. Close always goes back exactly one mode.
+enum ExploreMode: Equatable {
+    /// Search-first start screen, with the city dimmed behind it.
+    case find
+    /// The report sheet over the map, flown in on one building.
+    case property
+    /// A full-screen view of one data layer.
+    case layerFocus(MapDataLayer)
+
+    var focusedLayer: MapDataLayer? {
+        if case .layerFocus(let layer) = self { layer } else { nil }
+    }
+}
+
+/// Drives Explore: the find/property/layer-focus modes, search, link resolution, the match picker,
+/// the report sheet and the map camera.
 @Observable
 final class ExploreModel {
     let map = MapState()
+
+    private(set) var mode: ExploreMode = .find { didSet { updateMapInset() } }
 
     var searchText = "" { didSet { if searchText != oldValue { selectedFromSuggestion = nil } } }
     var isSearching = false
@@ -36,6 +54,8 @@ final class ExploreModel {
 
     var sheet: ReportSheetState? { didSet { updateMapInset() } }
     var detent: PresentationDetent = .peek { didSet { updateMapInset() } }
+    /// The sheet detent when layer focus opened, restored when it closes.
+    private var detentBeforeFocus: PresentationDetent = .peek
     /// Height of the Explore screen, used to work out how much of the map the sheet covers.
     var containerHeight: CGFloat = 0 { didSet { updateMapInset() } }
     var isPaywallPresented = false
@@ -55,11 +75,37 @@ final class ExploreModel {
     init(api: any StoepAPI, subscriptions: SubscriptionStore) {
         self.api = api
         self.subscriptions = subscriptions
+        map.move(to: Self.cityOverview, transition: .jump)
     }
 
     var currentReport: Report? {
         if case .loaded(let report) = sheet { report } else { nil }
     }
+
+    /// The building the property sheet is about, once known.
+    var propertyCoordinate: CLLocationCoordinate2D? {
+        switch sheet {
+        case .loaded(let report): report.address.coordinate
+        case .loading(let candidate?): CLLocationCoordinate2D(latitude: candidate.lat, longitude: candidate.lon)
+        default: nil
+        }
+    }
+
+    /// What the address chip shows: the address once known, otherwise what was searched.
+    var chipText: String {
+        switch sheet {
+        case .loaded(let report): report.address.line1
+        case .loading(let candidate?): candidate.label.components(separatedBy: ", ").first ?? candidate.label
+        case .noMatch(let query): query
+        default: lastQuery
+        }
+    }
+
+    /// The last search or the address parsed from the last link, for the chip while it resolves.
+    private var lastQuery = ""
+
+    /// Pulled back over the city, behind Find.
+    static let cityOverview = MapCamera.amsterdam
 
     // MARK: - Entry points
 
@@ -68,10 +114,12 @@ final class ExploreModel {
         if parsed == nil {
             Analytics.track(.parseFailed, ["host": listingURL.host() ?? "?"])
         }
+        enterProperty()
         run(retry: { [weak self] in self?.open(listingURL: listingURL) }) { [self] in
             sheet = .resolving
             detent = .peek
             sourceURL = listingURL
+            lastQuery = parsed?.query ?? ""
             let candidates = try await api.resolve(listingURL: listingURL)
             handle(candidates, fallbackQuery: parsed?.query ?? "")
         }
@@ -94,10 +142,12 @@ final class ExploreModel {
         let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return }
         isSearching = false
+        enterProperty()
         run(retry: { [weak self] in self?.submitSearch(query) }) { [self] in
             sheet = .resolving
             detent = .peek
             sourceURL = nil
+            lastQuery = query
             handle(try await api.resolve(query: query), fallbackQuery: query)
         }
     }
@@ -106,12 +156,85 @@ final class ExploreModel {
         // Tapping a suggestion also submits the search field (iOS 26); that submit must not replace this report.
         selectedFromSuggestion = searchText
         isSearching = false
+        enterProperty()
+        detent = .peek
         loadReport(bagId: candidate.bagId, candidate: candidate)
     }
 
-    func openReport(bagId: String, sourceURL: URL? = nil) {
+    /// Opens a known home (a recent, a saved home or a `stoep://report` link) and flies to it when its position is known.
+    func openReport(bagId: String, coordinate: CLLocationCoordinate2D? = nil, sourceURL: URL? = nil) {
         self.sourceURL = sourceURL
+        enterProperty()
+        detent = .peek
+        if let coordinate {
+            map.move(to: .building(coordinate))
+        }
         loadReport(bagId: bagId, candidate: nil)
+    }
+
+    // MARK: - Modes
+
+    /// Property → layer focus. Pro layers open the paywall for non-subscribers instead.
+    func openLayer(_ layer: MapDataLayer) {
+        guard layer.isFree || subscriptions.isPro else {
+            isPaywallPresented = true
+            return
+        }
+        if mode == .property { detentBeforeFocus = detent }
+        guard let coordinate = propertyCoordinate ?? currentReport?.address.coordinate else { return }
+        let fromProperty = mode == .property
+        withAnimation(.snappy) { mode = .layerFocus(layer) }
+        map.openExplorer(for: layer)
+        // The carousel keeps the camera; coming from the report it closes in on the building.
+        if fromProperty {
+            map.move(to: Self.focusCamera(for: layer, at: coordinate))
+        }
+    }
+
+    /// Layer focus → property, at the detent the sheet had before.
+    func closeLayerFocus() {
+        guard case .layerFocus = mode else { return }
+        map.closeExplorer()
+        detent = detentBeforeFocus
+        withAnimation(.snappy) { mode = .property }
+        if let coordinate = propertyCoordinate {
+            map.move(to: .building(coordinate))
+        }
+    }
+
+    /// Property → find: clears the address and pulls back over the city.
+    func clearProperty() {
+        task?.cancel()
+        map.closeExplorer()
+        sheet = nil
+        sourceURL = nil
+        searchText = ""
+        map.highlightedBuilding = nil
+        detent = .peek
+        withAnimation(.snappy) { mode = .find }
+        map.move(to: Self.cityOverview)
+    }
+
+    /// Opens Search, from Find or with the current address from the address chip.
+    func beginSearch(prefill: String = "") {
+        searchText = prefill
+        isSearching = true
+    }
+
+    static func focusCamera(for layer: MapDataLayer, at coordinate: CLLocationCoordinate2D) -> MapCamera {
+        switch layer {
+        case .sunlight: MapCamera(center: coordinate, zoom: 17, pitch: 60, bearing: 20)
+        case .liveability: MapCamera(center: coordinate, zoom: 14.6, pitch: 40, bearing: 10)
+        case .nearby: MapCamera(center: coordinate, zoom: 15.6, pitch: 45, bearing: 20)
+        case .flood, .noise: MapCamera(center: coordinate, zoom: 16, pitch: 55, bearing: 20)
+        }
+    }
+
+    private func enterProperty() {
+        if mode != .property {
+            map.closeExplorer()
+            withAnimation(.snappy) { mode = .property }
+        }
     }
 
     /// Debounced autocomplete. Run from `.task(id: searchText)`, which cancels it when the text changes again.
@@ -132,12 +255,6 @@ final class ExploreModel {
         lastAction?()
     }
 
-    func dismissSheet() {
-        task?.cancel()
-        sheet = nil
-        map.highlightedBuilding = nil
-    }
-
     /// Called when the paywall closes. Opens the report the user wanted if they subscribed.
     func paywallDismissed() {
         guard let bagId = gatedBagId else { return }
@@ -145,23 +262,28 @@ final class ExploreModel {
         if subscriptions.isPro {
             loadReport(bagId: bagId, candidate: nil)
         } else {
-            dismissSheet()
+            clearProperty()
         }
     }
 
     // MARK: - Private
 
-    /// Keeps the selected building visible above the sheet. At the large detent the map is hidden, so the inset stays put.
+    /// Keeps the selected building visible above whatever covers the bottom of the map.
+    /// At the large detent the map is hidden, so the inset stays put.
     private func updateMapInset() {
         let inset: CGFloat
-        switch (sheet, detent) {
-        case (nil, _): inset = 0
-        case (_, .peek): inset = 160
-        case (_, .medium): inset = containerHeight / 2
+        switch (mode, detent) {
+        case (.find, _): inset = containerHeight * 0.45
+        case (.layerFocus, _): inset = Self.layerFocusInset
+        case (.property, .peek): inset = PresentationDetent.peekHeight
+        case (.property, .medium): inset = containerHeight / 2
         default: return
         }
         if map.bottomInset != inset { map.bottomInset = inset }
     }
+
+    /// Height of the focus card and carousel in layer focus.
+    static let layerFocusInset: CGFloat = 340
 
     private func handle(_ candidates: [AddressCandidate], fallbackQuery: String) {
         switch candidates.count {
@@ -191,8 +313,9 @@ final class ExploreModel {
             sheet = .loading(candidate)
             let report = try await api.report(bagId: bagId, sourceURL: sourceURL)
             sheet = .loaded(report)
-            if detent == .peek { detent = .medium }
-            map.move(to: .building(report.address.coordinate))
+            if map.camera != .building(report.address.coordinate) {
+                map.move(to: .building(report.address.coordinate))
+            }
             map.highlightedBuilding = report.address.coordinate
             Analytics.track(.reportCreated, ["source": sourceURL == nil ? "search" : "link"])
         }
@@ -215,5 +338,16 @@ final class ExploreModel {
 }
 
 extension PresentationDetent {
-    static let peek = PresentationDetent.height(160)
+    static let peekHeight: CGFloat = 214
+    static let peek = PresentationDetent.height(peekHeight)
+}
+
+extension MapDataLayer {
+    /// Sunlight is computed on the device and nearby places come with the base map; the rest is Stoep Pro.
+    var isFree: Bool {
+        switch self {
+        case .sunlight, .nearby: true
+        case .flood, .noise, .liveability: false
+        }
+    }
 }

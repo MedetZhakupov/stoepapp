@@ -5,6 +5,8 @@ import SwiftUI
 struct MapKitMapView: View {
     @Bindable var state: MapState
     @State private var position: MapCameraPosition
+    /// Where the map is now, including after the user panned; zoom steps start from here.
+    @State private var visibleCamera: MapKit.MapCamera?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(state: MapState) {
@@ -49,6 +51,16 @@ struct MapKitMapView: View {
             .simultaneousGesture(MagnifyGesture().onChanged { _ in state.onUserGesture?() })
             .ignoresSafeArea()
             .animation(reduceMotion ? nil : .smooth(duration: 0.35), value: state.bottomInset)
+            .onMapCameraChange { context in visibleCamera = context.camera }
+            .onChange(of: state.zoomRevision) {
+                guard var camera = visibleCamera else { return }
+                camera.distance /= pow(2, state.zoomDelta)
+                if reduceMotion {
+                    position = .camera(camera)
+                } else {
+                    withAnimation(.smooth(duration: 0.3)) { position = .camera(camera) }
+                }
+            }
             .onChange(of: state.cameraRevision) {
                 let target = MapCameraPosition.camera(Self.camera(for: state.camera))
                 if state.cameraTransition == .fly && !reduceMotion {

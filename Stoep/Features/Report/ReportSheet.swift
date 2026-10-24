@@ -2,55 +2,39 @@ import SwiftUI
 
 struct ReportSheet: View {
     let model: ExploreModel
-    @Environment(SubscriptionStore.self) private var subscriptions
 
     var body: some View {
         Group {
-            if model.map.isLayerExplorerPresented {
-                LayerExplorerSheet(
-                    map: model.map,
-                    report: model.currentReport,
-                    coordinate: model.currentReport?.address.coordinate ?? model.map.camera.center
-                )
-            } else {
-                switch model.sheet {
-                case .resolving, .none:
-                    ReportView(report: .placeholder)
-                        .redacted(reason: .placeholder)
-                        .allowsHitTesting(false)
-                case .loading:
-                    ReportView(report: .placeholder)
-                        .redacted(reason: .placeholder)
-                        .allowsHitTesting(false)
-                case .matches(let candidates):
-                    MatchPicker(candidates: candidates, select: model.select)
-                case .noMatch(let query):
-                    InlineMessage(
-                        systemImage: "mappin.slash",
-                        title: "We couldn't find this address",
-                        message: query.isEmpty ? Text("Try typing the address instead.") : Text("Check the address and search again: \(query)"),
-                        actionTitle: "Search instead"
-                    ) {
-                        model.dismissSheet()
-                        model.isSearching = true
-                    }
-                case .loaded(let report):
-                    ReportView(report: report) { layer in
-                        guard subscriptions.isPro else {
-                            model.isPaywallPresented = true
-                            return
-                        }
-                        model.map.openExplorer(for: layer)
-                    }
-                case .failed(let failure):
-                    InlineMessage(
-                        systemImage: failure == .offline ? "wifi.slash" : "exclamationmark.triangle",
-                        title: failure.title,
-                        message: failure.message,
-                        actionTitle: "Try again",
-                        action: model.retry
-                    )
+            switch model.sheet {
+            case .resolving, .none:
+                ReportView(report: .placeholder)
+                    .redacted(reason: .placeholder)
+                    .allowsHitTesting(false)
+            case .loading:
+                ReportView(report: .placeholder)
+                    .redacted(reason: .placeholder)
+                    .allowsHitTesting(false)
+            case .matches(let candidates):
+                MatchPicker(candidates: candidates, select: model.select)
+            case .noMatch(let query):
+                InlineMessage(
+                    systemImage: "mappin.slash",
+                    title: "We couldn't find this address",
+                    message: query.isEmpty ? Text("Try typing the address instead.") : Text("Check the address and search again: \(query)"),
+                    actionTitle: "Search instead"
+                ) {
+                    model.beginSearch(prefill: query)
                 }
+            case .loaded(let report):
+                ReportView(report: report, openLayer: model.openLayer)
+            case .failed(let failure):
+                InlineMessage(
+                    systemImage: failure == .offline ? "wifi.slash" : "exclamationmark.triangle",
+                    title: failure.title,
+                    message: failure.message,
+                    actionTitle: "Try again",
+                    action: model.retry
+                )
             }
         }
         .animation(.default, value: model.sheet)

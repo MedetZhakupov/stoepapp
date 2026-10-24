@@ -13,6 +13,6 @@ struct StoepApp: App {
                 .tint(.accentColor)
                 .font(.stoep(.body))
         }
-        .modelContainer(for: SavedHome.self)
+        .modelContainer(for: [SavedHome.self, RecentHome.self])
     }
 }

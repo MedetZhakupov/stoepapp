@@ -70,14 +70,6 @@ enum MapDataLayer: String, CaseIterable, Identifiable {
         case .nearby: "mappin.and.ellipse"
         }
     }
-
-    /// Flood, noise and sunlight open a dedicated bottom sheet with a chart instead of a plain toggle.
-    var opensExplorer: Bool {
-        switch self {
-        case .flood, .noise, .sunlight: true
-        case .liveability, .nearby: false
-        }
-    }
 }
 
 /// Light or dark map, following the system appearance. Dark is the night-blue city.
@@ -121,9 +113,8 @@ final class MapState {
     var pins: [MapPin] = []
     var areas: [MapArea] = []
     var activeLayers: Set<MapDataLayer> = []
-    /// The layer shown in the layer explorer sheet, if it's open.
-    var focusedLayer: MapDataLayer?
-    var isLayerExplorerPresented = false
+    /// The layer shown full screen in layer focus, if any.
+    private(set) var focusedLayer: MapDataLayer?
     var noiseTimeOfDay: NoiseTimeOfDay = .day
     /// Sun position, shadows and sun path for one moment. Mapbox only; MapKit ignores it.
     var sunStudy: SunStudy?
@@ -154,6 +145,16 @@ final class MapState {
         cameraRevision &+= 1
     }
 
+    /// Zooms in (positive) or out (negative) from wherever the map is now, including after the user panned.
+    func zoom(by delta: Double) {
+        zoomDelta = delta
+        zoomRevision &+= 1
+    }
+
+    private(set) var zoomDelta: Double = 0
+    /// Bumped on every `zoom(by:)` so providers apply the delta even when it repeats.
+    private(set) var zoomRevision = 0
+
     func setIs3D(_ value: Bool) {
         is3D = value
         var target = camera
@@ -161,19 +162,17 @@ final class MapState {
         move(to: target)
     }
 
-    /// Opens the layer explorer sheet focused on one layer, swapping out any previously focused layer.
+    /// Shows one layer's overlay for layer focus, swapping out any previously focused layer.
     func openExplorer(for layer: MapDataLayer) {
         if let focusedLayer, focusedLayer != layer { activeLayers.remove(focusedLayer) }
         if layer != .sunlight { sunStudy = nil }
         focusedLayer = layer
         activeLayers.insert(layer)
-        isLayerExplorerPresented = true
     }
 
     func closeExplorer() {
         if let focusedLayer { activeLayers.remove(focusedLayer) }
         sunStudy = nil
         focusedLayer = nil
-        isLayerExplorerPresented = false
     }
 }

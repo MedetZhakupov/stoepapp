@@ -1,9 +1,10 @@
 import SwiftData
 import SwiftUI
 
+/// One map, three modes: Find, Property (the report sheet) and Layer focus.
 struct ExploreView: View {
     @Environment(AppModel.self) private var app
-    @Environment(SubscriptionStore.self) private var subscriptions
+    @Environment(\.modelContext) private var modelContext
     @Query(sort: \SavedHome.savedAt, order: .reverse) private var savedHomes: [SavedHome]
 
     private var model: ExploreModel { app.explore }
@@ -11,88 +12,80 @@ struct ExploreView: View {
     var body: some View {
         @Bindable var model = model
         NavigationStack {
-            StoepMap(state: model.map)
-                .overlay(alignment: .topTrailing) {
-                    MapControls(map: model.map, homeCamera: homeCamera) {
-                        model.isPaywallPresented = true
-                    }
-                    .padding(.trailing, 12)
+            ZStack {
+                StoepMap(state: model.map)
+
+                if model.mode == .find {
+                    // Dim the city behind Find.
+                    Color.stoepBackground.opacity(0.3)
+                        .ignoresSafeArea()
+                        .allowsHitTesting(false)
                 }
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        PasteButton(payloadType: String.self) { strings in
-                            guard let text = strings.first else { return }
-                            Task { @MainActor in model.openPasted(text) }
-                        }
-                        .labelStyle(.iconOnly)
-                        .accessibilityLabel(Text("Paste link"))
-                    }
-                    if APIEnvironment.usesSampleData {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            SampleDataBadge()
-                        }
-                        .sharedBackgroundVisibility(.hidden)
-                    }
+
+                switch model.mode {
+                case .find:
+                    FindView(model: model)
+                        .transition(.opacity)
+                case .property:
+                    propertyOverlay
+                        .transition(.opacity)
+                case .layerFocus(let layer):
+                    LayerFocusView(model: model, layer: layer)
+                        .transition(.opacity)
                 }
-                .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
-                .searchable(text: $model.searchText, isPresented: $model.isSearching, prompt: Text("Search an address"))
-                .searchSuggestions { suggestionList }
-                .onSubmit(of: .search) { model.submitSearch(model.searchText) }
-                .task(id: model.searchText) { await model.loadSuggestions() }
+            }
+            .toolbar(.hidden, for: .navigationBar)
         }
-        .sheet(isPresented: sheetBinding, onDismiss: model.dismissSheet) {
+        .toolbar(model.mode == .find ? .visible : .hidden, for: .tabBar)
+        .sheet(isPresented: propertySheetBinding) {
             ReportSheet(model: model)
                 .presentationDetents([.peek, .medium, .large], selection: $model.detent)
                 .presentationBackgroundInteraction(.enabled(upThrough: .medium))
                 .presentationContentInteraction(.scrolls)
                 .presentationBackground(.stoepSurface)
                 .presentationCornerRadius(StoepRadius.sheet)
+                .interactiveDismissDisabled()
+                // While the sheet is up, search and the paywall present on top of it.
+                .exploreModals(model: model, isActive: true)
         }
-        .sheet(isPresented: $model.isPaywallPresented, onDismiss: model.paywallDismissed) {
-            PaywallView { model.isPaywallPresented = false }
-        }
+        .exploreModals(model: model, isActive: !isPropertySheetPresented)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.containerHeight = $0 }
         .onAppear(perform: syncPins)
         .onChange(of: savedHomes.map(\.bagId)) { syncPins() }
-        .onChange(of: model.currentReport?.address.bagId) { syncPins() }
+        .onChange(of: model.currentReport?.address.bagId) {
+            syncPins()
+            if let report = model.currentReport {
+                RecentHome.record(report, in: modelContext)
+            }
+        }
         .onAppear {
-            model.map.onPinTap = { pin in model.openReport(bagId: pin.id) }
+            model.map.onPinTap = { pin in model.openReport(bagId: pin.id, coordinate: pin.coordinate) }
         }
     }
 
-    @ViewBuilder
-    private var suggestionList: some View {
-        if model.searchText.isEmpty {
-            PasteButton(payloadType: String.self) { strings in
-                guard let text = strings.first else { return }
-                Task { @MainActor in model.openPasted(text) }
+    private var propertyOverlay: some View {
+        HStack(alignment: .top, spacing: 10) {
+            AddressChip(address: model.chipText) {
+                model.beginSearch(prefill: model.chipText)
+            } clear: {
+                model.clearProperty()
+            }
+            MapControls(map: model.map, controls: [.layers, .dimension]) {
+                model.openLayer(.sunlight)
             }
         }
-        ForEach(model.suggestions) { candidate in
-            Button {
-                model.select(candidate)
-            } label: {
-                Label(candidate.label, systemImage: "mappin.circle")
-            }
-        }
+        .padding(.horizontal, 16)
+        .frame(maxHeight: .infinity, alignment: .top)
     }
 
-    private var sheetBinding: Binding<Bool> {
-        Binding(
-            get: { model.sheet != nil || model.map.isLayerExplorerPresented },
-            set: { isPresented in
-                guard !isPresented else { return }
-                model.map.closeExplorer()
-                model.dismissSheet()
-            }
-        )
+    private var isPropertySheetPresented: Bool {
+        model.mode == .property && model.sheet != nil
     }
 
-    private var homeCamera: MapCamera {
-        if let report = model.currentReport {
-            return .building(report.address.coordinate)
-        }
-        return .amsterdam
+    /// The sheet follows the mode; the user leaves it with the address chip, not by swiping it away.
+    private var propertySheetBinding: Binding<Bool> {
+        let isPresented = isPropertySheetPresented
+        return Binding(get: { isPresented }, set: { _ in })
     }
 
     private func syncPins() {
@@ -107,13 +100,32 @@ struct ExploreView: View {
     }
 }
 
-private struct SampleDataBadge: View {
-    var body: some View {
-        Label("Sample data", systemImage: "testtube.2")
-            .font(.stoep(.caption))
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .glassEffect(.regular, in: .capsule)
-            .accessibilityHint(Text("No backend is configured. Reports come from bundled sample data."))
+private extension View {
+    /// Search and the paywall. Attached to Explore and to the property sheet; only the topmost one is active.
+    func exploreModals(model: ExploreModel, isActive: Bool) -> some View {
+        modifier(ExploreModals(model: model, isActive: isActive))
+    }
+}
+
+private struct ExploreModals: ViewModifier {
+    @Bindable var model: ExploreModel
+    let isActive: Bool
+
+    func body(content: Content) -> some View {
+        // Read here, not only inside the bindings, so Observation re-renders when they change.
+        let isSearching = isActive && model.isSearching
+        let isPaywallPresented = isActive && model.isPaywallPresented
+        content
+            .sheet(isPresented: binding(isSearching, \.isSearching)) {
+                SearchView(model: model)
+                    .presentationBackground(.stoepSurface)
+            }
+            .sheet(isPresented: binding(isPaywallPresented, \.isPaywallPresented), onDismiss: model.paywallDismissed) {
+                PaywallView { model.isPaywallPresented = false }
+            }
+    }
+
+    private func binding(_ value: Bool, _ keyPath: ReferenceWritableKeyPath<ExploreModel, Bool>) -> Binding<Bool> {
+        Binding(get: { value }, set: { model[keyPath: keyPath] = $0 })
     }
 }
