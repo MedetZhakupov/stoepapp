@@ -38,6 +38,19 @@ struct MapPin: Identifiable, Equatable {
     }
 }
 
+/// A name-and-value label drawn over the map, e.g. a neighbourhood and its score.
+struct MapLabel: Identifiable, Equatable {
+    var id: String
+    var coordinate: CLLocationCoordinate2D
+    var title: String
+    var value: String
+
+    static func == (lhs: MapLabel, rhs: MapLabel) -> Bool {
+        lhs.id == rhs.id && lhs.title == rhs.title && lhs.value == rhs.value
+            && lhs.coordinate.latitude == rhs.coordinate.latitude && lhs.coordinate.longitude == rhs.coordinate.longitude
+    }
+}
+
 /// A filled area, e.g. a neighbourhood shaded by liveability score.
 struct MapArea: Identifiable {
     var id: String
@@ -112,6 +125,7 @@ final class MapState {
 
     var pins: [MapPin] = []
     var areas: [MapArea] = []
+    var labels: [MapLabel] = []
     var activeLayers: Set<MapDataLayer> = []
     /// The layer shown full screen in layer focus, if any.
     private(set) var focusedLayer: MapDataLayer?
@@ -166,6 +180,7 @@ final class MapState {
     func openExplorer(for layer: MapDataLayer) {
         if let focusedLayer, focusedLayer != layer { activeLayers.remove(focusedLayer) }
         if layer != .sunlight { sunStudy = nil }
+        if layer != .liveability { labels = [] }
         focusedLayer = layer
         activeLayers.insert(layer)
     }
@@ -173,6 +188,7 @@ final class MapState {
     func closeExplorer() {
         if let focusedLayer { activeLayers.remove(focusedLayer) }
         sunStudy = nil
+        labels = []
         focusedLayer = nil
     }
 }

@@ -198,6 +198,13 @@ final class ExploreModel {
         let fromProperty = mode == .property
         withAnimation(.snappy) { mode = .layerFocus(layer) }
         map.openExplorer(for: layer)
+        if layer == .liveability, let area = currentReport?.neighbourhood, let liveability = area.liveability {
+            // Above the home pin, so both stay readable.
+            map.labels = [MapLabel(
+                id: area.code, coordinate: SunPathGeometry.offset(coordinate, meters: 90, azimuth: 0), title: area.name,
+                value: liveability.score.formatted(.number.precision(.fractionLength(1)))
+            )]
+        }
         // The carousel keeps the camera; coming from the report it closes in on the building.
         if fromProperty {
             map.move(to: Self.focusCamera(for: layer, at: coordinate))

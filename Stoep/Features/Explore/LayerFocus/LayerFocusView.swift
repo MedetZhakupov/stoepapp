@@ -108,7 +108,8 @@ struct LayerFocusCard: View {
             case .flood: FloodLayerCard(report: report)
             case .noise: NoiseLayerCard(report: report, map: map)
             case .sunlight: SunlightLayerCard(coordinate: coordinate, map: map)
-            case .liveability, .nearby: EmptyView()
+            case .liveability: LiveabilityLayerCard(report: report)
+            case .nearby: NearbyLayerCard(report: report)
             }
         }
         .padding(20)

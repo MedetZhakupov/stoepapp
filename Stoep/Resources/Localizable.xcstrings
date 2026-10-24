@@ -481,6 +481,16 @@
         }
       }
     },
+    "Date" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        }
+      }
+    },
     "Disclaimer" : {
       "localizations" : {
         "nl" : {
@@ -1131,6 +1141,26 @@
         }
       }
     },
+    "No liveability score for this neighbourhood yet." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen leefbaarheidsscore voor deze buurt."
+          }
+        }
+      }
+    },
+    "No places nearby in the data yet." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen plaatsen in de buurt in de data."
+          }
+        }
+      }
+    },
     "No report for this address" : {
       "localizations" : {
         "nl" : {
@@ -1327,6 +1357,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plak link"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauzeer"
           }
         }
       }

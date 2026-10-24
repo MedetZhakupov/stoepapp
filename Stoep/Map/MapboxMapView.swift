@@ -36,6 +36,13 @@ struct MapboxMapView: View {
                     .allowOverlap(true)
                 }
 
+                ForEvery(state.labels) { label in
+                    MapViewAnnotation(coordinate: label.coordinate) {
+                        MapLabelView(label: label)
+                    }
+                    .allowOverlap(true)
+                }
+
                 ForEvery(Array(state.activeLayers), id: \.self) { layer in
                     if layer == .noise, let tiles = MapLayerCatalog.noiseTiles[state.noiseTimeOfDay] {
                         let sourceId = "src-noise-\(state.noiseTimeOfDay.rawValue)"
