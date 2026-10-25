@@ -1,0 +1,31 @@
+[
+  {
+    "Registratiedatum": "2016-02-11T00:00:00",
+    "Opnamedatum": "2016-02-10T00:00:00",
+    "Geldig_tot": "2026-02-11T00:00:00",
+    "Status": "Bestaand",
+    "Berekeningstype": "EP",
+    "Gebouwklasse": "W",
+    "Gebouwtype": "Appartement",
+    "Postcode": "1015CW",
+    "Huisnummer": 130,
+    "Huisletter": "C",
+    "BAGVerblijfsobjectID": "0363010001025354",
+    "Energieklasse": "E"
+  },
+  {
+    "Registratiedatum": "2024-03-18T00:00:00",
+    "Opnamedatum": "2024-03-12T00:00:00",
+    "Geldig_tot": "2034-03-18T00:00:00",
+    "Status": "Bestaand",
+    "Berekeningstype": "NTA 8800:2023",
+    "Gebouwklasse": "W",
+    "Gebouwtype": "Appartement",
+    "Postcode": "1015CW",
+    "Huisnummer": 130,
+    "Huisletter": "C",
+    "BAGVerblijfsobjectID": "0363010001025354",
+    "Energieklasse": "C",
+    "EnergieIndex": null
+  }
+]

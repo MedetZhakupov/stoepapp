@@ -1,0 +1,19 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type": "Feature", "id": 1, "geometry": {"type": "Point", "coordinates": [4.8851, 52.3772]},
+     "properties": {"name": "Westermarkt", "mode": "tram", "stop_type": "stop", "tilequery": {"distance": 128.4, "geometry": "point", "layer": "transit_stop_label"}}},
+    {"type": "Feature", "id": 2, "geometry": {"type": "Point", "coordinates": [4.8996, 52.3789]},
+     "properties": {"name": "Amsterdam Centraal", "mode": "rail", "stop_type": "station", "tilequery": {"distance": 1012.7, "geometry": "point", "layer": "transit_stop_label"}}},
+    {"type": "Feature", "id": 3, "geometry": {"type": "Point", "coordinates": [4.8999, 52.3780]},
+     "properties": {"name": "Centraal Station", "mode": "metro_rail", "stop_type": "station", "tilequery": {"distance": 1040.2, "geometry": "point", "layer": "transit_stop_label"}}},
+    {"type": "Feature", "id": 4, "geometry": {"type": "Point", "coordinates": [4.8857, 52.3769]},
+     "properties": {"name": "Albert Heijn", "class": "food_and_drink_stores", "type": "Supermarket", "maki": "grocery", "tilequery": {"distance": 241.0, "geometry": "point", "layer": "poi_label"}}},
+    {"type": "Feature", "id": 5, "geometry": {"type": "Point", "coordinates": [4.8870, 52.3760]},
+     "properties": {"name": "Café 't Smalle", "class": "food_and_drink", "type": "Cafe", "maki": "cafe", "tilequery": {"distance": 300.0, "geometry": "point", "layer": "poi_label"}}},
+    {"type": "Feature", "id": 6, "geometry": {"type": "Point", "coordinates": [4.8820, 52.3790]},
+     "properties": {"name": "Westerpark", "class": "park_like", "type": "Park", "maki": "park", "tilequery": {"distance": 1420.9, "geometry": "point", "layer": "poi_label"}}},
+    {"type": "Feature", "id": 7, "geometry": {"type": "Point", "coordinates": [4.8851, 52.3773]},
+     "properties": {"name": "Westermarkt", "mode": "tram", "stop_type": "stop", "tilequery": {"distance": 140.1, "geometry": "point", "layer": "transit_stop_label"}}}
+  ]
+}

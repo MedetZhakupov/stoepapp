@@ -1,0 +1,90 @@
+package app.stoep
+
+import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.MockRequestHandleScope
+import io.ktor.client.engine.mock.respond
+import io.ktor.client.request.HttpRequestData
+import io.ktor.client.request.HttpResponseData
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.headersOf
+import java.util.concurrent.CopyOnWriteArrayList
+
+/** Loads a recorded response from `src/test/resources/fixtures`. */
+fun fixture(name: String): String? = Fixtures::class.java.getResource("/fixtures/$name")?.readText()
+
+/**
+ * Serves upstream requests from recorded fixtures, so tests never reach the network.
+ * Requests without a fixture get a 404 and are listed in [unmatched].
+ */
+class Fixtures(
+    private val rceFixture: String = "rce-points-keizersgracht-130.json",
+    private val mapboxFixture: String = "mapbox-tilequery-keizersgracht-130.json",
+    /** Hosts that answer 503, to simulate an outage. */
+    private val failingHosts: Set<String> = emptySet(),
+) {
+    val requests = CopyOnWriteArrayList<HttpRequestData>()
+    val unmatched = CopyOnWriteArrayList<String>()
+
+    val engine = MockEngine { request ->
+        requests += request
+        if (request.url.host in failingHosts) return@MockEngine respond("", HttpStatusCode.ServiceUnavailable)
+        val name = fixtureName(request)
+        val body = name?.let(::fixture)
+        when {
+            body != null -> json(body)
+            name == EMPTY_LOCATIESERVER -> json("""{"response":{"numFound":0,"start":0,"docs":[]}}""")
+            else -> {
+                unmatched += request.url.toString()
+                respond("", HttpStatusCode.NotFound)
+            }
+        }
+    }
+
+    private fun MockRequestHandleScope.json(body: String): HttpResponseData =
+        respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
+
+    private fun fixtureName(request: HttpRequestData): String? {
+        val url = request.url
+        val path = url.encodedPath
+        val params = url.parameters
+        return when (url.host) {
+            "api.pdok.nl" -> when {
+                path.endsWith("/locatieserver/search/v3_1/free") -> {
+                    val lookup = params.getAll("fq").orEmpty().firstOrNull { it.startsWith("adresseerbaarobject_id:") }
+                    val name = if (lookup != null) "locatieserver-lookup-${lookup.substringAfter(':')}.json"
+                    else "locatieserver-free-${slug(params["q"].orEmpty())}.json"
+                    if (fixture(name) != null) name else EMPTY_LOCATIESERVER
+                }
+                path.endsWith("/locatieserver/search/v3_1/suggest") -> {
+                    val name = "locatieserver-suggest-${slug(params["q"].orEmpty())}.json"
+                    if (fixture(name) != null) name else EMPTY_LOCATIESERVER
+                }
+                path.endsWith("/collections/verblijfsobject/items") -> "bag-verblijfsobject-${params["identificatie"]}.json"
+                path.contains("/collections/pand/items/") -> "bag-pand-${path.substringAfterLast('/')}.json"
+                else -> null
+            }
+            "opendata.cbs.nl" -> {
+                val table = path.split('/').dropLast(1).last()
+                when {
+                    path.endsWith("/TypedDataSet") -> {
+                        val code = Regex("'(BU[0-9A-Z]+)'").find(params["\$filter"].orEmpty())?.groupValues?.get(1)
+                        "cbs-$table-$code.json"
+                    }
+                    path.endsWith("/TableInfos") -> "cbs-$table-tableinfos.json"
+                    else -> null
+                }
+            }
+            "service.pdok.nl" -> rceFixture.takeIf { path.startsWith("/rce/") }
+            "public.ep-online.nl" -> "ep-online-${path.substringAfterLast('/')}.json"
+            "api.mapbox.com" -> mapboxFixture.takeIf { path.contains("/tilequery/") }
+            else -> null
+        }
+    }
+
+    companion object {
+        private const val EMPTY_LOCATIESERVER = "<empty>"
+
+        fun slug(text: String) = text.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+    }
+}

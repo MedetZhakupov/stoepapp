@@ -1,0 +1,121 @@
+{
+  "response":{
+    "numFound":759909,
+    "start":0,
+    "maxScore":15.3423,
+    "numFoundExact":true,
+    "docs":[{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Leliegracht e.o.",
+      "weergavenaam":"Keizersgracht 130C, 1015CW Amsterdam",
+      "buurtcode":"BU0363AC02",
+      "huisletter":"C",
+      "postcode":"1015CW",
+      "centroide_ll":"POINT(4.88663056 52.37668716)",
+      "adresseerbaarobject_id":"0363010001025354",
+      "huisnummer":130,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Leliegracht e.o.",
+      "weergavenaam":"Keizersgracht 130A, 1015CW Amsterdam",
+      "buurtcode":"BU0363AC02",
+      "huisletter":"A",
+      "postcode":"1015CW",
+      "centroide_ll":"POINT(4.88667482 52.37666937)",
+      "adresseerbaarobject_id":"0363010001025352",
+      "huisnummer":130,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Leliegracht e.o.",
+      "weergavenaam":"Keizersgracht 130B, 1015CW Amsterdam",
+      "buurtcode":"BU0363AC02",
+      "huisletter":"B",
+      "postcode":"1015CW",
+      "centroide_ll":"POINT(4.88665983 52.37669627)",
+      "adresseerbaarobject_id":"0363010001025353",
+      "huisnummer":130,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Leliegracht e.o.",
+      "weergavenaam":"Keizersgracht 130D, 1015CW Amsterdam",
+      "buurtcode":"BU0363AC02",
+      "huisletter":"D",
+      "postcode":"1015CW",
+      "centroide_ll":"POINT(4.88661557 52.37671406)",
+      "adresseerbaarobject_id":"0363010001025355",
+      "huisnummer":130,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Leliegracht e.o.",
+      "weergavenaam":"Keizersgracht 130E, 1015CW Amsterdam",
+      "buurtcode":"BU0363AC02",
+      "huisletter":"E",
+      "postcode":"1015CW",
+      "centroide_ll":"POINT(4.88657162 52.37670489)",
+      "adresseerbaarobject_id":"0363010001025356",
+      "huisnummer":130,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Weesperbuurt",
+      "weergavenaam":"Nieuwe Keizersgracht 130, 1018VG Amsterdam",
+      "buurtcode":"BU0363AJ01",
+      "postcode":"1018VG",
+      "centroide_ll":"POINT(4.90684535 52.36517675)",
+      "adresseerbaarobject_id":"0363010001027115",
+      "huisnummer":130,
+      "straatnaam":"Nieuwe Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Spiegelbuurt",
+      "weergavenaam":"Keizersgracht 489C-1, 1017DM Amsterdam",
+      "huisnummertoevoeging":"1",
+      "buurtcode":"BU0363AG04",
+      "huisletter":"C",
+      "postcode":"1017DM",
+      "centroide_ll":"POINT(4.88782835 52.36552049)",
+      "adresseerbaarobject_id":"0363010000985013",
+      "huisnummer":489,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Spiegelbuurt",
+      "weergavenaam":"Keizersgracht 489C-2, 1017DM Amsterdam",
+      "huisnummertoevoeging":"2",
+      "buurtcode":"BU0363AG04",
+      "huisletter":"C",
+      "postcode":"1017DM",
+      "centroide_ll":"POINT(4.88782835 52.36552049)",
+      "adresseerbaarobject_id":"0363010000985014",
+      "huisnummer":489,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Spiegelbuurt",
+      "weergavenaam":"Keizersgracht 489C-3, 1017DM Amsterdam",
+      "huisnummertoevoeging":"3",
+      "buurtcode":"BU0363AG04",
+      "huisletter":"C",
+      "postcode":"1017DM",
+      "centroide_ll":"POINT(4.8877987 52.36554583)",
+      "adresseerbaarobject_id":"0363010012073029",
+      "huisnummer":489,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Langestraat e.o.",
+      "weergavenaam":"Keizersgracht 10C, 1015CN Amsterdam",
+      "buurtcode":"BU0363AC01",
+      "huisletter":"C",
+      "postcode":"1015CN",
+      "centroide_ll":"POINT(4.88921413 52.37940335)",
+      "adresseerbaarobject_id":"0363010000949246",
+      "huisnummer":10,
+      "straatnaam":"Keizersgracht"
+    }]
+  }
+}

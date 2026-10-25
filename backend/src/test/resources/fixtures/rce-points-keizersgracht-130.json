@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"numberMatched": 1,
+"name": "rce_inspire_points",
+"features": [
+{ "type": "Feature", "id": "rce_inspire_points.ce2dcd34-f1dd-4878-80d0-b7ba9e556253", "properties": { "localid": "11935.00", "namespace": "nlps-rijksmonumenten", "versionid": "2021-11-30T15:36:47Z", "legalfoundationdate": "1970-06-09", "ciCitation": "https://monumentenregister.cultureelerfgoed.nl/monumenten/2498", "designationscheme": "https://data.cultureelerfgoed.nl/term/id/rn/2/b6103f26-22c6-4f0f-b480-0bd44d77c424", "designation": "https://data.cultureelerfgoed.nl/term/id/rn/2/fc966a68-8863-4970-a83e-110f96006c21", "percentageunderdesignation": "100", "language": "nld", "text": "", "script": "Latn", "siteprotectionclassification": "http://inspire.ec.europa.eu/codelist/ProtectionClassificationValue/cultural" }, "bbox": [ 4.8864770699716127, 52.376691682790884, 4.8864770699716127, 52.376691682790884 ], "geometry": { "type": "Point", "coordinates": [ 4.8864770699716127, 52.376691682790884 ] } }
+],
+"bbox": [ 4.88647706997161, 52.3766916827909, 4.88647706997161, 52.3766916827909 ]
+}

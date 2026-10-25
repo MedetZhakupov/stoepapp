@@ -1,0 +1,58 @@
+# Stoep backend
+
+Kotlin + Ktor API behind the app. It turns a listing link or typed address into BAG address candidates and builds
+the report for one address from Dutch open data. It returns codes and numbers only; the app writes every sentence.
+It never requests a listing page: links are parsed from the URL path alone.
+
+## Run
+
+```bash
+cp .env.example .env              # optional: keys switch on energy labels and nearby places
+docker compose up -d --wait       # PostgreSQL 16 + PostGIS (optional: without it reports are cached in memory)
+./gradlew run                     # http://localhost:8080
+./gradlew test                    # recorded fixtures only, no network
+```
+
+Needs JDK 17+. Point the app at it with `STOEP_API_BASE_URL = http:/$()/localhost:8080` in `Config/Secrets.xcconfig`.
+
+## Endpoints
+
+| Method | Path | Input | Returns |
+| --- | --- | --- | --- |
+| GET | `/v1/resolve` | `url` (shared link) or `q` (typed text) | `{ "candidates": [...] }`, up to 5 |
+| GET | `/v1/suggest` | `q` (partial address) | `{ "candidates": [...] }` |
+| GET | `/v1/report/{bagId}` | BAG verblijfsobject ID, optional `sourceUrl` | Report JSON (`Stoep/Models/Report.swift`), cached 7 days |
+| GET | `/health` | | `{ "status": "ok" }` |
+
+Unknown or malformed BAG IDs return 404. An upstream outage during resolve/suggest returns 502.
+
+## Sources per section
+
+| Section | Source | Key |
+| --- | --- | --- |
+| address, candidates | PDOK Locatieserver | none |
+| building (year, area, use, units) | PDOK BAG OGC API v2 (`verblijfsobject`, `pand`) | none |
+| building.monument | RCE rijksmonument points (PDOK WFS `ps-ch`), point inside the pand footprint | none |
+| neighbourhood | CBS Kerncijfers wijken en buurten 2025/2024/2023 (OData), newest non-empty value per field | none |
+| expat.vveLikely | BAG: more than one unit in the pand | none |
+| energy | EP-Online API v5 | `EP_ONLINE_API_KEY` |
+| nearby | Mapbox Tilequery on `mapbox.mapbox-streets-v8` | `MAPBOX_SERVER_TOKEN` |
+
+A section whose key is empty is left out without calling its API. A section whose source fails is left out and the
+report is not cached, so the next request tries again. `sources` lists name and `asOf` for each section present.
+
+Not built yet: `value` (WOZ has no official API; fallback is CBS price per m²), `risks` (flood depth is Esri-licensed;
+heat, foundation and noise need the PostGIS layer import), `liveability` (Leefbaarometer bulk load), `expat.erfpacht`
+(Amsterdam data API). `BAG_API_KEY` is read but unused: the keyless OGC API covers the building facts.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `src/main/kotlin/app/stoep/Application.kt` | Server, routes, wiring |
+| `src/main/kotlin/app/stoep/sources` | One client per upstream source |
+| `src/main/kotlin/app/stoep/resolve` | Listing URL parser (port of `Shared/ListingURLParser.swift`) and candidate matching |
+| `src/main/kotlin/app/stoep/report` | Report model and assembly |
+| `src/main/kotlin/app/stoep/cache` | `report` table cache (PostgreSQL) with an in-memory fallback |
+| `src/main/resources/db/schema.sql` | Schema, applied at startup |
+| `src/test/resources/fixtures` | Recorded upstream responses (see its README) |

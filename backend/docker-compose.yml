@@ -1,0 +1,22 @@
+# Local PostgreSQL 16 + PostGIS for the Stoep backend. Credentials match DATABASE_URL in .env.example.
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    # The official image is amd64-only; Docker Desktop emulates it on Apple silicon.
+    platform: linux/amd64
+    environment:
+      POSTGRES_USER: stoep
+      POSTGRES_PASSWORD: stoep
+      POSTGRES_DB: stoep
+    ports:
+      - "5432:5432"
+    volumes:
+      - stoep-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stoep -d stoep"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  stoep-db:

@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"numberMatched": 2,
+"name": "rce_inspire_points",
+"features": [
+{ "type": "Feature", "id": "rce_inspire_points.1aeecd2d-837b-4266-adff-a5c495392afa", "properties": { "localid": "47910.00", "namespace": "nlps-rijksmonumenten", "versionid": "2021-11-30T15:36:47Z", "legalfoundationdate": "1970-06-05", "ciCitation": "https://monumentenregister.cultureelerfgoed.nl/monumenten/2249", "designationscheme": "https://data.cultureelerfgoed.nl/term/id/rn/2/b6103f26-22c6-4f0f-b480-0bd44d77c424", "designation": "https://data.cultureelerfgoed.nl/term/id/rn/2/fc966a68-8863-4970-a83e-110f96006c21", "percentageunderdesignation": "100", "language": "nld", "text": "", "script": "Latn", "siteprotectionclassification": "http://inspire.ec.europa.eu/codelist/ProtectionClassificationValue/cultural" }, "bbox": [ 4.8873673183334612, 52.376402773162084, 4.8873673183334612, 52.376402773162084 ], "geometry": { "type": "Point", "coordinates": [ 4.8873673183334612, 52.376402773162084 ] } },
+{ "type": "Feature", "id": "rce_inspire_points.5f596d33-ac8c-45ea-8099-461192ffa29c", "properties": { "localid": "49019.00", "namespace": "nlps-rijksmonumenten", "versionid": "2021-11-30T15:36:47Z", "legalfoundationdate": "1970-06-05", "ciCitation": "https://monumentenregister.cultureelerfgoed.nl/monumenten/2250", "designationscheme": "https://data.cultureelerfgoed.nl/term/id/rn/2/b6103f26-22c6-4f0f-b480-0bd44d77c424", "designation": "https://data.cultureelerfgoed.nl/term/id/rn/2/fc966a68-8863-4970-a83e-110f96006c21", "percentageunderdesignation": "100", "language": "nld", "text": "", "script": "Latn", "siteprotectionclassification": "http://inspire.ec.europa.eu/codelist/ProtectionClassificationValue/cultural" }, "bbox": [ 4.8872801205463619, 52.376321515664181, 4.8872801205463619, 52.376321515664181 ], "geometry": { "type": "Point", "coordinates": [ 4.8872801205463619, 52.376321515664181 ] } }
+],
+"bbox": [ 4.88728012054636, 52.3763215156642, 4.88736731833346, 52.3764027731621 ]
+}

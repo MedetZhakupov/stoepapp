@@ -1,0 +1,20 @@
+{
+  "response":{
+    "numFound":1,
+    "start":0,
+    "maxScore":1.0688138,
+    "numFoundExact":true,
+    "docs":[{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Leliegracht e.o.",
+      "weergavenaam":"Keizersgracht 130C, 1015CW Amsterdam",
+      "buurtcode":"BU0363AC02",
+      "huisletter":"C",
+      "postcode":"1015CW",
+      "centroide_ll":"POINT(4.88663056 52.37668716)",
+      "adresseerbaarobject_id":"0363010001025354",
+      "huisnummer":130,
+      "straatnaam":"Keizersgracht"
+    }]
+  }
+}

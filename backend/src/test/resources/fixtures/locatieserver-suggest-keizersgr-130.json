@@ -1,0 +1,111 @@
+{
+  "response":{
+    "numFound":7,
+    "start":0,
+    "maxScore":7.4012785,
+    "numFoundExact":true,
+    "docs":[{
+      "woonplaatsnaam":"Den Helder",
+      "buurtnaam":"Grachtengordel",
+      "weergavenaam":"Keizersgracht 130, 1781BD Den Helder",
+      "buurtcode":"BU04000106",
+      "postcode":"1781BD",
+      "centroide_ll":"POINT(4.77045185 52.95706927)",
+      "adresseerbaarobject_id":"0400010000006289",
+      "huisnummer":130,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Weesperbuurt",
+      "weergavenaam":"Nieuwe Keizersgracht 130, 1018VG Amsterdam",
+      "buurtcode":"BU0363AJ01",
+      "postcode":"1018VG",
+      "centroide_ll":"POINT(4.90684535 52.36517675)",
+      "adresseerbaarobject_id":"0363010001027115",
+      "huisnummer":130,
+      "straatnaam":"Nieuwe Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Leliegracht e.o.",
+      "weergavenaam":"Keizersgracht 130A, 1015CW Amsterdam",
+      "buurtcode":"BU0363AC02",
+      "huisletter":"A",
+      "postcode":"1015CW",
+      "centroide_ll":"POINT(4.88667482 52.37666937)",
+      "adresseerbaarobject_id":"0363010001025352",
+      "huisnummer":130,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Leliegracht e.o.",
+      "weergavenaam":"Keizersgracht 130B, 1015CW Amsterdam",
+      "buurtcode":"BU0363AC02",
+      "huisletter":"B",
+      "postcode":"1015CW",
+      "centroide_ll":"POINT(4.88665983 52.37669627)",
+      "adresseerbaarobject_id":"0363010001025353",
+      "huisnummer":130,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Leliegracht e.o.",
+      "weergavenaam":"Keizersgracht 130C, 1015CW Amsterdam",
+      "buurtcode":"BU0363AC02",
+      "huisletter":"C",
+      "postcode":"1015CW",
+      "centroide_ll":"POINT(4.88663056 52.37668716)",
+      "adresseerbaarobject_id":"0363010001025354",
+      "huisnummer":130,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Leliegracht e.o.",
+      "weergavenaam":"Keizersgracht 130D, 1015CW Amsterdam",
+      "buurtcode":"BU0363AC02",
+      "huisletter":"D",
+      "postcode":"1015CW",
+      "centroide_ll":"POINT(4.88661557 52.37671406)",
+      "adresseerbaarobject_id":"0363010001025355",
+      "huisnummer":130,
+      "straatnaam":"Keizersgracht"
+    },{
+      "woonplaatsnaam":"Amsterdam",
+      "buurtnaam":"Leliegracht e.o.",
+      "weergavenaam":"Keizersgracht 130E, 1015CW Amsterdam",
+      "buurtcode":"BU0363AC02",
+      "huisletter":"E",
+      "postcode":"1015CW",
+      "centroide_ll":"POINT(4.88657162 52.37670489)",
+      "adresseerbaarobject_id":"0363010001025356",
+      "huisnummer":130,
+      "straatnaam":"Keizersgracht"
+    }]
+  },
+  "highlighting":{
+    "adr-e9a48c8f771186b57135967382282122":{
+      "suggest":["<b>Keizersgracht</b> <b>130</b>, 1781BD Den Helder"]
+    },
+    "adr-e9001df45926517d20f16bf635a9875d":{
+      "suggest":["Nieuwe <b>Keizersgracht</b> <b>130</b>, 1018VG Amsterdam"]
+    },
+    "adr-e635e4614f7f17b5ad294274c3a96ce6":{
+      "suggest":["<b>Keizersgracht</b> <b>130A</b>, 1015CW Amsterdam"]
+    },
+    "adr-01f009bce3c0edfe5a7e631dc671a09f":{
+      "suggest":["<b>Keizersgracht</b> <b>130B</b>, 1015CW Amsterdam"]
+    },
+    "adr-7eeeed901b88443376f377fc047a9a8b":{
+      "suggest":["<b>Keizersgracht</b> <b>130C</b>, 1015CW Amsterdam"]
+    },
+    "adr-ab80bb590c15bf2a681b50835bb0f53e":{
+      "suggest":["<b>Keizersgracht</b> <b>130D</b>, 1015CW Amsterdam"]
+    },
+    "adr-eae9cc3d25d31fb1031ebf137bcc50a0":{
+      "suggest":["<b>Keizersgracht</b> <b>130E</b>, 1015CW Amsterdam"]
+    }
+  },
+  "spellcheck":{
+    "suggestions":[ ],
+    "collations":[ ]
+  }
+}

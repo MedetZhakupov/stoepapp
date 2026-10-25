@@ -1,0 +1,191 @@
+package app.stoep
+
+import app.stoep.cache.InMemoryReportCache
+import app.stoep.report.CandidatesResponse
+import app.stoep.report.Report
+import app.stoep.sources.upstreamClient
+import io.ktor.client.request.get
+import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.encodeURLParameter
+import io.ktor.server.testing.ApplicationTestBuilder
+import io.ktor.server.testing.testApplication
+import kotlinx.serialization.json.jsonObject
+import java.time.LocalDate
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class ApiTest {
+    private val bagId = "0363010001025354"
+
+    private fun api(
+        fixtures: Fixtures = Fixtures(),
+        config: Config = Config(),
+        cache: InMemoryReportCache = InMemoryReportCache(),
+        block: suspend ApplicationTestBuilder.() -> Unit,
+    ) = testApplication {
+        application { stoep(Dependencies.create(upstreamClient(fixtures.engine), config, cache)) }
+        block()
+        assertEquals(emptyList(), fixtures.unmatched, "Requests without a fixture")
+    }
+
+    private suspend fun HttpResponse.candidates() = apiJson.decodeFromString<CandidatesResponse>(bodyAsText()).candidates
+    private suspend fun HttpResponse.report() = apiJson.decodeFromString<Report>(bodyAsText())
+
+    @Test
+    fun suggestReturnsCandidates() = api {
+        val response = client.get("/v1/suggest?q=${"keizersgr 130".encodeURLParameter()}")
+        assertEquals(HttpStatusCode.OK, response.status)
+        val candidates = response.candidates()
+        assertEquals(7, candidates.size)
+        val home = candidates.first { it.bagId == bagId }
+        assertEquals("Keizersgracht 130C, 1015CW Amsterdam", home.label)
+        assertEquals(52.37668716, home.lat, 1e-6)
+        assertEquals(4.88663056, home.lon, 1e-6)
+    }
+
+    @Test
+    fun resolveTypedAddressKeepsTheHouseNumber() = api {
+        val candidates = client.get("/v1/resolve?q=${"Keizersgracht 130 C, Amsterdam".encodeURLParameter()}").candidates()
+        assertTrue(candidates.isNotEmpty() && candidates.size <= 5)
+        assertTrue(candidates.all { it.label.contains(" 130") })
+    }
+
+    @Test
+    fun resolveListingUrlUsesOnlyThePath() {
+        val fixtures = Fixtures()
+        api(fixtures) {
+            val link = "https://www.example.nl/detail/koop/amsterdam/appartement-keizersgracht-130-c/43123456/"
+            val candidates = client.get("/v1/resolve?url=${link.encodeURLParameter()}").candidates()
+            assertEquals(listOf(bagId), candidates.map { it.bagId })
+            assertTrue(fixtures.requests.none { it.url.host == "www.example.nl" }, "Never request the listing page")
+        }
+    }
+
+    @Test
+    fun resolveWithoutInputIsABadRequest() = api {
+        assertEquals(HttpStatusCode.BadRequest, client.get("/v1/resolve").status)
+    }
+
+    @Test
+    fun unparseableListingUrlHasNoCandidates() = api {
+        val link = "https://www.example.nl/zoeken/koop?selected_area=amsterdam"
+        assertEquals(emptyList(), client.get("/v1/resolve?url=${link.encodeURLParameter()}").candidates())
+    }
+
+    @Test
+    fun reportFromKeylessSources() {
+        val fixtures = Fixtures()
+        api(fixtures) {
+            val response = client.get("/v1/report/$bagId?sourceUrl=${"https://www.example.nl/x/".encodeURLParameter()}")
+            assertEquals(HttpStatusCode.OK, response.status)
+            val report = response.report()
+
+            assertEquals("Keizersgracht", report.address.street)
+            assertEquals("130", report.address.number)
+            assertEquals("C", report.address.suffix)
+            assertEquals("1015CW", report.address.postcode)
+            assertEquals("https://www.example.nl/x/", report.sourceUrl)
+
+            val building = assertNotNull(report.building)
+            assertEquals(1755, building.buildYear)
+            assertEquals(120, building.areaM2)
+            assertEquals("woonfunctie", building.use)
+            assertEquals(5, building.unitsInBuilding)
+            // The rijksmonument point in the bounding box sits on the neighbouring pand.
+            assertEquals(false, building.monument)
+            assertEquals(true, report.expat?.vveLikely)
+
+            val neighbourhood = assertNotNull(report.neighbourhood)
+            assertEquals("BU0363AC02", neighbourhood.code)
+            assertEquals("Leliegracht e.o.", neighbourhood.name)
+            assertEquals(1240, neighbourhood.households)
+            assertEquals(10.5, neighbourhood.familiesPct)
+            assertEquals(41.0, neighbourhood.ownerOccupiedPct)
+            // Income only exists in the 2023 table: 75.6 thousand euros.
+            assertEquals(75_600, neighbourhood.avgIncomeEur)
+
+            // No keys configured: energy and nearby are skipped without calling their APIs.
+            assertNull(report.energy)
+            assertEquals(emptyList(), report.nearby)
+            assertTrue(fixtures.requests.none { it.url.host == "public.ep-online.nl" || it.url.host == "api.mapbox.com" })
+
+            assertEquals(listOf("building", "neighbourhood", "expat"), report.sources.map { it.section })
+            assertEquals("Kadaster BAG", report.sources[0].name)
+            assertEquals("CBS Kerncijfers wijken en buurten", report.sources[1].name)
+            assertEquals(LocalDate.parse("2026-10-15"), report.sources[1].asOf)
+        }
+    }
+
+    @Test
+    fun reportJsonUsesCodesAndDateFormatsTheAppDecodes() = api {
+        val body = client.get("/v1/report/$bagId").bodyAsText()
+        val json = apiJson.parseToJsonElement(body).jsonObject
+        assertTrue(json["id"].toString().startsWith("\"rpt_"))
+        assertTrue(Regex("\"\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z\"").matches(json["generatedAt"].toString()))
+        assertTrue(Regex("\"asOf\":\"\\d{4}-\\d{2}-\\d{2}\"").containsMatchIn(body))
+        assertFalse(body.contains("null"), "Nulls are left out")
+        assertTrue(json.containsKey("nearby") && json.containsKey("sources"))
+    }
+
+    @Test
+    fun reportWithKeysAddsEnergyAndNearby() {
+        val fixtures = Fixtures()
+        api(fixtures, Config(epOnlineApiKey = "test-ep-key", mapboxServerToken = "pk.test")) {
+            val report = client.get("/v1/report/$bagId").report()
+
+            val energy = assertNotNull(report.energy)
+            assertEquals("C", energy.label)
+            assertEquals(LocalDate.parse("2024-03-18"), energy.registeredOn)
+            val epRequest = fixtures.requests.first { it.url.host == "public.ep-online.nl" }
+            assertEquals("test-ep-key", epRequest.headers["Authorization"])
+
+            assertEquals(
+                listOf("tram" to "Westermarkt", "supermarket" to "Albert Heijn", "train" to "Amsterdam Centraal", "metro" to "Centraal Station", "park" to "Westerpark"),
+                report.nearby.map { it.type to it.name },
+            )
+            assertEquals(128, report.nearby.first().distanceM)
+            assertEquals(listOf("building", "energy", "neighbourhood", "nearby", "expat"), report.sources.map { it.section })
+        }
+    }
+
+    @Test
+    fun unknownOrInvalidBagIdIsNotFound() = api {
+        assertEquals(HttpStatusCode.NotFound, client.get("/v1/report/0363010000000000").status)
+        assertEquals(HttpStatusCode.NotFound, client.get("/v1/report/not-an-id").status)
+    }
+
+    @Test
+    fun secondRequestIsServedFromCache() {
+        val fixtures = Fixtures()
+        api(fixtures) {
+            val first = client.get("/v1/report/$bagId").report()
+            val calls = fixtures.requests.size
+            val second = client.get("/v1/report/$bagId?sourceUrl=${"https://www.example.nl/y/".encodeURLParameter()}").report()
+            assertEquals(calls, fixtures.requests.size, "No upstream calls on a cache hit")
+            assertEquals(first.id, second.id)
+            assertEquals("https://www.example.nl/y/", second.sourceUrl)
+        }
+    }
+
+    @Test
+    fun failedSectionIsLeftOutAndNotCached() {
+        val cache = InMemoryReportCache()
+        api(Fixtures(failingHosts = setOf("service.pdok.nl")), cache = cache) {
+            val report = client.get("/v1/report/$bagId").report()
+            assertNull(report.building?.monument)
+            assertEquals(1755, report.building?.buildYear)
+            assertNull(cache.get(bagId), "Retry on the next request instead of caching a partial report")
+        }
+    }
+
+    @Test
+    fun upstreamOutageOnResolveIsABadGateway() = api(Fixtures(failingHosts = setOf("api.pdok.nl"))) {
+        assertEquals(HttpStatusCode.BadGateway, client.get("/v1/suggest?q=keizersgr").status)
+    }
+}
