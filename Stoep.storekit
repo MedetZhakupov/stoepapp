@@ -1,125 +1,78 @@
 {
-  "appPolicies" : {
-    "eula" : "",
-    "policies" : [
+  "appPolicies": {
+    "eula": "",
+    "policies": [
       {
-        "locale" : "en_US",
-        "policyText" : "",
-        "policyURL" : ""
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
       }
     ]
   },
-  "identifier" : "5C1E7A3B",
-  "nonRenewingSubscriptions" : [
-
-  ],
-  "products" : [
-
-  ],
-  "settings" : {
-    "_applicationInternalID" : "6740000000",
-    "_askToBuyEnabled" : false,
-    "_billingGracePeriodEnabled" : false,
-    "_billingIssuesEnabled" : false,
-    "_developerTeamID" : "",
-    "_disableDialogs" : false,
-    "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 0,
-    "_locale" : "en_US",
-    "_renewalBillingIssuesEnabled" : false,
-    "_storefront" : "NLD",
-    "_storeKitErrors" : [
-
-    ],
-    "_timeRate" : 0
-  },
-  "subscriptionBundleGroups" : [
-
-  ],
-  "subscriptionGroups" : [
+  "identifier": "5C1E7A3B",
+  "nonRenewingSubscriptions": [
     {
-      "id" : "21500001",
-      "localizations" : [
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "6740000101",
+      "localizations": [
         {
-          "description" : "",
-          "displayName" : "Stoep Pro",
-          "locale" : "en_US"
+          "description": "Full reports for 90 days. Doesn't renew.",
+          "displayName": "Stoep Pass \u00b7 3 months",
+          "locale": "en_US"
         },
         {
-          "description" : "",
-          "displayName" : "Stoep Pro",
-          "locale" : "nl"
+          "description": "Volledige rapporten voor 90 dagen. Verlengt niet automatisch.",
+          "displayName": "Stoep Pass \u00b7 3 maanden",
+          "locale": "nl"
         }
       ],
-      "name" : "Stoep Pro",
-      "subscriptions" : [
+      "productID": "nl.stoep.pass.3m",
+      "referenceName": "Stoep Pass \u00b7 3 months",
+      "type": "NonRenewingSubscription"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "6740000102",
+      "localizations": [
         {
-          "adHocOffers" : [
-
-          ],
-          "billingPlans" : [
-            {
-              "billingPlanType" : "BILLED_UPFRONT",
-              "commitmentDisplayPrice" : "6.99",
-              "displayPrice" : "6.99",
-              "internalID" : "66AAA546",
-              "isEnabled" : true
-            }
-          ],
-          "codeOffers" : [
-
-          ],
-          "displayPrice" : "6.99",
-          "familyShareable" : false,
-          "groupNumber" : 1,
-          "internalID" : "6740000001",
-          "introductoryOffer" : {
-            "billingPlanType" : "BILLED_UPFRONT",
-            "displayPrice" : "0",
-            "internalID" : "6740000002",
-            "numberOfPeriods" : 1,
-            "paymentMode" : "free",
-            "subscriptionPeriod" : "P3D"
-          },
-          "introductoryOffers" : [
-            {
-              "billingPlanType" : "BILLED_UPFRONT",
-              "displayPrice" : "0",
-              "internalID" : "6740000002",
-              "numberOfPeriods" : 1,
-              "paymentMode" : "free",
-              "subscriptionPeriod" : "P3D"
-            }
-          ],
-          "localizations" : [
-            {
-              "description" : "3D reports, neighbourhood and risk layers, unlimited reports.",
-              "displayName" : "Stoep Pro Monthly",
-              "locale" : "en_US"
-            },
-            {
-              "description" : "3D-rapporten, buurt- en risicolagen, onbeperkt rapporten.",
-              "displayName" : "Stoep Pro maandelijks",
-              "locale" : "nl"
-            }
-          ],
-          "productID" : "com.medetzhakupov.stoep.pro.monthly",
-          "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "Stoep Pro Monthly",
-          "subscriptionGroupID" : "21500001",
-          "type" : "RecurringSubscription",
-          "winbackOffers" : [
-
-          ]
+          "description": "Full reports for 180 days. Doesn't renew.",
+          "displayName": "Stoep Pass \u00b7 6 months",
+          "locale": "en_US"
+        },
+        {
+          "description": "Volledige rapporten voor 180 dagen. Verlengt niet automatisch.",
+          "displayName": "Stoep Pass \u00b7 6 maanden",
+          "locale": "nl"
         }
-      ]
+      ],
+      "productID": "nl.stoep.pass.6m",
+      "referenceName": "Stoep Pass \u00b7 6 months",
+      "type": "NonRenewingSubscription"
     }
   ],
-  "subscriptionSuiteGroups" : [
-
-  ],
-  "version" : {
-    "major" : 6,
-    "minor" : 3
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "6740000000",
+    "_askToBuyEnabled": false,
+    "_billingGracePeriodEnabled": false,
+    "_billingIssuesEnabled": false,
+    "_developerTeamID": "",
+    "_disableDialogs": false,
+    "_failTransactionsEnabled": false,
+    "_lastSynchronizedDate": 0,
+    "_locale": "en_US",
+    "_renewalBillingIssuesEnabled": false,
+    "_storefront": "NLD",
+    "_storeKitErrors": [],
+    "_timeRate": 0
+  },
+  "subscriptionBundleGroups": [],
+  "subscriptionGroups": [],
+  "subscriptionSuiteGroups": [],
+  "version": {
+    "major": 6,
+    "minor": 3
   }
 }

@@ -90,7 +90,11 @@ targets:
   StoepTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [StoepTests]
+    sources:
+      - path: StoepTests
+      # Loaded by SKTestSession in PassStoreTests.
+      - path: Stoep.storekit
+        buildPhase: resources
     dependencies:
       - target: Stoep
     settings:

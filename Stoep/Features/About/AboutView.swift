@@ -3,17 +3,24 @@ import SwiftUI
 struct AboutView: View {
     @AppStorage("onboardingDone") private var onboardingDone = true
     @Environment(\.openURL) private var openURL
-    @State private var showsManageSubscription = false
+    @Environment(PassStore.self) private var pass
+    @State private var showsPassSheet = false
+    @State private var restoreMessage: LocalizedStringKey?
 
     var body: some View {
         List {
             Section {
-                if SubscriptionStore.paywallEnabled {
-                    actionRow("Manage subscription") { showsManageSubscription = true }
-                }
+                actionRow("Stoep Pass") { showsPassSheet = true }
+                actionRow("Restore Purchases") { Task { await restore() } }
                 actionRow("Replay onboarding") { onboardingDone = false }
                 actionRow("Language") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+            } footer: {
+                if let restoreMessage {
+                    Text(restoreMessage)
+                        .font(.stoep(.footnote))
+                        .foregroundStyle(.stoepInkSecondary)
                 }
             }
             .listRowBackground(Color.stoepSurface)
@@ -59,7 +66,18 @@ struct AboutView: View {
         .scrollContentBackground(.hidden)
         .background(.stoepGroupedBackground)
         .navigationTitle(Text("About"))
-        .manageSubscriptionsSheet(isPresented: $showsManageSubscription, subscriptionGroupID: SubscriptionStore.groupID)
+        .sheet(isPresented: $showsPassSheet) {
+            PassSheet(source: .about) { showsPassSheet = false }
+        }
+    }
+
+    private func restore() async {
+        do {
+            try await pass.restore()
+            restoreMessage = pass.isActive ? "Your Stoep Pass is restored." : "No Stoep Pass found for this Apple Account."
+        } catch {
+            restoreMessage = "Couldn't reach the App Store. Try again in a moment."
+        }
     }
 
     private func actionRow(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {

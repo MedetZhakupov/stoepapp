@@ -1,8 +1,8 @@
-import StoreKit
 import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage("onboardingDone") private var onboardingDone = false
     @State private var pendingURL: URL?
 
@@ -18,11 +18,10 @@ struct RootView: View {
                 .transition(.opacity)
             }
         }
-        .task { await model.subscriptions.start() }
-        .subscriptionStatusTask(for: SubscriptionStore.groupID) { state in
-            if let statuses = state.value {
-                model.subscriptions.update(with: statuses)
-            }
+        .task { await model.pass.start() }
+        .onChange(of: scenePhase) {
+            // Expiry is computed on the device, so check again whenever the app comes back.
+            if scenePhase == .active { Task { await model.pass.refresh() } }
         }
         .onOpenURL { url in
             // Links that arrive during onboarding are handled once it finishes.

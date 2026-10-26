@@ -1,11 +1,10 @@
 import SwiftUI
 
-/// Four pages around one shared live map, followed by the paywall.
+/// Four pages around one shared live map. Finishing or skipping goes straight to Explore.
 struct OnboardingView: View {
     var onFinish: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(SubscriptionStore.self) private var subscriptions
     @State private var map = MapState()
     @State private var page = 0
     @State private var interactedPages: Set<Int> = []
@@ -13,7 +12,6 @@ struct OnboardingView: View {
     @State private var riskLayer: RiskLayer = .flood
     @State private var showsSampleReport = false
     @State private var sampleDetent: PresentationDetent = .peek
-    @State private var showsPaywall = false
 
     private let data = OnboardingData.load()
     private let sampleReport = SampleStoepAPI.loadReports().first
@@ -60,7 +58,7 @@ struct OnboardingView: View {
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         }
         .overlay(alignment: .topTrailing) {
-            Button("Skip") { presentPaywall() }
+            Button("Skip") { finish() }
                 .font(.stoep(.headline))
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .buttonStyle(.glass)
@@ -87,12 +85,6 @@ struct OnboardingView: View {
             .presentationBackground(.stoepSurface)
             .presentationCornerRadius(StoepRadius.sheet)
             .interactiveDismissDisabled()
-        }
-        .fullScreenCover(isPresented: $showsPaywall) {
-            PaywallView {
-                showsPaywall = false
-                onFinish()
-            }
         }
     }
 
@@ -183,18 +175,13 @@ struct OnboardingView: View {
         if page < Self.pageCount - 1 {
             page += 1
         } else {
-            presentPaywall()
+            finish()
         }
     }
 
-    private func presentPaywall() {
+    private func finish() {
         showsSampleReport = false
-        // Subscribers (e.g. replaying onboarding from About) go straight to Explore.
-        if subscriptions.isPro {
-            onFinish()
-        } else {
-            showsPaywall = true
-        }
+        onFinish()
     }
 
     private func markInteracted(_ page: Int) {

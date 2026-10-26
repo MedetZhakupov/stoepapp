@@ -10,7 +10,7 @@ struct ExploreModeTests {
     static var coordinate: CLLocationCoordinate2D { .init(latitude: bloemgracht.lat, longitude: bloemgracht.lon) }
 
     private func makeModel() -> ExploreModel {
-        ExploreModel(api: SampleStoepAPI(), subscriptions: SubscriptionStore())
+        ExploreModel(api: SampleStoepAPI())
     }
 
     /// A model showing the loaded Bloemgracht report in Property.

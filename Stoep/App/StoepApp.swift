@@ -23,7 +23,8 @@ struct StoepApp: App {
         WindowGroup {
             RootView()
                 .environment(model)
-                .environment(model.subscriptions)
+                .environment(model.pass)
+                .environment(\.passActive, model.pass.isActive)
                 .tint(.stoepAccent)
                 .font(.stoep(.body))
         }

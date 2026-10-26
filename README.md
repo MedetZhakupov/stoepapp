@@ -15,7 +15,7 @@ open Stoep.xcodeproj
 - **Backend secrets:** `cp backend/.env.example backend/.env` and fill in `BAG_API_KEY`, `EP_ONLINE_API_KEY`, `MAPBOX_SERVER_TOKEN` and `MAPBOX_SECRET_TOKEN`. These never go in `Config/*.xcconfig`, which is copied into the app bundle.
 - **Mapbox:** without a `pk.` token in `Config/Secrets.xcconfig` the app falls back to MapKit (`StoepMap` picks the provider).
 - **Backend:** `STOEP_API_BASE_URL` empty (default) serves the bundled `SampleReports.json` (a "sample data" badge shows in Explore). Set it in `Secrets.xcconfig` to use the Ktor API, e.g. `STOEP_API_BASE_URL = http:/$()/localhost:8080` with `backend/` running (see [backend/README.md](backend/README.md)).
-- **Paywall:** off during development (`SubscriptionStore.paywallEnabled = false`), so every Pro feature is open in every build. Set it to `true` before release. The Stoep scheme runs with `Stoep.storekit` (monthly plan, 3-day free trial) for testing purchases.
+- **Stoep Pass:** two one-off, non-renewing products (`nl.stoep.pass.3m`, `nl.stoep.pass.6m`); the app computes expiry and stacks passes (`PassStore`). The Stoep scheme runs with `Stoep.storekit` for local purchases; a plain simulator launch has no products.
 
 ## Layout
 
@@ -23,7 +23,8 @@ open Stoep.xcodeproj
 | --- | --- |
 | `Stoep/App` | App entry, root/tab views, deep-link routing (`AppModel`) |
 | `Stoep/Design` | Delft colour tokens (`StoepColor`), Manrope type styles (`StoepFont`), radii; shared with the share extension |
-| `Stoep/Features` | Explore, Report sheet, Saved, About, Onboarding, Paywall |
+| `Stoep/Features` | Explore, Report sheet, Saved, About, Onboarding, Stoep Pass sheet |
+| `Stoep/Store` | `PassStore` (StoreKit 2) |
 | `Stoep/Map` | `MapState` + `MapProvider` (Mapbox, MapKit fallback) |
 | `Stoep/Networking` | `StoepAPI` (`/v1/resolve`, `/v1/suggest`, `/v1/report`), live + sample clients |
 | `Stoep/Models` | Report contract, `SavedHome` (SwiftData) |
@@ -35,5 +36,5 @@ open Stoep.xcodeproj
 ## Open items
 
 - Data-layer tilesets (`MapLayerCatalog`) are empty until the import job publishes them.
-- Subscription group ID, product ID, price and the Terms/Privacy URLs are placeholders.
+- Pass prices in `Stoep.storekit` and the Terms/Privacy URLs are placeholders; the products still need creating in App Store Connect.
 - App icon is not designed yet.

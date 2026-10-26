@@ -3,6 +3,36 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Step 2 · Stoep Pass (2026-10-26)
+
+**`PassStore` replaces `SubscriptionStore`** (`Stoep/Store/PassStore.swift`). Two non-renewing products in
+`Stoep.storekit`, `nl.stoep.pass.3m` (90 days) and `nl.stoep.pass.6m` (180 days); the subscription group, trial and
+`paywallEnabled` flag are gone. Prices in the StoreKit file (€19.99 / €29.99) are placeholders for local testing;
+the app only shows `product.displayPrice`.
+
+- **Deviation: `Transaction.all`, not `currentEntitlements`.** Apple documents `currentEntitlements` as returning
+  the *latest* transaction per non-renewing product, so a second 3-month pass would hide the first and break
+  stacking. `refresh()` reads `Transaction.all`, keeps verified, non-revoked pass transactions and folds them in
+  purchase order: `expiry = max(expiry, purchaseDate) + duration`. Days are added in a UTC Gregorian calendar.
+- **Refresh points:** on launch, whenever the scene becomes active (expiry is computed on the device), after each
+  purchase, after Restore, and on every `Transaction.updates` event. Every verified transaction is finished after
+  state is updated.
+- **Gating hook:** `\.passActive` environment value, injected from `PassStore` in `StoepApp`. Nothing is locked yet;
+  step 3 adds locked sections. Every map layer that exists today is free in v2, so the v1 layer gate is removed.
+- **Pass sheet** (`Stoep/Features/Pass/PassSheet.swift`) is a normal sheet opened from Saved and About (and later
+  from locked sections via `ExploreModel.presentPassSheet(from:)`). Pending purchases, failures and an empty restore
+  show inline, never as alerts. "Best value" badge uses the brick accent.
+- **Saved status card** shows not bought / active until {date} / last 14 days ("Still searching?") / ended on
+  {date}. Not built yet: the opt-in local reminder 3 days before expiry (§6.3).
+- **Onboarding** ends in Explore; Skip and Continue no longer open a paywall.
+- **Analytics:** removed `paywall_shown`, `trial_started`, `subscribed`; added `pass_sheet_shown {source}`,
+  `pass_purchased`, `pass_extended`, `pass_restored`.
+- **Strings:** v1 trial/subscription strings removed from `Localizable.xcstrings`; new pass strings added with NL.
+- **Tests:** `PassExpiryTests` covers single, back-to-back, gap, overlapping and out-of-order purchases.
+  `PassStoreTests` buys both passes in an `SKTestSession` loaded from `Stoep.storekit`.
+- **Before launch:** create both products in App Store Connect with EN (UK) and NL names, enrol in the Small
+  Business Program, and set real Terms/Privacy URLs (`Legal`).
+
 ## Step 1 · Data contract (2026-10-26)
 
 **Report is split into `free` and `pass`** on the backend (`backend/src/main/kotlin/app/stoep/report/Report.kt`)

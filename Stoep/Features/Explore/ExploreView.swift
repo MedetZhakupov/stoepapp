@@ -39,7 +39,7 @@ struct ExploreView: View {
         .toolbar(model.mode == .find ? .visible : .hidden, for: .tabBar)
         .sheet(isPresented: propertySheetBinding) {
             // No `.sheet` inside this sheet: it stops model-driven detent changes from applying.
-            // Search shows inside the sheet instead, and the paywall presents once the sheet steps aside.
+            // Search shows inside the sheet instead, and the pass sheet presents once the sheet steps aside.
             ReportSheet(model: model)
                 .presentationDetents([.peek, .medium, .large], selection: $model.detent)
                 .presentationBackgroundInteraction(.enabled(upThrough: .medium))
@@ -51,8 +51,10 @@ struct ExploreView: View {
             SearchView(model: model)
                 .presentationBackground(.stoepSurface)
         }
-        .sheet(isPresented: paywallBinding, onDismiss: model.paywallDismissed) {
-            PaywallView { model.isPaywallPresented = false }
+        .sheet(isPresented: passSheetBinding) {
+            if let source = model.passSheetSource {
+                PassSheet(source: source) { model.passSheetSource = nil }
+            }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.containerHeight = $0 }
         .onAppear(perform: syncPins)
@@ -84,7 +86,7 @@ struct ExploreView: View {
     }
 
     private var isPropertySheetPresented: Bool {
-        model.mode == .property && model.sheet != nil && !model.isPaywallPresented
+        model.mode == .property && model.sheet != nil && model.passSheetSource == nil
     }
 
     /// Search as its own sheet, from Find. In Property it shows inside the report sheet.
@@ -93,9 +95,9 @@ struct ExploreView: View {
         return Binding(get: { isPresented }, set: { model.isSearching = $0 })
     }
 
-    private var paywallBinding: Binding<Bool> {
-        let isPresented = model.isPaywallPresented
-        return Binding(get: { isPresented }, set: { model.isPaywallPresented = $0 })
+    private var passSheetBinding: Binding<Bool> {
+        let isPresented = model.passSheetSource != nil
+        return Binding(get: { isPresented }, set: { if !$0 { model.passSheetSource = nil } })
     }
 
     /// The sheet follows the mode; the user leaves it with the address chip, not by swiping it away.

@@ -91,6 +91,16 @@
         }
       }
     },
+    "180 days, one payment" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "180 dagen, één betaling"
+          }
+        }
+      }
+    },
     "3 days free, then %@ per month" : {
       "localizations" : {
         "nl" : {
@@ -101,12 +111,12 @@
         }
       }
     },
-    "3D reports for any home" : {
+    "3 months" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3D-rapporten voor elke woning"
+            "value" : "3 maanden"
           }
         }
       }
@@ -121,12 +131,32 @@
         }
       }
     },
+    "6 months" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 maanden"
+          }
+        }
+      }
+    },
     "80+ dB" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "80+ dB"
+          }
+        }
+      }
+    },
+    "90 days, one payment" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "90 dagen, één betaling"
           }
         }
       }
@@ -157,6 +187,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rond het gemiddelde. Met wat isolatie kan je energierekening nog omlaag."
+          }
+        }
+      }
+    },
+    "Active until %@." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actief tot %@."
           }
         }
       }
@@ -197,6 +237,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hele dag"
+          }
+        }
+      }
+    },
+    "All risk layers" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle risicolagen"
           }
         }
       }
@@ -307,6 +357,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Onder het gemiddelde. Reken op isolatiekosten of een hogere energierekening."
+          }
+        }
+      }
+    },
+    "Best value" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beste deal"
           }
         }
       }
@@ -467,6 +527,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Doorgaan"
+          }
+        }
+      }
+    },
+    "Couldn't load the Stoep Pass options." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De Stoep Pass-opties konden niet worden geladen."
+          }
+        }
+      }
+    },
+    "Couldn't reach the App Store. Try again in a moment." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De App Store is niet bereikbaar. Probeer het zo opnieuw."
           }
         }
       }
@@ -651,6 +731,16 @@
         }
       }
     },
+    "Extend your pass" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verleng je pass"
+          }
+        }
+      }
+    },
     "Families with children" : {
       "localizations" : {
         "nl" : {
@@ -721,32 +811,22 @@
         }
       }
     },
-    "Free for 3 days, then %@ per month. Your subscription renews automatically until you cancel in Settings." : {
-      "localizations" : {
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "3 dagen gratis, daarna %@ per maand. Je abonnement wordt automatisch verlengd tot je het opzegt in Instellingen."
-          }
-        }
-      }
-    },
-    "Free for 3 days, then a monthly price. Your subscription renews automatically until you cancel in Settings." : {
-      "localizations" : {
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "3 dagen gratis, daarna een maandbedrag. Je abonnement wordt automatisch verlengd tot je het opzegt in Instellingen."
-          }
-        }
-      }
-    },
     "From the Klimaateffectatlas flood scenarios." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uit de overstromingsscenario’s van de Klimaateffectatlas."
+          }
+        }
+      }
+    },
+    "Full value & WOZ history" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volledige waarde en WOZ-geschiedenis"
           }
         }
       }
@@ -1001,16 +1081,6 @@
         }
       }
     },
-    "Manage subscription" : {
-      "localizations" : {
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abonnement beheren"
-          }
-        }
-      }
-    },
     "Map layers" : {
       "localizations" : {
         "nl" : {
@@ -1091,16 +1161,6 @@
         }
       }
     },
-    "Neighbourhood and risk layers" : {
-      "localizations" : {
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buurt- en risicolagen"
-          }
-        }
-      }
-    },
     "Neighbourhood figures" : {
       "localizations" : {
         "nl" : {
@@ -1177,6 +1237,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nog geen bewaarde woningen"
+          }
+        }
+      }
+    },
+    "No Stoep Pass found for this Apple Account." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen Stoep Pass gevonden voor dit Apple-account."
+          }
+        }
+      }
+    },
+    "No subscription. A Stoep Pass covers your whole search." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen abonnement. Een Stoep Pass dekt je hele zoektocht."
           }
         }
       }
@@ -1267,6 +1347,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Op de kaart"
+          }
+        }
+      }
+    },
+    "One-time purchase. Doesn't renew." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eenmalige aankoop. Verlengt niet automatisch."
           }
         }
       }
@@ -1407,6 +1497,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privacybeleid"
+          }
+        }
+      }
+    },
+    "Restore Purchases" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aankopen herstellen"
           }
         }
       }
@@ -1581,6 +1681,16 @@
         }
       }
     },
+    "See Stoep Pass" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijk Stoep Pass"
+          }
+        }
+      }
+    },
     "Share a link from any listing app and get a clear report in seconds." : {
       "localizations" : {
         "nl" : {
@@ -1721,22 +1831,12 @@
         }
       }
     },
-    "Start free trial" : {
+    "Still searching? Your pass ends on %@." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start gratis proefperiode"
-          }
-        }
-      }
-    },
-    "Stoep Pro Monthly" : {
-      "localizations" : {
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stoep Pro maandelijks"
+            "value" : "Nog aan het zoeken? Je pass eindigt op %@."
           }
         }
       }
@@ -1767,6 +1867,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stoep leest alleen het adres uit een gedeelde link. De advertentie zelf wordt nooit geladen of opgeslagen."
+          }
+        }
+      }
+    },
+    "Stoep Pass" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoep Pass"
           }
         }
       }
@@ -1847,6 +1957,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gebruiksvoorwaarden"
+          }
+        }
+      }
+    },
+    "The basic report is free. Pay once to unlock the full report for your whole search." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het basisrapport is gratis. Betaal één keer voor het volledige rapport tijdens je hele zoektocht."
+          }
+        }
+      }
+    },
+    "The purchase didn't go through. You haven't been charged." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De aankoop is niet gelukt. Er is niets afgeschreven."
           }
         }
       }
@@ -2001,16 +2131,6 @@
         }
       }
     },
-    "Try Stoep Pro free for 3 days" : {
-      "localizations" : {
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Probeer Stoep Pro 3 dagen gratis"
-          }
-        }
-      }
-    },
     "Try a layer" : {
       "localizations" : {
         "nl" : {
@@ -2051,12 +2171,12 @@
         }
       }
     },
-    "Unlimited reports" : {
+    "Upcoming works, schools & safety" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Onbeperkt rapporten"
+            "value" : "Werkzaamheden, scholen en veiligheid"
           }
         }
       }
@@ -2107,6 +2227,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heel zuinig. Reken op een lage energierekening."
+          }
+        }
+      }
+    },
+    "Waiting for approval. Your pass starts as soon as the purchase is approved." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wacht op goedkeuring. Je pass start zodra de aankoop is goedgekeurd."
           }
         }
       }
@@ -2227,6 +2357,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Je bent offline"
+          }
+        }
+      }
+    },
+    "Your pass ended on %@." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je pass is afgelopen op %@."
+          }
+        }
+      }
+    },
+    "Your pass runs until %@. Buying again adds to that date." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je pass loopt tot %@. Koop je opnieuw, dan komt de nieuwe periode erbij."
+          }
+        }
+      }
+    },
+    "Your Stoep Pass is restored." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je Stoep Pass is hersteld."
           }
         }
       }

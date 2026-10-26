@@ -71,13 +71,11 @@ final class ExploreModel {
     private var detentBeforeFocus: PresentationDetent = .peek
     /// Height of the Explore screen, used to work out how much of the map the sheet covers.
     var containerHeight: CGFloat = 0 { didSet { updateMapInset() } }
-    var isPaywallPresented = false
+    /// Set by locked sections and layers (spec v2 step 3); the property sheet steps aside while it shows.
+    var passSheetSource: PassSheetSource?
 
     private let api: any StoepAPI
-    private let subscriptions: SubscriptionStore
     private var sourceURL: URL?
-    /// The report the user asked for while not subscribed; opened if they subscribe on the paywall.
-    private var gatedBagId: String?
     private var lastAction: (() -> Void)?
     /// Search text at the moment a suggestion was picked, to ignore the submit iOS sends right after.
     private var selectedFromSuggestion: String?
@@ -85,9 +83,8 @@ final class ExploreModel {
 
     private static let log = Logger(subsystem: "com.medetzhakupov.stoep", category: "explore")
 
-    init(api: any StoepAPI, subscriptions: SubscriptionStore) {
+    init(api: any StoepAPI) {
         self.api = api
-        self.subscriptions = subscriptions
         map.move(to: Self.cityOverview, transition: .jump)
     }
 
@@ -187,12 +184,8 @@ final class ExploreModel {
 
     // MARK: - Modes
 
-    /// Property → layer focus. Pro layers open the paywall for non-subscribers instead.
+    /// Property → layer focus. Every current layer is free in spec v2; works and schools layers will be pass-only.
     func openLayer(_ layer: MapDataLayer) {
-        guard layer.isFree || subscriptions.isPro else {
-            isPaywallPresented = true
-            return
-        }
         if mode == .property { detentBeforeFocus = detent }
         guard let coordinate = propertyCoordinate ?? currentReport?.address.coordinate else { return }
         let fromProperty = mode == .property
@@ -275,15 +268,8 @@ final class ExploreModel {
         lastAction?()
     }
 
-    /// Called when the paywall closes. Opens the report the user wanted if they subscribed.
-    func paywallDismissed() {
-        guard let bagId = gatedBagId else { return }
-        gatedBagId = nil
-        if subscriptions.isPro {
-            loadReport(bagId: bagId, candidate: nil)
-        } else {
-            clearProperty()
-        }
+    func presentPassSheet(from source: PassSheetSource) {
+        passSheetSource = source
     }
 
     // MARK: - Private
@@ -321,11 +307,6 @@ final class ExploreModel {
     }
 
     private func loadReport(bagId: String, candidate: AddressCandidate?) {
-        guard subscriptions.isPro else {
-            gatedBagId = bagId
-            isPaywallPresented = true
-            return
-        }
         if let candidate {
             map.move(to: .building(.init(latitude: candidate.lat, longitude: candidate.lon)))
         }
@@ -360,14 +341,4 @@ final class ExploreModel {
 extension PresentationDetent {
     static let peekHeight: CGFloat = 214
     static let peek = PresentationDetent.height(peekHeight)
-}
-
-extension MapDataLayer {
-    /// Sunlight is computed on the device and nearby places come with the base map; the rest is Stoep Pro.
-    var isFree: Bool {
-        switch self {
-        case .sunlight, .nearby: true
-        case .flood, .noise, .liveability: false
-        }
-    }
 }

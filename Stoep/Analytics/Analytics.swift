@@ -3,9 +3,10 @@ import OSLog
 enum AnalyticsEvent: String {
     case reportCreated = "report_created"
     case shareUsed = "share_used"
-    case paywallShown = "paywall_shown"
-    case trialStarted = "trial_started"
-    case subscribed
+    case passSheetShown = "pass_sheet_shown"
+    case passPurchased = "pass_purchased"
+    case passExtended = "pass_extended"
+    case passRestored = "pass_restored"
     /// Structured log for listing links we couldn't read an address from.
     case parseFailed = "parse_failed"
 }

@@ -8,14 +8,14 @@ enum AppTab: Hashable {
 @Observable
 final class AppModel {
     let api: any StoepAPI
-    let subscriptions = SubscriptionStore()
+    let pass = PassStore()
     let explore: ExploreModel
 
     var selectedTab: AppTab = .explore
 
     init(api: any StoepAPI = APIEnvironment.makeClient()) {
         self.api = api
-        explore = ExploreModel(api: api, subscriptions: subscriptions)
+        explore = ExploreModel(api: api)
     }
 
     func handle(_ url: URL) {
