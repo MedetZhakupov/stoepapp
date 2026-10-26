@@ -90,6 +90,7 @@ nonisolated extension PDOKLocatieserver.Document {
     var address: Address? {
         guard let bagId = adresseerbaarobject_id, let coordinate, let straatnaam, let huisnummer else { return nil }
         return Address(bagId: bagId, street: straatnaam, number: String(huisnummer), suffix: suffix,
-                       postcode: postcode, city: woonplaatsnaam ?? "", lat: coordinate.lat, lon: coordinate.lon)
+                       postcode: postcode, city: woonplaatsnaam ?? "", lat: coordinate.lat, lon: coordinate.lon,
+                       buurtCode: buurtcode, buurtName: buurtnaam)
     }
 }

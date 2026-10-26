@@ -28,23 +28,61 @@ data class Address(
     val city: String,
     val lat: Double,
     val lon: Double,
+    /** CBS buurt code, e.g. `BU0363AC02`. */
+    val buurtCode: String? = null,
+    /** Buurt name as published; a place name, not a sentence. */
+    val buurtName: String? = null,
 )
 
+/**
+ * Spec v2 §11. `free` is always present; `pass` holds the Stoep Pass sections and becomes `null`
+ * without a verified pass in phase 2. Inside either part a `null` section means its source failed
+ * (its `sources` entry then has `status: unavailable`) or isn't built yet (no `sources` entry).
+ */
 @Serializable
 data class Report(
     val id: String,
     @Serializable(InstantSerializer::class) val generatedAt: Instant,
     val address: Address,
     val sourceUrl: String? = null,
-    val building: Building? = null,
-    val energy: Energy? = null,
-    val value: Value? = null,
-    val neighbourhood: Neighbourhood? = null,
-    val risks: Risks? = null,
-    val nearby: List<NearbyPlace> = emptyList(),
-    val expat: ExpatNotes? = null,
+    val free: FreePart = FreePart(),
+    val pass: PassPart? = PassPart(),
     val sources: List<SourceRef> = emptyList(),
 )
+
+@Serializable
+data class FreePart(
+    val building: Building? = null,
+    val energy: Energy? = null,
+    val valueLatest: ValueLatest? = null,
+    val liveability: Liveability? = null,
+    val nearby: List<NearbyPlace>? = null,
+    val expat: ExpatNotes? = null,
+    val teasers: Teasers = Teasers(),
+)
+
+@Serializable
+data class PassPart(
+    val value: Value? = null,
+    val neighbourhood: NeighbourhoodStats? = null,
+    val risks: Risks? = null,
+    val works: List<WorkItem>? = null,
+    val schools: List<School>? = null,
+    val internationalSchools: List<InternationalSchool>? = null,
+    val safety: Safety? = null,
+)
+
+/** Counts from the pass part, shown on locked sections. `null` when the source isn't available. */
+@Serializable
+data class Teasers(
+    val risksMediumOrHigh: Int? = null,
+    val worksWithin250m: Int? = null,
+    val schoolsWithin1km: Int? = null,
+    val safetyAvailable: Boolean? = null,
+)
+
+@Serializable
+data class ValueLatest(val year: Int, val wozEur: Int)
 
 @Serializable
 data class Building(
@@ -76,14 +114,12 @@ data class Value(
 data class WozPoint(val year: Int, val eur: Int)
 
 @Serializable
-data class Neighbourhood(
-    val code: String,
-    val name: String,
+data class NeighbourhoodStats(
+    val name: String? = null,
     val households: Int? = null,
     val familiesPct: Double? = null,
     val ownerOccupiedPct: Double? = null,
     val avgIncomeEur: Int? = null,
-    val liveability: Liveability? = null,
 )
 
 @Serializable
@@ -107,14 +143,71 @@ data class NearbyPlace(
 )
 
 @Serializable
+data class WorkItem(
+    val id: String,
+    /** `building_permit`, `demolition`, `zoning_plan`, `infrastructure`, `other`. */
+    val type: String,
+    /** `applied`, `granted`, `objection_period`, `in_progress`, `planned`. */
+    val status: String,
+    @Serializable(LocalDateSerializer::class) val date: LocalDate? = null,
+    val distanceM: Int,
+    val lat: Double,
+    val lon: Double,
+    /** Notice title as published by the government. */
+    val title: String,
+    val url: String? = null,
+)
+
+@Serializable
+data class School(
+    val id: String,
+    val name: String,
+    /** `primary`, `secondary_vmbo`, `secondary_havo_vwo`, `special`. */
+    val type: String,
+    val denomination: String? = null,
+    val distanceM: Int,
+    /** `good`, `sufficient`, `insufficient`, `very_weak`, `none`. */
+    val inspection: String? = null,
+    @Serializable(LocalDateSerializer::class) val inspectedOn: LocalDate? = null,
+)
+
+@Serializable
+data class InternationalSchool(
+    val id: String,
+    val name: String,
+    val curriculum: String,
+    val ageFrom: Int? = null,
+    val ageTo: Int? = null,
+    val distanceM: Int,
+    val url: String? = null,
+)
+
+@Serializable
+data class Safety(
+    /** `buurt` or `wijk`. */
+    val level: String,
+    val residents: Int,
+    val per1000: Double,
+    val cityAvgPer1000: Double,
+    /** `up`, `down` or `flat`. */
+    val trend: String? = null,
+    val topCategories: List<CrimeCategory> = emptyList(),
+)
+
+@Serializable
+data class CrimeCategory(val code: String, val sharePct: Double)
+
+@Serializable
 data class ExpatNotes(val erfpacht: Boolean? = null, val vveLikely: Boolean? = null)
 
 @Serializable
 data class SourceRef(
-    /** One of `building`, `energy`, `value`, `neighbourhood`, `risks`, `nearby`, `expat`. */
+    /** One of `building`, `energy`, `value`, `neighbourhood`, `risks`, `works`, `schools`, `safety`, `nearby`, `expat`. */
     val section: String,
     val name: String,
     @Serializable(LocalDateSerializer::class) val asOf: LocalDate? = null,
+    /** `unavailable` when the source failed and the section is `null`. */
+    val status: String? = null,
 )
 
 /** ISO-8601 instant, e.g. `2026-10-21T10:00:00Z`. */

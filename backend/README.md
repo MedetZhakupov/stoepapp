@@ -31,15 +31,19 @@ Unknown or malformed BAG IDs return 404. An upstream outage during resolve/sugge
 | Section | Source | Key |
 | --- | --- | --- |
 | address, candidates | PDOK Locatieserver | none |
-| building (year, area, use, units) | PDOK BAG OGC API v2 (`verblijfsobject`, `pand`) | none |
-| building.monument | RCE rijksmonument points (PDOK WFS `ps-ch`), point inside the pand footprint | none |
-| neighbourhood | CBS Kerncijfers wijken en buurten 2025/2024/2023 (OData), newest non-empty value per field | none |
-| expat.vveLikely | BAG: more than one unit in the pand | none |
-| energy | EP-Online API v5 | `EP_ONLINE_API_KEY` |
-| nearby | Mapbox Tilequery on `mapbox.mapbox-streets-v8` | `MAPBOX_SERVER_TOKEN` |
+| free.building (year, area, use, units) | PDOK BAG OGC API v2 (`verblijfsobject`, `pand`) | none |
+| free.building.monument | RCE rijksmonument points (PDOK WFS `ps-ch`), point inside the pand footprint | none |
+| pass.neighbourhood | CBS Kerncijfers wijken en buurten 2025/2024/2023 (OData), newest non-empty value per field | none |
+| free.expat.vveLikely | BAG: more than one unit in the pand | none |
+| free.energy | EP-Online API v5 | `EP_ONLINE_API_KEY` |
+| free.nearby | Mapbox Tilequery on `mapbox.mapbox-streets-v8` | `MAPBOX_SERVER_TOKEN` |
 
-A section whose key is empty is left out without calling its API. A section whose source fails is left out and the
-report is not cached, so the next request tries again. `sources` lists name and `asOf` for each section present.
+The report is split into `free` and `pass` (SPEC v2 §11). In phase 1 `pass` is always returned and the app gates
+what it shows; phase 2 will return `pass: null` without a verified `X-Stoep-Pass` header.
+
+A section whose key is empty is `null` without calling its API. A section whose source fails is `null`, gets a
+`sources` entry with `"status": "unavailable"`, and the report is not cached, so the next request tries again.
+`sources` lists name and `asOf` for each section present. See `docs/decisions.md`.
 
 Not built yet: `value` (WOZ has no official API; fallback is CBS price per m²), `risks` (flood depth is Esri-licensed;
 heat, foundation and noise need the PostGIS layer import), `liveability` (Leefbaarometer bulk load), `expat.erfpacht`

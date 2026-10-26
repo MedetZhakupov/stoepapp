@@ -10,6 +10,10 @@ nonisolated struct Address: Codable, Hashable, Sendable {
     var city: String
     var lat: Double
     var lon: Double
+    /// CBS buurt code, e.g. `BU0363AC02`.
+    var buurtCode: String? = nil
+    /// Buurt name as published by CBS; a place name, never translated.
+    var buurtName: String? = nil
 
     var coordinate: CLLocationCoordinate2D { .init(latitude: lat, longitude: lon) }
 

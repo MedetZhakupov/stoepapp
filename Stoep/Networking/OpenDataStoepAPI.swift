@@ -75,21 +75,14 @@ nonisolated struct OpenDataStoepAPI: StoepAPI {
     }
 
     static func basicReport(for address: Address, doc: PDOKLocatieserver.Document, sourceURL: URL?) -> Report {
-        let neighbourhood = doc.buurtcode.map {
-            Report.Neighbourhood(code: $0, name: doc.buurtnaam ?? "", households: nil, familiesPct: nil,
-                                 ownerOccupiedPct: nil, avgIncomeEur: nil, liveability: nil)
-        }
-        return Report(
+        Report(
             id: "basic_\(address.bagId)",
             generatedAt: .now,
             address: address,
             sourceUrl: sourceURL,
-            building: nil, energy: nil, value: nil,
-            neighbourhood: neighbourhood,
-            risks: nil,
-            nearby: [],
-            expat: nil,
-            sources: [
+            free: Report.Free(),
+            pass: nil,
+            sources: doc.buurtcode == nil ? [] : [
                 .init(section: "neighbourhood", name: "PDOK Locatieserver", asOf: .now),
             ]
         )

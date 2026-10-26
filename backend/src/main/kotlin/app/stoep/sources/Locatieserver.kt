@@ -59,6 +59,7 @@ class Locatieserver(
                 return Address(
                     bagId = bagId, street = straatnaam ?: return null, number = (huisnummer ?: return null).toString(),
                     suffix = suffix, postcode = postcode, city = woonplaatsnaam.orEmpty(), lat = lat, lon = lon,
+                    buurtCode = buurtcode, buurtName = buurtnaam,
                 )
             }
     }

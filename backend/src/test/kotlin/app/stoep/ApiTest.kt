@@ -92,17 +92,18 @@ class ApiTest {
             assertEquals("1015CW", report.address.postcode)
             assertEquals("https://www.example.nl/x/", report.sourceUrl)
 
-            val building = assertNotNull(report.building)
+            val building = assertNotNull(report.free.building)
             assertEquals(1755, building.buildYear)
             assertEquals(120, building.areaM2)
             assertEquals("woonfunctie", building.use)
             assertEquals(5, building.unitsInBuilding)
             // The rijksmonument point in the bounding box sits on the neighbouring pand.
             assertEquals(false, building.monument)
-            assertEquals(true, report.expat?.vveLikely)
+            assertEquals(true, report.free.expat?.vveLikely)
 
-            val neighbourhood = assertNotNull(report.neighbourhood)
-            assertEquals("BU0363AC02", neighbourhood.code)
+            assertEquals("BU0363AC02", report.address.buurtCode)
+            assertEquals("Leliegracht e.o.", report.address.buurtName)
+            val neighbourhood = assertNotNull(report.pass?.neighbourhood)
             assertEquals("Leliegracht e.o.", neighbourhood.name)
             assertEquals(1240, neighbourhood.households)
             assertEquals(10.5, neighbourhood.familiesPct)
@@ -111,8 +112,8 @@ class ApiTest {
             assertEquals(75_600, neighbourhood.avgIncomeEur)
 
             // No keys configured: energy and nearby are skipped without calling their APIs.
-            assertNull(report.energy)
-            assertEquals(emptyList(), report.nearby)
+            assertNull(report.free.energy)
+            assertNull(report.free.nearby)
             assertTrue(fixtures.requests.none { it.url.host == "public.ep-online.nl" || it.url.host == "api.mapbox.com" })
 
             assertEquals(listOf("building", "neighbourhood", "expat"), report.sources.map { it.section })
@@ -130,7 +131,8 @@ class ApiTest {
         assertTrue(Regex("\"\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z\"").matches(json["generatedAt"].toString()))
         assertTrue(Regex("\"asOf\":\"\\d{4}-\\d{2}-\\d{2}\"").containsMatchIn(body))
         assertFalse(body.contains("null"), "Nulls are left out")
-        assertTrue(json.containsKey("nearby") && json.containsKey("sources"))
+        assertTrue(json.containsKey("free") && json.containsKey("pass") && json.containsKey("sources"))
+        assertTrue(json["free"]!!.jsonObject.containsKey("teasers"))
     }
 
     @Test
@@ -139,7 +141,7 @@ class ApiTest {
         api(fixtures, Config(epOnlineApiKey = "test-ep-key", mapboxServerToken = "pk.test")) {
             val report = client.get("/v1/report/$bagId").report()
 
-            val energy = assertNotNull(report.energy)
+            val energy = assertNotNull(report.free.energy)
             assertEquals("C", energy.label)
             assertEquals(LocalDate.parse("2024-03-18"), energy.registeredOn)
             val epRequest = fixtures.requests.first { it.url.host == "public.ep-online.nl" }
@@ -147,9 +149,9 @@ class ApiTest {
 
             assertEquals(
                 listOf("tram" to "Westermarkt", "supermarket" to "Albert Heijn", "train" to "Amsterdam Centraal", "metro" to "Centraal Station", "park" to "Westerpark"),
-                report.nearby.map { it.type to it.name },
+                report.free.nearby.orEmpty().map { it.type to it.name },
             )
-            assertEquals(128, report.nearby.first().distanceM)
+            assertEquals(128, report.free.nearby?.first()?.distanceM)
             assertEquals(listOf("building", "energy", "neighbourhood", "nearby", "expat"), report.sources.map { it.section })
         }
     }
@@ -178,8 +180,9 @@ class ApiTest {
         val cache = InMemoryReportCache()
         api(Fixtures(failingHosts = setOf("service.pdok.nl")), cache = cache) {
             val report = client.get("/v1/report/$bagId").report()
-            assertNull(report.building?.monument)
-            assertEquals(1755, report.building?.buildYear)
+            assertNull(report.free.building?.monument)
+            assertEquals(1755, report.free.building?.buildYear)
+            assertTrue(report.sources.none { it.status != null }, "Only the monument field is missing")
             assertNull(cache.get(bagId), "Retry on the next request instead of caching a partial report")
         }
     }
@@ -187,5 +190,19 @@ class ApiTest {
     @Test
     fun upstreamOutageOnResolveIsABadGateway() = api(Fixtures(failingHosts = setOf("api.pdok.nl"))) {
         assertEquals(HttpStatusCode.BadGateway, client.get("/v1/suggest?q=keizersgr").status)
+    }
+
+    @Test
+    fun failedSourceIsMarkedUnavailable() {
+        val cache = InMemoryReportCache()
+        api(Fixtures(failingHosts = setOf("opendata.cbs.nl")), cache = cache) {
+            val report = client.get("/v1/report/$bagId").report()
+            assertNull(report.pass?.neighbourhood)
+            assertNotNull(report.free.building)
+            val source = report.sources.single { it.section == "neighbourhood" }
+            assertEquals("unavailable", source.status)
+            assertEquals("CBS Kerncijfers wijken en buurten", source.name)
+            assertNull(cache.get(bagId))
+        }
     }
 }

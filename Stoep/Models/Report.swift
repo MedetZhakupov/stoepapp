@@ -1,20 +1,17 @@
 import Foundation
 
-/// Response of `GET /v1/report/{bagId}`.
+/// Response of `GET /v1/report/{bagId}` (spec v2, §11).
 ///
 /// The API returns codes and numbers only; every user-facing sentence is produced by the app from these codes.
+/// `free` is always present. `pass` holds the Stoep Pass sections; it is `null` when the backend can't verify a pass
+/// (phase 2). Inside either part, a `null` section means its source failed or isn't built yet.
 nonisolated struct Report: Codable, Hashable, Identifiable, Sendable {
     var id: String
     var generatedAt: Date
     var address: Address
     var sourceUrl: URL?
-    var building: Building?
-    var energy: Energy?
-    var value: Value?
-    var neighbourhood: Neighbourhood?
-    var risks: Risks?
-    var nearby: [NearbyPlace]
-    var expat: ExpatNotes?
+    var free: Free
+    var pass: Pass?
     var sources: [SourceRef]
 
     func source(for section: ReportSection) -> SourceRef? {
@@ -23,7 +20,144 @@ nonisolated struct Report: Codable, Hashable, Identifiable, Sendable {
 }
 
 nonisolated enum ReportSection: String, CaseIterable, Sendable {
-    case building, energy, value, neighbourhood, risks, nearby, expat
+    case building, energy, value, neighbourhood, risks, works, schools, safety, nearby, expat
+}
+
+extension Report {
+    nonisolated struct Free: Codable, Hashable, Sendable {
+        var building: Building?
+        var energy: Energy?
+        var valueLatest: ValueLatest?
+        var liveability: Liveability?
+        var nearby: [NearbyPlace]?
+        var expat: ExpatNotes?
+        var teasers: Teasers?
+    }
+
+    nonisolated struct Pass: Codable, Hashable, Sendable {
+        var value: Value?
+        var neighbourhood: NeighbourhoodStats?
+        var risks: Risks?
+        var works: [WorkItem]?
+        var schools: [School]?
+        var internationalSchools: [InternationalSchool]?
+        var safety: Safety?
+    }
+
+    /// Counts computed from pass data, shown on locked sections. `nil` when the source isn't available.
+    nonisolated struct Teasers: Codable, Hashable, Sendable {
+        var risksMediumOrHigh: Int?
+        var worksWithin250m: Int?
+        var schoolsWithin1km: Int?
+        var safetyAvailable: Bool?
+    }
+
+    nonisolated struct ValueLatest: Codable, Hashable, Sendable {
+        var year: Int
+        var wozEur: Int
+    }
+
+    nonisolated struct NeighbourhoodStats: Codable, Hashable, Sendable {
+        var name: String?
+        var households: Int?
+        var familiesPct: Double?
+        var ownerOccupiedPct: Double?
+        var avgIncomeEur: Int?
+    }
+
+    nonisolated struct WorkItem: Codable, Hashable, Identifiable, Sendable {
+        var id: String
+        /// `building_permit`, `demolition`, `zoning_plan`, `infrastructure`, `other`.
+        var type: String
+        /// `applied`, `granted`, `objection_period`, `in_progress`, `planned`.
+        var status: String
+        var date: Date?
+        var distanceM: Int
+        var lat: Double
+        var lon: Double
+        /// Notice title as published; shown verbatim, never translated or rewritten.
+        var title: String
+        var url: URL?
+    }
+
+    nonisolated struct School: Codable, Hashable, Identifiable, Sendable {
+        var id: String
+        var name: String
+        /// `primary`, `secondary_vmbo`, `secondary_havo_vwo`, `special`.
+        var type: String
+        var denomination: String?
+        var distanceM: Int
+        /// `good`, `sufficient`, `insufficient`, `very_weak`, `none`.
+        var inspection: String?
+        var inspectedOn: Date?
+    }
+
+    nonisolated struct InternationalSchool: Codable, Hashable, Identifiable, Sendable {
+        var id: String
+        var name: String
+        var curriculum: String
+        var ageFrom: Int?
+        var ageTo: Int?
+        var distanceM: Int
+        var url: URL?
+    }
+
+    nonisolated struct Safety: Codable, Hashable, Sendable {
+        /// `buurt` or `wijk`.
+        var level: String
+        var residents: Int
+        var per1000: Double
+        var cityAvgPer1000: Double
+        /// `up`, `down`, `flat`.
+        var trend: String?
+        var topCategories: [CrimeCategory]
+    }
+
+    nonisolated struct CrimeCategory: Codable, Hashable, Sendable {
+        var code: String
+        var sharePct: Double
+    }
+}
+
+// MARK: - Merged view
+
+nonisolated extension Report {
+    /// Neighbourhood as the report shows it: code and name from the address, liveability from `free`,
+    /// statistics from `pass`.
+    struct Neighbourhood: Hashable, Sendable {
+        var code: String
+        var name: String
+        var households: Int?
+        var familiesPct: Double?
+        var ownerOccupiedPct: Double?
+        var avgIncomeEur: Int?
+        var liveability: Liveability?
+    }
+
+    // These read free and pass parts together, so a report with a pass shows everything.
+    // Locked-section gating (spec v2 step 3) decides per section what to show without a pass.
+    var building: Building? { free.building }
+    var energy: Energy? { free.energy }
+    var expat: ExpatNotes? { free.expat }
+    var nearby: [NearbyPlace] { free.nearby ?? [] }
+    var risks: Risks? { pass?.risks }
+
+    var value: Value? {
+        if let value = pass?.value { return value }
+        guard let latest = free.valueLatest else { return nil }
+        return Value(woz: [WOZPoint(year: latest.year, eur: latest.wozEur)], estimateLow: nil, estimateHigh: nil, method: nil)
+    }
+
+    var neighbourhood: Neighbourhood? {
+        let stats = pass?.neighbourhood
+        guard address.buurtCode != nil || stats != nil || free.liveability != nil else { return nil }
+        return Neighbourhood(
+            code: address.buurtCode ?? "", name: address.buurtName ?? stats?.name ?? "",
+            households: stats?.households, familiesPct: stats?.familiesPct,
+            ownerOccupiedPct: stats?.ownerOccupiedPct, avgIncomeEur: stats?.avgIncomeEur,
+            liveability: free.liveability
+        )
+    }
 }
 
 extension Report {
@@ -56,16 +190,6 @@ extension Report {
         var id: Int { year }
     }
 
-    nonisolated struct Neighbourhood: Codable, Hashable, Sendable {
-        var code: String
-        var name: String
-        var households: Int?
-        var familiesPct: Double?
-        var ownerOccupiedPct: Double?
-        var avgIncomeEur: Int?
-        var liveability: Liveability?
-    }
-
     nonisolated struct Liveability: Codable, Hashable, Sendable {
         var score: Double
         var cityAvg: Double
@@ -94,6 +218,10 @@ extension Report {
         var section: String
         var name: String
         var asOf: Date?
+        /// `unavailable` when the source failed; the section is then `null`.
+        var status: String?
+
+        var isUnavailable: Bool { status == "unavailable" }
     }
 }
 
