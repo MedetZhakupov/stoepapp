@@ -3,6 +3,37 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Step 3 · Gating (2026-10-26)
+
+**Without an active pass, `ReportView` renders `report.freeOnly`** (the `pass` part removed). Every section then
+shows exactly the free data, and the merged accessors from step 1 can't leak pass data. The hidden `pass` part is
+passed to sections only to decide where a lock goes; it is never displayed.
+
+- **Locked content** (`Stoep/Features/Report/LockedContent.swift`): lock glyph in brick, one teaser line, a
+  `.redacted(reason: .placeholder)` body and "Unlock with Stoep Pass". VoiceOver reads the teaser plus "Locked. Part
+  of Stoep Pass." Tapping logs `locked_section_tapped {section}` and opens the pass sheet through the
+  `\.openPassSheet` environment action. In the onboarding sample the action is `nil`, so locks are visible but not
+  tappable.
+- **Per section:** Value shows the latest WOZ free, then locked rows for history and the estimate (the whole
+  section locks if only pass data exists). Neighbourhood shows name and liveability free, stats locked. Risks is
+  fully locked with the `risksMediumOrHigh` teaser ("2 risks rated medium or high", plural-aware), or a plain list
+  of what's included when the count is unknown. The header shows "WOZ {year}: €…" instead of the estimate range.
+- **Teasers are never invented.** A count only appears when `free.teasers` has it. Works, schools and safety have
+  no locked section yet: they have neither UI nor data until steps 6–8. The backend sends no teasers because it
+  has no risks, works, schools or safety source yet.
+- **Decision: flood and noise numbers stay free on the map.** §6.2 makes the flood and noise *layers* free but
+  *risks* pass-only. The "On the map" tiles and the flood/noise layer cards describe what the free layer shows at
+  this address, so they read the full report. Heat stress and foundation risk, which have no free layer, appear
+  only in the locked Risks section. Revisit if the flood/noise numbers should lock too.
+- **No pass-only layers exist yet.** Lock glyphs on the upcoming works and schools layers come with steps 6 and 8.
+- **Saved homes** store what the user saw (`SaveButton` gets the gated report), so a free save has no value range.
+- Buying a pass flips `\.passActive`, and the open report re-renders unlocked without a restart.
+- **Test hygiene:** `SKTestSession` purchases persist in the app's local StoreKit store on the simulator, so a
+  test purchase made the app look like it had a pass. `PassStoreTests` now clears transactions after each test.
+  If a simulator still shows an active pass after the tests, reinstall the app.
+- Checked in the simulator against the local backend (Keizersgracht 130C): stats locked with the teaser, and the
+  lock opens the pass sheet.
+
 ## Step 2 · Stoep Pass (2026-10-26)
 
 **`PassStore` replaces `SubscriptionStore`** (`Stoep/Store/PassStore.swift`). Two non-renewing products in

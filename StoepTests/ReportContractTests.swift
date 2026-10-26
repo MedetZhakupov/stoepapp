@@ -58,4 +58,13 @@ struct ReportContractTests {
         #expect(report.value?.estimateLow == nil)
         #expect(report.risks == nil)
     }
+
+    @Test func freeOnlyDropsPassButKeepsTeasers() throws {
+        let report = try JSONDecoder.stoep.decode(Report.self, from: Data(json.utf8)).freeOnly
+        #expect(report.pass == nil)
+        #expect(report.free.teasers?.risksMediumOrHigh == 2)
+        #expect(report.value?.woz.count == 1)
+        #expect(report.value?.estimateLow == nil)
+        #expect(report.building?.buildYear == 1755)
+    }
 }

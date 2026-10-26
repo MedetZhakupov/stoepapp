@@ -33,6 +33,7 @@ struct ReportSheet: View {
             }
         case .loaded(let report):
             ReportView(report: report, detent: model.detent, expand: { model.detent = $0 }, openLayer: model.openLayer)
+                .environment(\.openPassSheet) { _ in model.presentPassSheet(from: .lockedSection) }
         case .failed(let failure):
             InlineMessage(
                 systemImage: failure == .offline ? "wifi.slash" : "exclamationmark.triangle",

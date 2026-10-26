@@ -3,6 +3,7 @@ import OSLog
 enum AnalyticsEvent: String {
     case reportCreated = "report_created"
     case shareUsed = "share_used"
+    case lockedSectionTapped = "locked_section_tapped"
     case passSheetShown = "pass_sheet_shown"
     case passPurchased = "pass_purchased"
     case passExtended = "pass_extended"

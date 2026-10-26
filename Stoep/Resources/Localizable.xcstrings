@@ -91,6 +91,46 @@
         }
       }
     },
+    "%lld risks rated medium or high" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld risk rated medium or high"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld risks rated medium or high"
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld risico gemiddeld of hoog"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld risico's gemiddeld of hoog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "180 days, one payment" : {
       "localizations" : {
         "nl" : {
@@ -781,6 +821,16 @@
         }
       }
     },
+    "Flood depth, heat stress, foundation risk and noise" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overstromingsdiepte, hittestress, funderingsrisico en geluid"
+          }
+        }
+      }
+    },
     "Flood risk" : {
       "localizations" : {
         "nl" : {
@@ -931,6 +981,16 @@
         }
       }
     },
+    "Households, families, owner-occupied homes and income" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huishoudens, gezinnen, koopwoningen en inkomen"
+          }
+        }
+      }
+    },
     "How hot the area gets on summer days compared with the surroundings." : {
       "localizations" : {
         "nl" : {
@@ -1057,6 +1117,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Woonoppervlak"
+          }
+        }
+      }
+    },
+    "Locked. Part of Stoep Pass." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergrendeld. Onderdeel van Stoep Pass."
           }
         }
       }
@@ -1227,6 +1297,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geen rapport voor dit adres"
+          }
+        }
+      }
+    },
+    "No risks rated medium or high" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen risico's gemiddeld of hoog"
           }
         }
       }
@@ -2171,6 +2251,16 @@
         }
       }
     },
+    "Unlock with Stoep Pass" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontgrendel met Stoep Pass"
+          }
+        }
+      }
+    },
     "Upcoming works, schools & safety" : {
       "localizations" : {
         "nl" : {
@@ -2247,6 +2337,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "WOZ"
+          }
+        }
+      }
+    },
+    "WOZ %@: %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WOZ %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "WOZ history and an indicative value range" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WOZ-geschiedenis en een indicatieve waardeschatting"
           }
         }
       }

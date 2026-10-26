@@ -10,10 +10,18 @@ struct ReportView: View {
     /// Opens a map layer for this address. `nil` where the map isn't interactive (onboarding).
     var openLayer: ((MapDataLayer) -> Void)?
 
+    @Environment(\.passActive) private var passActive
+
     private var isPeek: Bool { detent == .peek }
     private var isLarge: Bool { detent == .large }
 
+    /// What this user may see: without a pass, the `pass` part is left out and its sections show locked.
+    private var shown: Report { passActive ? report : report.freeOnly }
+    /// Pass data that exists but is locked. Only used to decide where to show a lock, never displayed.
+    private var locked: Report.Pass? { passActive ? nil : report.pass }
+
     var body: some View {
+        let report = shown
         ScrollView {
             VStack(alignment: .leading, spacing: isPeek ? 16 : 24) {
                 ReportHeader(report: report, showsValuationNote: !isPeek)
@@ -24,13 +32,14 @@ struct ReportView: View {
                     if report.isBasic {
                         BasicReportNotice()
                     }
-                    OnTheMapSection(report: report, openLayer: openLayer)
+                    // Flood and noise are free map layers (§6.2), so their tiles read the full report.
+                    OnTheMapSection(report: self.report, openLayer: openLayer)
                     if isLarge {
                         BuildingSection(report: report)
                         EnergySection(report: report)
-                        ValueSection(report: report)
-                        NeighbourhoodSection(report: report, openLayer: openLayer)
-                        RisksSection(report: report)
+                        ValueSection(report: report, locked: locked)
+                        NeighbourhoodSection(report: report, locked: locked, openLayer: openLayer)
+                        RisksSection(report: report, locked: locked)
                         NearbySection(report: report, openLayer: openLayer)
                         ExpatSection(report: report)
                         Text("Stoep combines Dutch open data. Figures can be out of date; check them before you make an offer.")
@@ -214,6 +223,11 @@ struct ReportHeader: View {
                             .foregroundStyle(.stoepInkSecondary)
                     }
                 }
+            } else if let latest = report.free.valueLatest {
+                // Without a pass the estimate range is locked; the latest WOZ value is free.
+                Text("WOZ \(latest.year, format: .number.grouping(.never)): \(latest.wozEur, format: .euros)")
+                    .font(.stoep(.value))
+                    .foregroundStyle(.stoepAccentText)
             }
 
             if let url = report.sourceUrl {

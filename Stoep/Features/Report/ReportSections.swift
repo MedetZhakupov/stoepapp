@@ -82,9 +82,12 @@ struct EnergySection: View {
 
 struct ValueSection: View {
     let report: Report
+    var locked: Report.Pass?
 
     var body: some View {
-        if let value = report.value {
+        if report.value == nil, locked?.value != nil {
+            LockedSectionView(section: .value, title: "Value", systemImage: "eurosign.circle", teaser: Self.teaser)
+        } else if let value = report.value {
             ReportSectionView(title: "Value", systemImage: "eurosign.circle", source: report.source(for: .value)) {
                 if let low = value.estimateLow, let high = value.estimateHigh {
                     FactRow(label: "Estimate", info: "The latest WOZ value indexed with the CBS house price index. A rough guide, not a valuation.") {
@@ -103,9 +106,14 @@ struct ValueSection: View {
                 if value.woz.count > 1 {
                     WOZChart(points: value.woz)
                 }
+                if locked?.value != nil {
+                    LockedRows(section: .value, teaser: Self.teaser)
+                }
             }
         }
     }
+
+    private static let teaser = Text("WOZ history and an indicative value range")
 }
 
 struct WOZChart: View {
@@ -137,6 +145,7 @@ struct WOZChart: View {
 
 struct NeighbourhoodSection: View {
     let report: Report
+    var locked: Report.Pass?
     var openLayer: ((MapDataLayer) -> Void)?
 
     var body: some View {
@@ -181,6 +190,9 @@ struct NeighbourhoodSection: View {
                         row
                     }
                 }
+                if locked?.neighbourhood != nil {
+                    LockedRows(section: .neighbourhood, teaser: Text("Households, families, owner-occupied homes and income"))
+                }
             }
         }
     }
@@ -188,9 +200,12 @@ struct NeighbourhoodSection: View {
 
 struct RisksSection: View {
     let report: Report
+    var locked: Report.Pass?
 
     var body: some View {
-        if let risks = report.risks {
+        if report.risks == nil, locked?.risks != nil || report.free.teasers?.risksMediumOrHigh != nil {
+            LockedSectionView(section: .risks, title: "Risks", systemImage: "exclamationmark.shield", teaser: teaser)
+        } else if let risks = report.risks {
             ReportSectionView(title: "Risks", systemImage: "exclamationmark.shield", source: report.source(for: .risks)) {
                 if let depth = risks.floodDepthM {
                     FactRow(label: "Flood depth", info: "Expected water depth in a rare, major flood (Klimaateffectatlas).") {
@@ -219,6 +234,17 @@ struct RisksSection: View {
                     }
                 }
             }
+        }
+    }
+}
+
+extension RisksSection {
+    /// "2 risks rated medium or high", from `free.teasers`; a plain list of what's included otherwise.
+    private var teaser: Text {
+        if let count = report.free.teasers?.risksMediumOrHigh {
+            count == 0 ? Text("No risks rated medium or high") : Text("\(count) risks rated medium or high")
+        } else {
+            Text("Flood depth, heat stress, foundation risk and noise")
         }
     }
 }
