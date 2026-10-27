@@ -24,13 +24,22 @@ struct LayerFocusView: View {
             }
             .padding(.horizontal, 12)
             .padding(.bottom, 8)
-            .background(alignment: .bottom) {
-                // Soft scrim so the carousel reads over the map.
-                LinearGradient(colors: [.stoepBackground.opacity(0), .stoepBackground.opacity(0.85)], startPoint: .top, endPoint: .bottom)
-                    .frame(height: 200)
-                    .ignoresSafeArea(edges: .bottom)
-                    .allowsHitTesting(false)
-            }
+        }
+        .background(alignment: .bottom) {
+            // Soft scrim so the carousel reads over the map. One gradient from well above the carousel down to the
+            // physical bottom edge, so there's no hard line at the home-indicator area.
+            LinearGradient(
+                stops: [
+                    .init(color: .stoepBackground.opacity(0), location: 0),
+                    .init(color: .stoepBackground.opacity(0.6), location: 0.55),
+                    .init(color: .stoepBackground.opacity(0.85), location: 1),
+                ],
+                startPoint: .top, endPoint: .bottom
+            )
+            .frame(height: 260)
+            .frame(maxHeight: .infinity, alignment: .bottom)
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
         }
         .animation(reduceMotion ? nil : .snappy, value: layer)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { containerHeight = $0 }
