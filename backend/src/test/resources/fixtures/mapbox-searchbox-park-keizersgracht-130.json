@@ -1,0 +1,1066 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.87841577,
+                    52.37797411
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Het Marnix",
+                "mapbox_id": "dXJuOm1ieHBvaTo3YTc1N2I0MC0zZjhhLTQ1YjYtOTMwYi00MzQ1NGY0YTIxNmI",
+                "feature_type": "poi",
+                "address": "Marnixplein 1",
+                "full_address": "Marnixplein 1, 1015 ZN Amsterdam, Nederland",
+                "place_formatted": "1015 ZN Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzp0RzZv",
+                        "name": "1015 ZN"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVHRNcUE",
+                        "name": "Jordaan"
+                    },
+                    "address": {
+                        "name": "Marnixplein 1",
+                        "address_number": "1",
+                        "street_name": "Marnixplein"
+                    },
+                    "street": {
+                        "name": "Marnixplein"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.37797411,
+                    "longitude": 4.87841577,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.37781112710331,
+                            "longitude": 4.878673282976774
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "swimming",
+                "poi_category": [
+                    "buiten",
+                    "park",
+                    "zwembad"
+                ],
+                "poi_category_ids": [
+                    "outdoors",
+                    "park",
+                    "swimming_pool"
+                ],
+                "external_ids": {
+                    "dataplor": "43ed7c4e-0189-4b51-a5ad-452fc3de1780"
+                },
+                "metadata": {
+                    "website": "http://hetmarnix.nl/",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 0,
+                                    "time": "1700"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 1,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 1,
+                                    "time": "1700"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 2,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 2,
+                                    "time": "2245"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 3,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 3,
+                                    "time": "2245"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 4,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 4,
+                                    "time": "2100"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 5,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 5,
+                                    "time": "1715"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 6,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 6,
+                                    "time": "1645"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "distance": 576
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.88071062,
+                    52.38141469
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Marnix Bowl",
+                "mapbox_id": "dXJuOm1ieHBvaTo0MjY4YzMwMi02NTdkLTRjODctODc0Yy05MTA0NjM0NmY0OWQ",
+                "feature_type": "poi",
+                "address": "Marnixstraat 44",
+                "full_address": "Marnixstraat 44, 1015 XK Amsterdam, Nederland",
+                "place_formatted": "1015 XK Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpzZzZv",
+                        "name": "1015 XK"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVHRNcUE",
+                        "name": "Jordaan"
+                    },
+                    "address": {
+                        "name": "Marnixstraat 44",
+                        "address_number": "44",
+                        "street_name": "Marnixstraat"
+                    },
+                    "street": {
+                        "name": "Marnixstraat"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.38141469,
+                    "longitude": 4.88071062,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.38128176808805,
+                            "longitude": 4.880919205154146
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "park",
+                "poi_category": [
+                    "park"
+                ],
+                "poi_category_ids": [
+                    "park"
+                ],
+                "external_ids": {
+                    "dataplor": "93aa5523-48e9-4b47-8069-12d4ee798698"
+                },
+                "metadata": {
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0000"
+                                }
+                            }
+                        ],
+                        "weekday_text": [
+                            "Monday: Open 24 hours",
+                            "Tuesday: Open 24 hours",
+                            "Wednesday: Open 24 hours",
+                            "Thursday: Open 24 hours",
+                            "Friday: Open 24 hours",
+                            "Saturday: Open 24 hours",
+                            "Sunday: Open 24 hours"
+                        ]
+                    }
+                },
+                "distance": 662
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.88042829,
+                    52.38136548
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Skate Pool",
+                "mapbox_id": "dXJuOm1ieHBvaTplODNlNDQ5NS1jMGEwLTRhN2QtOTZhZC0yZDc4ZDE2ZTllZTQ",
+                "feature_type": "poi",
+                "address": "Eerste Marnixplantsoen 9",
+                "full_address": "Eerste Marnixplantsoen 9, 1015 XK Amsterdam, Nederland",
+                "place_formatted": "1015 XK Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpzZzZv",
+                        "name": "1015 XK"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVHRNcUE",
+                        "name": "Jordaan"
+                    },
+                    "address": {
+                        "name": "Eerste Marnixplantsoen 9",
+                        "address_number": "9",
+                        "street_name": "Eerste Marnixplantsoen"
+                    },
+                    "street": {
+                        "name": "Eerste Marnixplantsoen"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.38136548,
+                    "longitude": 4.88042829,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.38119716180801,
+                            "longitude": 4.880387525437879
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "park",
+                "poi_category": [
+                    "park"
+                ],
+                "poi_category_ids": [
+                    "park"
+                ],
+                "external_ids": {
+                    "dataplor": "c6cb5eaa-a442-49e7-b5a5-74cfc15c86cb"
+                },
+                "metadata": {
+                    "website": "https://skateplace.nl/parken",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0000"
+                                }
+                            }
+                        ],
+                        "weekday_text": [
+                            "Monday: Open 24 hours",
+                            "Tuesday: Open 24 hours",
+                            "Wednesday: Open 24 hours",
+                            "Thursday: Open 24 hours",
+                            "Friday: Open 24 hours",
+                            "Saturday: Open 24 hours",
+                            "Sunday: Open 24 hours"
+                        ]
+                    }
+                },
+                "distance": 669
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.87769901,
+                    52.37945878
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Frederik Hendrikplatsoen Tuin",
+                "name_local": {
+                    "nl": "Frederik Hendrikplatsoen Tuin"
+                },
+                "mapbox_id": "dXJuOm1ieHBvaTplOGRlM2VlMC04NGI3LTRiNWUtYWM2Yy1mMGRhNjdjYmI5OTM",
+                "feature_type": "poi",
+                "address": "Nassaukade 66ST",
+                "full_address": "Nassaukade 66ST, 1052 XS Amsterdam, Nederland",
+                "place_formatted": "1052 XS Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpBdnB1cUE",
+                        "name": "1052 XS"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVG1NcUE",
+                        "name": "Frederik Hendrikbuurt"
+                    },
+                    "address": {
+                        "name": "Nassaukade 66ST",
+                        "address_number": "66st",
+                        "street_name": "Nassaukade"
+                    },
+                    "street": {
+                        "name": "Nassaukade"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.37945878,
+                    "longitude": 4.87769901,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.37925426061023,
+                            "longitude": 4.877988157764137
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "park",
+                "poi_category": [
+                    "buiten",
+                    "park"
+                ],
+                "poi_category_ids": [
+                    "outdoors",
+                    "park"
+                ],
+                "external_ids": {
+                    "dataplor": "f6edb30f-ad2e-43d9-b47c-74457cad9783"
+                },
+                "metadata": {
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0000"
+                                }
+                            }
+                        ],
+                        "weekday_text": [
+                            "Monday: Open 24 hours",
+                            "Tuesday: Open 24 hours",
+                            "Wednesday: Open 24 hours",
+                            "Thursday: Open 24 hours",
+                            "Friday: Open 24 hours",
+                            "Saturday: Open 24 hours",
+                            "Sunday: Open 24 hours"
+                        ]
+                    }
+                },
+                "distance": 680
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.8715082,
+                    52.3871302
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Westerpark",
+                "mapbox_id": "dXJuOm1ieHBvaTplYmRlYzg5ZS03NzA4LTQ1YjQtOTViZi02OWM1ZjAwMzBiM2I",
+                "feature_type": "poi",
+                "address": "Kl\u00f6nne Plein 12",
+                "full_address": "Kl\u00f6nne Plein 12, 1014 DD Amsterdam, Nederland",
+                "place_formatted": "1014 DD Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpoMjZv",
+                        "name": "1014 DD"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVUFzcUE",
+                        "name": "Westerpark"
+                    },
+                    "address": {
+                        "name": "Kl\u00f6nne Plein 12",
+                        "address_number": "12",
+                        "street_name": "Kl\u00f6nne Plein"
+                    },
+                    "street": {
+                        "name": "Kl\u00f6nne Plein"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.3871302,
+                    "longitude": 4.8715082,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.385774135283626,
+                            "longitude": 4.8748538101239856
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "park",
+                "poi_category": [
+                    "buiten",
+                    "park"
+                ],
+                "poi_category_ids": [
+                    "outdoors",
+                    "park"
+                ],
+                "external_ids": {},
+                "metadata": {},
+                "distance": 1550
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.90899777,
+                    52.36764066
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Wertheimpark",
+                "mapbox_id": "dXJuOm1ieHBvaTo5MTVmMWY5Mi1hZTkxLTQwMTYtOWE4MS1jZTAwZjY2NTZmNjc",
+                "feature_type": "poi",
+                "address": "Anne Frankstraat 172",
+                "full_address": "Anne Frankstraat 172, 1018 ST Amsterdam, Nederland",
+                "place_formatted": "1018 ST Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpBUzhPcUE",
+                        "name": "1018 ST"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVFpzcUE",
+                        "name": "Plantage"
+                    },
+                    "address": {
+                        "name": "Anne Frankstraat 172",
+                        "address_number": "172",
+                        "street_name": "Anne Frankstraat"
+                    },
+                    "street": {
+                        "name": "Anne Frankstraat"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.36764066,
+                    "longitude": 4.90899777,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.369039,
+                            "longitude": 4.910044
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "park",
+                "poi_category": [
+                    "buiten",
+                    "park"
+                ],
+                "poi_category_ids": [
+                    "outdoors",
+                    "park"
+                ],
+                "external_ids": {
+                    "dataplor": "b1e15559-6334-4ae5-9c47-278db50887f8"
+                },
+                "metadata": {
+                    "phone": "+31206241111",
+                    "website": "https://www.trfihi-parks.com/en/park-details/14376-Wertheimpark",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 0,
+                                    "time": "2100"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 1,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 1,
+                                    "time": "2100"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 2,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 2,
+                                    "time": "2100"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 3,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 3,
+                                    "time": "2100"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 4,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 4,
+                                    "time": "2100"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 5,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 5,
+                                    "time": "2100"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 6,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 6,
+                                    "time": "2100"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "distance": 1821
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.90887367,
+                    52.36604217
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "J. W. van Overloopplantsoen",
+                "mapbox_id": "dXJuOm1ieHBvaToyZTk5ZTQzNi0zZGRiLTRkNWQtYjNmOC0xOGUyZDU3NDUxM2U",
+                "feature_type": "poi",
+                "address": "1018 TK Amsterdam",
+                "full_address": "1018 TK Amsterdam, Nederland",
+                "place_formatted": "Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpBVEN1cUE",
+                        "name": "1018 TK"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVFpzcUE",
+                        "name": "Plantage"
+                    },
+                    "address": {
+                        "name": "1018 TK Amsterdam",
+                        "address_number": "1018",
+                        "street_name": "TK"
+                    },
+                    "street": {
+                        "name": "TK"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.36604217,
+                    "longitude": 4.90887367,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.366204787141136,
+                            "longitude": 4.908928870313962
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "park",
+                "poi_category": [
+                    "buiten",
+                    "park"
+                ],
+                "poi_category_ids": [
+                    "outdoors",
+                    "park"
+                ],
+                "external_ids": {
+                    "dataplor": "670ae1d3-d9f5-4d41-a995-8ea9f707b3a9"
+                },
+                "metadata": {
+                    "phone": "+3190014020",
+                    "website": "https://www.amsterdam.nl/leefomgeving/groen/nieuwe-groene-plekken/extra-groen-stadsdeel-centrum/overloopplantsoen/",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0000"
+                                }
+                            }
+                        ],
+                        "weekday_text": [
+                            "Monday: Open 24 hours",
+                            "Tuesday: Open 24 hours",
+                            "Wednesday: Open 24 hours",
+                            "Thursday: Open 24 hours",
+                            "Friday: Open 24 hours",
+                            "Saturday: Open 24 hours",
+                            "Sunday: Open 24 hours"
+                        ]
+                    }
+                },
+                "distance": 1919
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.89006937,
+                    52.35904436
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Weteringsplantsoen",
+                "mapbox_id": "dXJuOm1ieHBvaTpjNWIzY2I1Yy0wMGU2LTQ5MGEtYTQ0MC1hN2E0ZjAzMDE2MjY",
+                "feature_type": "poi",
+                "address": "1017 SK Amsterdam",
+                "full_address": "1017 SK Amsterdam, Nederland",
+                "place_formatted": "Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzovbTZv",
+                        "name": "1017 SK"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVGpzcUE",
+                        "name": "De Weteringschans"
+                    },
+                    "street": {
+                        "name": "1017 SK"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.35904436,
+                    "longitude": 4.89006937,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.359173,
+                            "longitude": 4.890378
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "park",
+                "poi_category": [
+                    "buiten",
+                    "park"
+                ],
+                "poi_category_ids": [
+                    "outdoors",
+                    "park"
+                ],
+                "external_ids": {
+                    "dataplor": "49d5f6a1-8fe3-4763-a3eb-89004d39dab5"
+                },
+                "metadata": {
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0000"
+                                }
+                            }
+                        ],
+                        "weekday_text": [
+                            "Monday: Open 24 hours",
+                            "Tuesday: Open 24 hours",
+                            "Wednesday: Open 24 hours",
+                            "Thursday: Open 24 hours",
+                            "Friday: Open 24 hours",
+                            "Saturday: Open 24 hours",
+                            "Sunday: Open 24 hours"
+                        ]
+                    }
+                },
+                "distance": 1976
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.89003715,
+                    52.35903733
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Weteringsplantsoen",
+                "mapbox_id": "dXJuOm1ieHBvaTplMGI3YTVjNS0yM2UzLTRjM2YtOWIxMC1hZDhlYWEzNjY1ODk",
+                "feature_type": "poi",
+                "address": "Weteringschans 187",
+                "full_address": "Weteringschans 187, 1017 SK Amsterdam, Nederland",
+                "place_formatted": "1017 SK Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzovbTZv",
+                        "name": "1017 SK"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVGpzcUE",
+                        "name": "De Weteringschans"
+                    },
+                    "address": {
+                        "name": "Weteringschans 187",
+                        "address_number": "187",
+                        "street_name": "Weteringschans"
+                    },
+                    "street": {
+                        "name": "Weteringschans"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.35903733,
+                    "longitude": 4.89003715,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.359462,
+                            "longitude": 4.890425
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "park",
+                "poi_category": [
+                    "buiten",
+                    "park"
+                ],
+                "poi_category_ids": [
+                    "outdoors",
+                    "park"
+                ],
+                "external_ids": {
+                    "dataplor": "2c0b1237-108c-4da6-8483-437aa659bf9a"
+                },
+                "metadata": {
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0000"
+                                }
+                            }
+                        ],
+                        "weekday_text": [
+                            "Monday: Open 24 hours",
+                            "Tuesday: Open 24 hours",
+                            "Wednesday: Open 24 hours",
+                            "Thursday: Open 24 hours",
+                            "Friday: Open 24 hours",
+                            "Saturday: Open 24 hours",
+                            "Sunday: Open 24 hours"
+                        ]
+                    }
+                },
+                "distance": 1976
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.86566642,
+                    52.39007505
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Natuurspeeltuin Het Woeste Westen",
+                "mapbox_id": "dXJuOm1ieHBvaTozZTc0YWEzYy1hZTEwLTQxYWUtYTk2Ny0wMDYxODk4MWM5YzY",
+                "feature_type": "poi",
+                "address": "Overbrakerpad 3",
+                "full_address": "Overbrakerpad 3, 1014 AZ Amsterdam, Nederland",
+                "place_formatted": "1014 AZ Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpoQzZv",
+                        "name": "1014 AZ"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVUFzcUE",
+                        "name": "Westerpark"
+                    },
+                    "address": {
+                        "name": "Overbrakerpad 3",
+                        "address_number": "3",
+                        "street_name": "Overbrakerpad"
+                    },
+                    "street": {
+                        "name": "Overbrakerpad"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.39007505,
+                    "longitude": 4.86566642,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.389645,
+                            "longitude": 4.865354
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "playground",
+                "poi_category": [
+                    "buiten",
+                    "park",
+                    "speeltuin"
+                ],
+                "poi_category_ids": [
+                    "outdoors",
+                    "park",
+                    "playground"
+                ],
+                "external_ids": {
+                    "dataplor": "ac4ce8b0-926b-43e0-bb6d-d215407babd7"
+                },
+                "metadata": {
+                    "phone": "+31642057935",
+                    "website": "http://woestewesten.nl/",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "1100"
+                                },
+                                "close": {
+                                    "day": 0,
+                                    "time": "1800"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 1,
+                                    "time": "1300"
+                                },
+                                "close": {
+                                    "day": 1,
+                                    "time": "1800"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 2,
+                                    "time": "1300"
+                                },
+                                "close": {
+                                    "day": 2,
+                                    "time": "1800"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 3,
+                                    "time": "1100"
+                                },
+                                "close": {
+                                    "day": 3,
+                                    "time": "1800"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 4,
+                                    "time": "1300"
+                                },
+                                "close": {
+                                    "day": 4,
+                                    "time": "1800"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 5,
+                                    "time": "1300"
+                                },
+                                "close": {
+                                    "day": 5,
+                                    "time": "1800"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 6,
+                                    "time": "1100"
+                                },
+                                "close": {
+                                    "day": 6,
+                                    "time": "1800"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "distance": 2059
+            }
+        }
+    ],
+    "attribution": "\u00a9 2026 Mapbox and its suppliers. All rights reserved. Use of this data is subject to the Mapbox Terms of Service. (https://www.mapbox.com/about/maps/)",
+    "response_id": "dvGsuvxXi66rMTotPSVuv-Bpao91WW8KTTb2jGhBmssiwVewpZFbTUR-fZU48CNmxyNfFhnrVFLhu_Rk8d4wgzVqeQeEEew4AUPCuQ=="
+}

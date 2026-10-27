@@ -31,6 +31,12 @@ struct MapKitMapView: View {
                     }
                     .annotationTitles(.hidden)
                 }
+                ForEach(state.places) { place in
+                    Annotation(place.label, coordinate: place.coordinate) {
+                        PlaceMarker(place: place)
+                    }
+                    .annotationTitles(.hidden)
+                }
                 ForEach(state.pins) { pin in
                     Annotation(pin.label, coordinate: pin.coordinate, anchor: .bottom) {
                         HomePin(kind: pin.kind)
@@ -42,9 +48,8 @@ struct MapKitMapView: View {
             }
             .mapStyle(.standard(
                 elevation: state.is3D ? .realistic : .flat,
-                pointsOfInterest: state.activeLayers.contains(.nearby)
-                    ? .including([.publicTransport, .school, .park, .foodMarket, .store])
-                    : .excludingAll
+                // "Around you" draws its own markers instead of the map's points of interest.
+                pointsOfInterest: .excludingAll
             ))
             .mapControls { }
             .safeAreaPadding(.bottom, state.bottomInset)

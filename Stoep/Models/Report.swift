@@ -30,6 +30,8 @@ extension Report {
         var valueLatest: ValueLatest?
         var liveability: Liveability?
         var nearby: [NearbyPlace]?
+        /// The kinds of place looked up for `nearby` and how far. A kind with no places: none within the radius.
+        var nearbySearched: [NearbySearch]?
         var expat: ExpatNotes?
         var teasers: Teasers?
     }
@@ -206,7 +208,18 @@ extension Report {
         var type: PlaceType
         var name: String
         var distanceM: Int
+        var lat: Double?
+        var lon: Double?
         var id: String { "\(type.rawValue)-\(name)" }
+    }
+
+    nonisolated struct NearbySearch: Codable, Hashable, Sendable {
+        var type: PlaceType
+        var radiusM: Int
+        /// `unavailable` when this kind's lookup failed.
+        var status: String?
+
+        var isUnavailable: Bool { status == "unavailable" }
     }
 
     nonisolated struct ExpatNotes: Codable, Hashable, Sendable {

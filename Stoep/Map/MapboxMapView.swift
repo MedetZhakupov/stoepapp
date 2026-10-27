@@ -36,6 +36,13 @@ struct MapboxMapView: View {
                     .allowOverlap(true)
                 }
 
+                ForEvery(state.places) { place in
+                    MapViewAnnotation(coordinate: place.coordinate) {
+                        PlaceMarker(place: place)
+                    }
+                    .allowOverlap(true)
+                }
+
                 ForEvery(state.labels) { label in
                     MapViewAnnotation(coordinate: label.coordinate) {
                         MapLabelView(label: label)
@@ -103,7 +110,8 @@ struct MapboxMapView: View {
         let selected = UIColor(state.selectedBuildingColor).resolvedColor(with: state.appearance.traitCollection)
         return .standard(
             lightPreset: isDark ? .night : .day,
-            showPointOfInterestLabels: state.activeLayers.contains(.nearby),
+            // "Around you" draws its own markers, so the map's generic POI labels stay off.
+            showPointOfInterestLabels: false,
             show3dObjects: state.is3D,
             colorBuildingHighlight: StyleColor(selected),
             colorBuildings: isDark ? Self.nightBuildings : nil,

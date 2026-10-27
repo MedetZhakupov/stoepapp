@@ -1,0 +1,1417 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.88435284,
+                    52.37839744
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Grocery store",
+                "mapbox_id": "dXJuOm1ieHBvaTpmMDAxNDcwNy0zOTRlLTRmMjAtOTgxMS0zZGMyYjk4ZmE4NmM",
+                "feature_type": "poi",
+                "address": "Westerstraat 83III",
+                "full_address": "Westerstraat 83III, 1015 LX Amsterdam, Nederland",
+                "place_formatted": "1015 LX Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpubzZv",
+                        "name": "1015 LX"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVHRNcUE",
+                        "name": "Jordaan"
+                    },
+                    "address": {
+                        "name": "Westerstraat 83III",
+                        "address_number": "83iii",
+                        "street_name": "Westerstraat"
+                    },
+                    "street": {
+                        "name": "Westerstraat"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.37839744,
+                    "longitude": 4.88435284,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.37851794692155,
+                            "longitude": 4.884331098295558
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "grocery",
+                "poi_category": [
+                    "kruidenierswinkel",
+                    "winkelen",
+                    "supermarkt"
+                ],
+                "poi_category_ids": [
+                    "grocery",
+                    "shopping",
+                    "supermarket"
+                ],
+                "external_ids": {
+                    "dataplor": "42f37a4c-a458-4788-9ae0-c16298ddced4"
+                },
+                "metadata": {},
+                "distance": 245
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.8844203,
+                    52.3784871
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "AH Westerstraat",
+                "mapbox_id": "dXJuOm1ieHBvaTpkMWNmMjRkMi1iNjJkLTQzOWYtYmY2ZS04MzY0YTdhOThmOGI",
+                "feature_type": "poi",
+                "address": "Westerstraat 79",
+                "full_address": "Westerstraat 79, 1015 LW Amsterdam, Nederland",
+                "place_formatted": "1015 LW Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpubTZv",
+                        "name": "1015 LW"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVHRNcUE",
+                        "name": "Jordaan"
+                    },
+                    "address": {
+                        "name": "Westerstraat 79",
+                        "address_number": "79",
+                        "street_name": "Westerstraat"
+                    },
+                    "street": {
+                        "name": "Westerstraat"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.3784871,
+                    "longitude": 4.8844203,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.378532560788585,
+                            "longitude": 4.88441209802275
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "grocery",
+                "poi_category": [
+                    "kruidenierswinkel",
+                    "winkelen",
+                    "supermarkt"
+                ],
+                "poi_category_ids": [
+                    "grocery",
+                    "shopping",
+                    "supermarket"
+                ],
+                "external_ids": {
+                    "dataplor": "6fd7f9f3-c4e6-4a55-9a00-629ba0dd0f5a"
+                },
+                "metadata": {
+                    "phone": "+31206236852",
+                    "website": "https://www.ah.nl/winkel/albert-heijn/amsterdam/westerstraat/1482",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 0,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 1,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 1,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 2,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 2,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 3,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 3,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 4,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 4,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 5,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 5,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 6,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 6,
+                                    "time": "2200"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "distance": 250
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.89020077,
+                    52.37573535
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "XKopen",
+                "mapbox_id": "dXJuOm1ieHBvaTo1ZjQxMWM2NC1iMTkyLTRjMjctYjc4ZS02OWQ0ZjEwMmU4Y2I",
+                "feature_type": "poi",
+                "address": "Singel 136a",
+                "full_address": "Singel 136a, 1015 AG Amsterdam, Nederland",
+                "place_formatted": "1015 AG Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzppUzZv",
+                        "name": "1015 AG"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVG9NcUE",
+                        "name": "Grachtengordel"
+                    },
+                    "address": {
+                        "name": "Singel 136a",
+                        "address_number": "136a",
+                        "street_name": "Singel"
+                    },
+                    "street": {
+                        "name": "Singel"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.37573535,
+                    "longitude": 4.89020077,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.375678121100705,
+                            "longitude": 4.890253523176939
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "grocery",
+                "poi_category": [
+                    "kruidenierswinkel",
+                    "winkelen",
+                    "supermarkt"
+                ],
+                "poi_category_ids": [
+                    "grocery",
+                    "shopping",
+                    "supermarket"
+                ],
+                "external_ids": {
+                    "dataplor": "0ab3218e-c4ed-4cbb-9606-bd4711142ccb"
+                },
+                "metadata": {
+                    "phone": "+31204977225",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 0,
+                                    "time": "2000"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 1,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 1,
+                                    "time": "2100"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 2,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 2,
+                                    "time": "2100"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 3,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 3,
+                                    "time": "2100"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 4,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 4,
+                                    "time": "2100"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 5,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 5,
+                                    "time": "2100"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 6,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 6,
+                                    "time": "2000"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "distance": 264
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.88384548,
+                    52.37864613
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Jumbo",
+                "mapbox_id": "dXJuOm1ieHBvaToyYmNlNDliYy1jZWNiLTQ1YWItYTlkMy04YWM3YTMwMjUwZjE",
+                "feature_type": "poi",
+                "address": "Westerstraat 98-102",
+                "full_address": "Westerstraat 98-102, 1015 MN Amsterdam, Nederland",
+                "place_formatted": "1015 MN Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpuKzZv",
+                        "name": "1015 MN"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVHRNcUE",
+                        "name": "Jordaan"
+                    },
+                    "address": {
+                        "name": "Westerstraat 98-102",
+                        "address_number": "98-102",
+                        "street_name": "Westerstraat"
+                    },
+                    "street": {
+                        "name": "Westerstraat"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.37864613,
+                    "longitude": 4.88384548,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.378555137407616,
+                            "longitude": 4.883862069465095
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "grocery",
+                "poi_category": [
+                    "kruidenierswinkel",
+                    "winkelen",
+                    "supermarkt"
+                ],
+                "poi_category_ids": [
+                    "grocery",
+                    "shopping",
+                    "supermarket"
+                ],
+                "external_ids": {
+                    "dataplor": "f158dce7-6edd-4af3-aee4-3fe4eb92e43f"
+                },
+                "metadata": {
+                    "phone": "+31206245947",
+                    "website": "http://www.jumbo.com/winkels/jumbo-amsterdam-westerstraat",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 0,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 1,
+                                    "time": "0730"
+                                },
+                                "close": {
+                                    "day": 1,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 2,
+                                    "time": "0730"
+                                },
+                                "close": {
+                                    "day": 2,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 3,
+                                    "time": "0730"
+                                },
+                                "close": {
+                                    "day": 3,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 4,
+                                    "time": "0730"
+                                },
+                                "close": {
+                                    "day": 4,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 5,
+                                    "time": "0730"
+                                },
+                                "close": {
+                                    "day": 5,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 6,
+                                    "time": "0730"
+                                },
+                                "close": {
+                                    "day": 6,
+                                    "time": "2200"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "distance": 288
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.8839474,
+                    52.37392658
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Albert Heijn",
+                "mapbox_id": "dXJuOm1ieHBvaTozMGZmNDBlNC0wNWRhLTRmNGEtODMwYi02YzJjYzRlZTQxNWQ",
+                "feature_type": "poi",
+                "address": "Westermarkt 21",
+                "full_address": "Westermarkt 21, 1016 DJ Amsterdam, Nederland",
+                "place_formatted": "1016 DJ Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzp2UTZv",
+                        "name": "1016 DJ"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVG9NcUE",
+                        "name": "Grachtengordel"
+                    },
+                    "address": {
+                        "name": "Westermarkt 21",
+                        "address_number": "21",
+                        "street_name": "Westermarkt"
+                    },
+                    "street": {
+                        "name": "Westermarkt"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.37392658,
+                    "longitude": 4.8839474,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.37396945482449,
+                            "longitude": 4.883950017726805
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "grocery",
+                "poi_category": [
+                    "kruidenierswinkel",
+                    "winkelen",
+                    "supermarkt"
+                ],
+                "poi_category_ids": [
+                    "grocery",
+                    "shopping",
+                    "supermarket"
+                ],
+                "external_ids": {
+                    "dataplor": "4bfcde06-62b7-4feb-93e8-e2866c41533d"
+                },
+                "metadata": {
+                    "phone": "+31204214000",
+                    "website": "https://www.ah.nl/winkel/1458",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 0,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 1,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 1,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 2,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 2,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 3,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 3,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 4,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 4,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 5,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 5,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 6,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 6,
+                                    "time": "2200"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "distance": 357
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.89221979,
+                    52.37484745
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Bakaliko",
+                "mapbox_id": "dXJuOm1ieHBvaTo3NzUzZGEzZi0zYmZhLTQ2NDAtODQzMy1hN2JmYjZhMmVmZTc",
+                "feature_type": "poi",
+                "address": "Sint Nicolaasstraat 68",
+                "full_address": "Sint Nicolaasstraat 68, 1012 NJ Amsterdam, Nederland",
+                "place_formatted": "1012 NJ Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpRWTZv",
+                        "name": "1012 NJ"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVGVzcUE",
+                        "name": "Burgwallen-Nieuwe Zijde"
+                    },
+                    "address": {
+                        "name": "Sint Nicolaasstraat 68",
+                        "address_number": "68",
+                        "street_name": "Sint Nicolaasstraat"
+                    },
+                    "street": {
+                        "name": "Sint Nicolaasstraat"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.37484745,
+                    "longitude": 4.89221979,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.375072554151885,
+                            "longitude": 4.8919676733499005
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "grocery",
+                "poi_category": [
+                    "kruidenierswinkel",
+                    "winkelen",
+                    "supermarkt"
+                ],
+                "poi_category_ids": [
+                    "grocery",
+                    "shopping",
+                    "supermarket"
+                ],
+                "external_ids": {
+                    "dataplor": "79216663-7cc8-4148-bc07-e92ca8e96990"
+                },
+                "metadata": {
+                    "phone": "+31202231205",
+                    "website": "https://bakalikostore.nl/",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "1200"
+                                },
+                                "close": {
+                                    "day": 0,
+                                    "time": "1800"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 2,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 2,
+                                    "time": "1800"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 3,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 3,
+                                    "time": "1800"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 4,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 4,
+                                    "time": "1800"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 5,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 5,
+                                    "time": "1800"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 6,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 6,
+                                    "time": "1800"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "distance": 431
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.89260791,
+                    52.37525997
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "City Public Supermarket and Souvenirs",
+                "mapbox_id": "dXJuOm1ieHBvaTo0YWU1YTMwZS0xNzIzLTQzZmMtYTM3Ny05ZGRjYTZmMTZhMGE",
+                "feature_type": "poi",
+                "address": "Nieuwe Nieuwstraat 69",
+                "full_address": "Nieuwe Nieuwstraat 69, 1012 NG Amsterdam, Nederland",
+                "place_formatted": "1012 NG Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpRVTZv",
+                        "name": "1012 NG"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVGVzcUE",
+                        "name": "Burgwallen-Nieuwe Zijde"
+                    },
+                    "address": {
+                        "name": "Nieuwe Nieuwstraat 69",
+                        "address_number": "69",
+                        "street_name": "Nieuwe Nieuwstraat"
+                    },
+                    "street": {
+                        "name": "Nieuwe Nieuwstraat"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.37525997,
+                    "longitude": 4.89260791,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.375468861202336,
+                            "longitude": 4.892463970905888
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "grocery",
+                "poi_category": [
+                    "kruidenierswinkel",
+                    "winkelen",
+                    "supermarkt"
+                ],
+                "poi_category_ids": [
+                    "grocery",
+                    "shopping",
+                    "supermarket"
+                ],
+                "external_ids": {
+                    "dataplor": "d64350e6-3bfd-46de-8074-31bf4a8abf4d"
+                },
+                "metadata": {
+                    "phone": "+31206262202",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 0,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 1,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 1,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 2,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 2,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 3,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 3,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 4,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 4,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 5,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 5,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 6,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 6,
+                                    "time": "2200"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "distance": 436
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.89352574,
+                    52.37596454
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Europa Supermarkt",
+                "mapbox_id": "dXJuOm1ieHBvaTphMjg5ZmRhOC02NWUwLTRkYjYtYWQxOC1lOGNjMDRjZWVlNmU",
+                "feature_type": "poi",
+                "address": "Nieuwezijds Voorburgwal 51 HS",
+                "full_address": "Nieuwezijds Voorburgwal 51 HS, 1012 RD Amsterdam, Nederland",
+                "place_formatted": "1012 RD Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpSZzZv",
+                        "name": "1012 RD"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVGVzcUE",
+                        "name": "Burgwallen-Nieuwe Zijde"
+                    },
+                    "address": {
+                        "name": "Nieuwezijds Voorburgwal 51 HS",
+                        "address_number": "51 hs",
+                        "street_name": "Nieuwezijds Voorburgwal"
+                    },
+                    "street": {
+                        "name": "Nieuwezijds Voorburgwal"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.37596454,
+                    "longitude": 4.89352574,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.37611796818708,
+                            "longitude": 4.89342497595036
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "grocery",
+                "poi_category": [
+                    "kruidenierswinkel",
+                    "winkelen",
+                    "supermarkt"
+                ],
+                "poi_category_ids": [
+                    "grocery",
+                    "shopping",
+                    "supermarket"
+                ],
+                "external_ids": {
+                    "dataplor": "2e29f2e3-8748-4f68-be1b-a4d7dabda098"
+                },
+                "metadata": {
+                    "phone": "+31202337118",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 0,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 1,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 1,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 2,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 2,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 3,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 3,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 4,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 4,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 5,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 5,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 6,
+                                    "time": "0900"
+                                },
+                                "close": {
+                                    "day": 6,
+                                    "time": "2200"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "distance": 475
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.89032931,
+                    52.37285121
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Albert Heijn",
+                "mapbox_id": "dXJuOm1ieHBvaTpiOGJhN2MwNy0yMjhhLTQzYTMtOTQ0MC00MmQ1ZWM2ZjRmN2Y",
+                "feature_type": "poi",
+                "address": "Nieuwezijds Voorburgwal 226",
+                "full_address": "Nieuwezijds Voorburgwal 226, 1012 RR Amsterdam, Nederland",
+                "place_formatted": "1012 RR Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzpSMDZv",
+                        "name": "1012 RR"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVGVzcUE",
+                        "name": "Burgwallen-Nieuwe Zijde"
+                    },
+                    "address": {
+                        "name": "Nieuwezijds Voorburgwal 226",
+                        "address_number": "226",
+                        "street_name": "Nieuwezijds Voorburgwal"
+                    },
+                    "street": {
+                        "name": "Nieuwezijds Voorburgwal"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.37285121,
+                    "longitude": 4.89032931,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.372865,
+                            "longitude": 4.890591
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "grocery",
+                "poi_category": [
+                    "kruidenierswinkel",
+                    "winkelen",
+                    "supermarkt"
+                ],
+                "poi_category_ids": [
+                    "grocery",
+                    "shopping",
+                    "supermarket"
+                ],
+                "external_ids": {
+                    "dataplor": "4b160884-8861-4293-a78a-287069a33d07"
+                },
+                "metadata": {
+                    "phone": "+31204218344",
+                    "website": "https://www.ah.nl/winkel/1001",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 0,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 1,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 1,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 2,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 2,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 3,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 3,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 4,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 4,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 5,
+                                    "time": "0700"
+                                },
+                                "close": {
+                                    "day": 5,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 6,
+                                    "time": "0800"
+                                },
+                                "close": {
+                                    "day": 6,
+                                    "time": "2200"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "distance": 495
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    4.88081153,
+                    52.37354814
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "name": "Jordaan Supermarkt",
+                "mapbox_id": "dXJuOm1ieHBvaTo4YTdjMjAzNC05MGM5LTQ0ZGUtYjE1NC1iYWQyODNkM2JjMjU",
+                "feature_type": "poi",
+                "address": "Rozengracht 56h",
+                "full_address": "Rozengracht 56h, 1016 ND Amsterdam, Nederland",
+                "place_formatted": "1016 ND Amsterdam, Nederland",
+                "context": {
+                    "country": {
+                        "name": "Nederland",
+                        "country_code": "NL",
+                        "country_code_alpha_3": "NLD"
+                    },
+                    "postcode": {
+                        "id": "dXJuOm1ieHBsYzp6RTZv",
+                        "name": "1016 ND"
+                    },
+                    "place": {
+                        "id": "dXJuOm1ieHBsYzpDRWlv",
+                        "name": "Amsterdam"
+                    },
+                    "neighborhood": {
+                        "id": "dXJuOm1ieHBsYzpCVHRNcUE",
+                        "name": "Jordaan"
+                    },
+                    "address": {
+                        "name": "Rozengracht 56h",
+                        "address_number": "56h",
+                        "street_name": "Rozengracht"
+                    },
+                    "street": {
+                        "name": "Rozengracht"
+                    }
+                },
+                "coordinates": {
+                    "latitude": 52.37354814,
+                    "longitude": 4.88081153,
+                    "routable_points": [
+                        {
+                            "name": "POI",
+                            "latitude": 52.3734371178376,
+                            "longitude": 4.880839166999548
+                        }
+                    ]
+                },
+                "language": "en",
+                "maki": "grocery",
+                "poi_category": [
+                    "kruidenierswinkel",
+                    "winkelen",
+                    "supermarkt"
+                ],
+                "poi_category_ids": [
+                    "grocery",
+                    "shopping",
+                    "supermarket"
+                ],
+                "external_ids": {
+                    "dataplor": "5abc6243-b8a3-42b8-ba69-0aa6e90253df"
+                },
+                "metadata": {
+                    "phone": "+31613111545",
+                    "website": "http://superjordaan.nl/",
+                    "open_hours": {
+                        "periods": [
+                            {
+                                "open": {
+                                    "day": 0,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 0,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 1,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 1,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 2,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 2,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 3,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 3,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 4,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 4,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 5,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 5,
+                                    "time": "2200"
+                                }
+                            },
+                            {
+                                "open": {
+                                    "day": 6,
+                                    "time": "1000"
+                                },
+                                "close": {
+                                    "day": 6,
+                                    "time": "2200"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "distance": 527
+            }
+        }
+    ],
+    "attribution": "\u00a9 2026 Mapbox and its suppliers. All rights reserved. Use of this data is subject to the Mapbox Terms of Service. (https://www.mapbox.com/about/maps/)",
+    "response_id": "dvGsuvxXi66rMTotPSVuv-Bpao91WW8KTTb2jGhBmssiwVewpZFbTUR-dJA9lVEasVVfeHv9QjfhqoQCT6KgdrqDy_BdYVyMK-iaNQ=="
+}

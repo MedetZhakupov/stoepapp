@@ -120,3 +120,14 @@ struct ExploreModeTests {
         #expect(LayerCarousel.layer(offsetBy: -2, from: .sunlight) == .flood)
     }
 }
+
+extension ExploreModeTests {
+    @Test func nearbyCameraFitsTheFarthestPlace() {
+        let home = CLLocationCoordinate2D(latitude: 52.3767, longitude: 4.8866)
+        let close = ExploreModel.nearbyCamera(around: home, places: [.init(latitude: 52.3780, longitude: 4.8870)])
+        let far = ExploreModel.nearbyCamera(around: home, places: [.init(latitude: 52.3790, longitude: 4.9000)])
+        #expect(far.zoom < close.zoom)
+        #expect(far.center.latitude == home.latitude)
+        #expect((11...16.5).contains(far.zoom) && (11...16.5).contains(close.zoom))
+    }
+}

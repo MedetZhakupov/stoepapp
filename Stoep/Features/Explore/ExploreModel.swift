@@ -191,6 +191,14 @@ final class ExploreModel {
         let fromProperty = mode == .property
         withAnimation(.snappy) { mode = .layerFocus(layer) }
         map.openExplorer(for: layer)
+        if layer == .nearby, let report = currentReport {
+            let home = MapPlace(id: "home", coordinate: report.address.coordinate, systemImage: "house.fill",
+                                label: report.address.line1, isHome: true)
+            map.places = [home] + report.nearby.compactMap { place in
+                guard let lat = place.lat, let lon = place.lon else { return nil }
+                return MapPlace(id: place.id, coordinate: .init(latitude: lat, longitude: lon), systemImage: place.type.systemImage, label: place.name)
+            }
+        }
         if layer == .liveability, let area = currentReport?.neighbourhood, let liveability = area.liveability {
             // Above the home pin, so both stay readable.
             map.labels = [MapLabel(
@@ -198,8 +206,11 @@ final class ExploreModel {
                 value: liveability.score.formatted(.number.precision(.fractionLength(1)))
             )]
         }
-        // The carousel keeps the camera; coming from the report it closes in on the building.
-        if fromProperty {
+        // Around you always frames every place; other layers keep the camera when switched in the carousel, and
+        // coming from the report they close in on the building.
+        if layer == .nearby {
+            map.move(to: Self.nearbyCamera(around: coordinate, places: map.places.map(\.coordinate)))
+        } else if fromProperty {
             map.move(to: Self.focusCamera(for: layer, at: coordinate))
         }
     }
@@ -238,9 +249,22 @@ final class ExploreModel {
         switch layer {
         case .sunlight: MapCamera(center: coordinate, zoom: 17, pitch: 60, bearing: 20)
         case .liveability: MapCamera(center: coordinate, zoom: 14.6, pitch: 40, bearing: 10)
-        case .nearby: MapCamera(center: coordinate, zoom: 15.6, pitch: 45, bearing: 20)
+        // Wide enough for a station about a kilometre away.
+        case .nearby: MapCamera(center: coordinate, zoom: 14.4, pitch: 35, bearing: 20)
         case .flood, .noise: MapCamera(center: coordinate, zoom: 16, pitch: 55, bearing: 20)
         }
+    }
+
+    /// Centred on the home and zoomed out until the farthest place fits, with some margin for the card below.
+    static func nearbyCamera(around home: CLLocationCoordinate2D, places: [CLLocationCoordinate2D]) -> MapCamera {
+        let origin = CLLocation(latitude: home.latitude, longitude: home.longitude)
+        let farthest = places.map { origin.distance(from: CLLocation(latitude: $0.latitude, longitude: $0.longitude)) }.max() ?? 0
+        // Metres per point at zoom z: 40 075 km × cos(lat) / (512 × 2^z). The map above the card is about 400 pt
+        // tall and 390 pt wide; keep the farthest place within 110 pt of the centre, clear of the side controls.
+        // Flat, so distances on screen match the list.
+        let metresPerPointAtZoomZero = 40_075_000 * cos(home.latitude * .pi / 180) / 512
+        let zoom = farthest > 0 ? log2(metresPerPointAtZoomZero * 110 / farthest) : 15.6
+        return MapCamera(center: home, zoom: min(max(zoom, 11), 16.5), pitch: 0, bearing: 0)
     }
 
     private func enterProperty() {

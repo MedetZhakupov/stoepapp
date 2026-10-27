@@ -147,11 +147,26 @@ class ApiTest {
             val epRequest = fixtures.requests.first { it.url.host == "public.ep-online.nl" }
             assertEquals("test-ep-key", epRequest.headers["Authorization"])
 
+            val nearby = report.free.nearby.orEmpty()
             assertEquals(
-                listOf("tram" to "Westermarkt", "supermarket" to "Albert Heijn", "train" to "Amsterdam Centraal", "metro" to "Centraal Station", "park" to "Westerpark"),
-                report.free.nearby.orEmpty().map { it.type to it.name },
+                listOf(
+                    "supermarket" to "AH Westerstraat", "supermarket" to "XKopen", "supermarket" to "Jumbo",
+                    "tram" to "Westermarkt", "bus" to "Westermarkt", "bus" to "Dam", "tram" to "Dam",
+                    "park" to "Frederik Hendrikplatsoen Tuin", "metro" to "Rokin", "train" to "Amsterdam Centraal Station",
+                ),
+                nearby.map { it.type to it.name },
             )
-            assertEquals(128, report.free.nearby?.first()?.distanceM)
+            // Every place can go on the map. Filters drop the bowling alley and skate pool tagged as parks, the generic
+            // "Grocery store", metro stations offered as trains (Rokin), a second Centraal entrance (Eurostar Lounge)
+            // and Westerpark, just outside the 1.5 km park radius.
+            assertTrue(nearby.all { it.lat != null && it.lon != null })
+            assertTrue(nearby.none { it.name in setOf("Marnix Bowl", "Skate Pool", "Grocery store", "Eurostar Lounge Amsterdam", "Westerpark") })
+            assertEquals(listOf("Amsterdam Centraal Station"), nearby.filter { it.type == "train" }.map { it.name })
+            assertEquals(
+                listOf("metro" to 1000, "tram" to 1000, "bus" to 1000, "train" to 3000, "supermarket" to 1000, "park" to 1500),
+                report.free.nearbySearched.orEmpty().map { it.type to it.radiusM },
+            )
+            assertTrue(report.free.nearbySearched.orEmpty().all { it.status == null })
             assertEquals(listOf("building", "energy", "neighbourhood", "nearby", "expat"), report.sources.map { it.section })
         }
     }
@@ -203,6 +218,25 @@ class ApiTest {
             assertEquals("unavailable", source.status)
             assertEquals("CBS Kerncijfers wijken en buurten", source.name)
             assertNull(cache.get(bagId))
+        }
+    }
+
+    @Test
+    fun failedNearbyKindIsMarkedUnavailable() {
+        val fixtures = Fixtures(mapboxPlace = "missing")
+        val cache = InMemoryReportCache()
+        api(fixtures, Config(mapboxServerToken = "pk.test"), cache) {
+            val report = client.get("/v1/report/$bagId").report()
+            // No fixtures at all: every lookup 404s, which means "nothing found", not a failure.
+            assertEquals(emptyList(), report.free.nearby)
+            assertEquals(6, report.free.nearbySearched?.size)
+            fixtures.unmatched.clear()
+        }
+        val outage = Fixtures(failingHosts = setOf("api.mapbox.com"))
+        api(outage, Config(mapboxServerToken = "pk.test"), InMemoryReportCache()) {
+            val report = client.get("/v1/report/$bagId").report()
+            assertNull(report.free.nearby)
+            assertEquals("unavailable", report.sources.single { it.section == "nearby" }.status)
         }
     }
 }

@@ -1,0 +1,1355 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "id": 7242326770,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.884336143732071,
+                    52.37401410461874
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 2,
+                "name": "Westermarkt",
+                "tilequery": {
+                    "distance": 335.9897320606772,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 68419729000,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.884332120418549,
+                    52.37399036085509
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 3,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Westermarkt",
+                "tilequery": {
+                    "distance": 338.4575832384745,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 68419729010,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.883775562047958,
+                    52.37408206083725
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 3,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Westermarkt",
+                "tilequery": {
+                    "distance": 349.0501507243209,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 7242325730,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.883774220943451,
+                    52.37405667961127
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 1,
+                "name": "Westermarkt",
+                "tilequery": {
+                    "distance": 351.4497714449678,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 11233137041,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891427904367447,
+                    52.37464453781209
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "filterrank": 5,
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 397.9976073430246,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 3124952191,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891500324010849,
+                    52.37462079438737
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "filterrank": 4,
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 403.55555452973505,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 4345528190,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891285747289658,
+                    52.37442347784673
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 2,
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 404.91618382345285,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 114211840570,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891718924045563,
+                    52.37475834232575
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 4,
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 407.61354955854824,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 109182753010,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891334027051926,
+                    52.37441283419085
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 5,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 408.2288128752216,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 109516411330,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.8916612565517426,
+                    52.374631437993145
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 5,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 411.9508331779901,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 12309023521,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891621023416519,
+                    52.37458149489771
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "filterrank": 5,
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 412.80379132474314,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 31579394830,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.890055954456329,
+                    52.373185521592745
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 4,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 454.1388203405297,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 124697262400,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.8900774121284485,
+                    52.37314294576046
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 5,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 458.955804556047,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 4409694680,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891348779201508,
+                    52.37355887713335
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 3,
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 473.7316907039548,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 91407858250,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891515076160431,
+                    52.37357688982084
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 5,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 480.0381682153185,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 4932178771,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891515076160431,
+                    52.3735760710625
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "filterrank": 5,
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 480.10385866836816,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 4932178751,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891017526388168,
+                    52.3726885280706
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "filterrank": 5,
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 535.9463999887432,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 4409694650,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891245514154434,
+                    52.37273192311497
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 3,
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 540.8172552354902,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 68419047110,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.894617050886154,
+                    52.376860807491425
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 5,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Nieuwezijds Kolk",
+                "tilequery": {
+                    "distance": 544.2424353813975,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 3119883471,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.894618391990662,
+                    52.376879637529385
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "filterrank": 5,
+                "name": "Nieuwezijds Kolk",
+                "tilequery": {
+                    "distance": 544.4121165419162,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 13085167351,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.879402220249176,
+                    52.37877897401782
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "filterrank": 4,
+                "name": "Marnixplein",
+                "tilequery": {
+                    "distance": 544.5251751924766,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 79859319680,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.879419654607773,
+                    52.37880598985274
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 4,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Marnixplein",
+                "tilequery": {
+                    "distance": 544.7463982711181,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 7268178500,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.894643872976303,
+                    52.37684607093439
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 3,
+                "name": "Nieuwezijds Kolk",
+                "tilequery": {
+                    "distance": 546.0123710948968,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 7268172260,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.894676059484482,
+                    52.376827240882164
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 3,
+                "name": "Nieuwezijds Kolk",
+                "tilequery": {
+                    "distance": 548.1396188709091,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 68419047080,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.894714951515198,
+                    52.37680759212341
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 5,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Nieuwezijds Kolk",
+                "tilequery": {
+                    "distance": 550.7296540306614,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 115770273490,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.87930566072464,
+                    52.378816632449826
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 4,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Amsterdam",
+                "tilequery": {
+                    "distance": 552.2621700562582,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 3119883491,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.894745796918869,
+                    52.376827240882164
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "filterrank": 5,
+                "name": "Nieuwezijds Kolk",
+                "tilequery": {
+                    "distance": 552.8870023418148,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 6167986081,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.879360646009445,
+                    52.378900135814945
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 3,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Marnixplein",
+                "tilequery": {
+                    "distance": 552.9570012019489,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 31579395090,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.89065408706665,
+                    52.37235692302187
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 4,
+                "name": "Paleisstraat",
+                "tilequery": {
+                    "distance": 554.310371400582,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 78197627260,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.878696799278259,
+                    52.37788334880054
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 2,
+                "name": "Marnixplein",
+                "tilequery": {
+                    "distance": 556.462274752833,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 8378171931,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.878688752651215,
+                    52.37792428270754
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "filterrank": 4,
+                "name": "Marnixplein",
+                "tilequery": {
+                    "distance": 558.100404030397,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 6167985481,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.878421872854233,
+                    52.37732500652069
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "filterrank": 3,
+                "name": "Marnixplein",
+                "tilequery": {
+                    "distance": 563.519109180964,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 4344412230,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.878415167331696,
+                    52.37736594094525
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 1,
+                "name": "Marnixplein",
+                "tilequery": {
+                    "distance": 564.5634719613857,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 68416544830,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.893604516983032,
+                    52.373542501956535
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 5,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 589.9295383733671,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 2379387490,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.893644750118256,
+                    52.373533495606665
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 1,
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 592.730469322258,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 102730529850,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.890640676021576,
+                    52.37190085966603
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 4,
+                "name": "Paleisstraat",
+                "tilequery": {
+                    "distance": 598.5331011243558,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 26727425520,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.895378798246384,
+                    52.37486723413983
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 1,
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 629.253982202343,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 46234863190,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891511052846909,
+                    52.38149930376272
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 1,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Buiten Brouwersstraat",
+                "tilequery": {
+                    "distance": 630.2400802141816,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 68416630090,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.895404279232025,
+                    52.3748549531216
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 2,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Dam",
+                "tilequery": {
+                    "distance": 631.3372077560318,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 46234863200,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.891332685947418,
+                    52.38167039323059
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 2,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Buiten Brouwersstraat",
+                "tilequery": {
+                    "distance": 640.3330331547145,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 58308797070,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.88086000084877,
+                    52.38130692964586
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 4,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Nieuwe Willemsstraat",
+                "tilequery": {
+                    "distance": 647.0733953353067,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 4345609350,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.880956560373306,
+                    52.38139370275553
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 2,
+                "name": "Nieuwe Willemsstraat",
+                "tilequery": {
+                    "distance": 650.845017518163,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 6163713961,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.8811255395412445,
+                    52.38149684792822
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "filterrank": 4,
+                "name": "Nieuwe Willemsstraat",
+                "tilequery": {
+                    "distance": 653.4461178417628,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 6163713951,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.880998134613037,
+                    52.381523862100295
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "filterrank": 4,
+                "name": "Nieuwe Willemsstraat",
+                "tilequery": {
+                    "distance": 660.9081359457189,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 32974651100,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.88118052482605,
+                    52.38163764888611
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 3,
+                "name": "Nieuwe Willemsstraat",
+                "tilequery": {
+                    "distance": 664.2395562744274,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 58308797080,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.881259649991989,
+                    52.38171050501947
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 4,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Nieuwe Willemsstraat",
+                "tilequery": {
+                    "distance": 668.012505478629,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 57793980540,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.893056005239487,
+                    52.371836175254
+                ]
+            },
+            "properties": {
+                "stop_type": "entrance",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "entrance",
+                "maki": "entrance",
+                "mode": "metro_rail",
+                "name_script": "Latin",
+                "filterrank": 3,
+                "name": "Rokin",
+                "tilequery": {
+                    "distance": 694.8823000942749,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 33064168700,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.879152774810791,
+                    52.38106871202467
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 3,
+                "name": "Nassaukade",
+                "tilequery": {
+                    "distance": 705.0203868010235,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 46234861650,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.8880335688591,
+                    52.383113576090835
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "filterrank": 3,
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "bus",
+                "maki": "bus",
+                "mode": "bus",
+                "name_script": "Latin",
+                "name": "Buiten Oranjestraat",
+                "tilequery": {
+                    "distance": 721.4558165044901,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        },
+        {
+            "type": "Feature",
+            "id": 464320240,
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    4.879205077886581,
+                    52.38131265995082
+                ]
+            },
+            "properties": {
+                "stop_type": "stop",
+                "iso_3166_1": "NL",
+                "iso_3166_2": "NL-NH",
+                "network": "rail-light",
+                "maki": "rail-light",
+                "mode": "tram",
+                "name_script": "Latin",
+                "filterrank": 1,
+                "name": "Nassaukade",
+                "tilequery": {
+                    "distance": 721.5575344465913,
+                    "geometry": "point",
+                    "layer": "transit_stop_label"
+                }
+            }
+        }
+    ]
+}

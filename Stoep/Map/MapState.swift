@@ -45,6 +45,20 @@ struct MapPin: Identifiable, Equatable {
     }
 }
 
+/// A place from "Around you" (a stop, station, shop or park), drawn as a small marker while that layer is open.
+struct MapPlace: Identifiable, Equatable {
+    var id: String
+    var coordinate: CLLocationCoordinate2D
+    var systemImage: String
+    var label: String
+    /// The home itself, so the places have a point of reference at the wider zoom.
+    var isHome = false
+
+    static func == (lhs: MapPlace, rhs: MapPlace) -> Bool {
+        lhs.id == rhs.id && lhs.coordinate.latitude == rhs.coordinate.latitude && lhs.coordinate.longitude == rhs.coordinate.longitude
+    }
+}
+
 /// A name-and-value label drawn over the map, e.g. a neighbourhood and its score.
 struct MapLabel: Identifiable, Equatable {
     var id: String
@@ -131,6 +145,8 @@ final class MapState {
     private(set) var cameraRevision = 0
 
     var pins: [MapPin] = []
+    /// "Around you" markers; only while the nearby layer is focused.
+    var places: [MapPlace] = []
     var areas: [MapArea] = []
     var labels: [MapLabel] = []
     var activeLayers: Set<MapDataLayer> = []
@@ -188,6 +204,7 @@ final class MapState {
         if let focusedLayer, focusedLayer != layer { activeLayers.remove(focusedLayer) }
         if layer != .sunlight { sunStudy = nil }
         if layer != .liveability { labels = [] }
+        if layer != .nearby { places = [] }
         focusedLayer = layer
         activeLayers.insert(layer)
     }
@@ -196,6 +213,7 @@ final class MapState {
         if let focusedLayer { activeLayers.remove(focusedLayer) }
         sunStudy = nil
         labels = []
+        places = []
         focusedLayer = nil
     }
 }

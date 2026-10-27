@@ -3,6 +3,35 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Around you · complete per kind (2026-10-27)
+
+Goal: when a user opens "Around you", every kind of place is shown, on the map and in the list.
+
+- **One lookup per kind, so dense areas can't crowd a kind out.** The single "nearest 50 POIs" Tilequery returned
+  only shops in the canal belt (all 50 within 143 m). Now:
+
+  | Kind | Source | Radius | Kept |
+  | --- | --- | --- | --- |
+  | metro, tram, bus | Mapbox Tilequery, `transit_stop_label` | 1 km | 2 each |
+  | train station | Search Box `train_station`, `maki == rail` (drops metro-only "rail-light" stops) | 3 km | 2, ≥300 m apart (one per station) |
+  | supermarket | Search Box `supermarket`, `maki == grocery`, generic names ("Grocery store") dropped | 1 km | 3 |
+  | park | Search Box `park`, `maki == park` and category `outdoors` (drops bowling, skate pool, pool) | 1.5 km | 2 |
+
+  Primary schools stay out until DUO (step 6); Mapbox's "school" returned language courses.
+- **Contract:** `NearbyPlace` gains `lat`/`lon`; `free.nearbySearched` lists each kind with its radius and
+  `status: unavailable` if that kind's lookup failed. A kind with no places means "none within X". If every lookup
+  fails, the whole section is unavailable. A partly failed result isn't cached.
+- **App:** the report section and the layer card list every kind (grouped, all places, "None within 1 km" /
+  "Not available right now"). The Around you map draws our own markers (one icon per kind, the home in Delft
+  blue) instead of Mapbox/MapKit POI labels, so the map and the list match. The camera goes flat and zooms out
+  until the farthest place fits clear of the side controls.
+- **Cost:** about 4 Mapbox calls per new address (1 Tilequery, 3 Search Box), then cached 7 days. Search Box is
+  billed per request beyond the free tier; check against the Mapbox plan with the real-estate licence quote.
+- **Checked live:** Keizersgracht 130A (all six kinds), Amstelveen (no metro, no train within 3 km, shown as
+  "none within"), Zwolle Markt (bus, train, supermarkets, parks).
+- **Later (spec §10):** replace the live lookups with bulk imports (national stop list, DUO, OSM) after licence
+  checks.
+
 ## Map · Building highlight without a pin (2026-10-27)
 
 - **3D facades on.** Mapbox Standard's `show3dFacades` (SDK 11.33) is enabled in 3D, so buildings get procedural

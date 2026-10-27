@@ -1451,6 +1451,26 @@
         }
       }
     },
+    "None within %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen binnen %@"
+          }
+        }
+      }
+    },
+    "Not available right now" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu niet beschikbaar"
+          }
+        }
+      }
+    },
     "Off" : {
       "localizations" : {
         "nl" : {

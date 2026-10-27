@@ -19,7 +19,8 @@ fun fixture(name: String): String? = Fixtures::class.java.getResource("/fixtures
  */
 class Fixtures(
     private val rceFixture: String = "rce-points-keizersgracht-130.json",
-    private val mapboxFixture: String = "mapbox-tilequery-keizersgracht-130.json",
+    /** Fixture suffix for the Mapbox lookups, e.g. `keizersgracht-130`. */
+    private val mapboxPlace: String = "keizersgracht-130",
     /** Hosts that answer 503, to simulate an outage. */
     private val failingHosts: Set<String> = emptySet(),
 ) {
@@ -77,7 +78,11 @@ class Fixtures(
             }
             "service.pdok.nl" -> rceFixture.takeIf { path.startsWith("/rce/") }
             "public.ep-online.nl" -> "ep-online-${path.substringAfterLast('/')}.json"
-            "api.mapbox.com" -> mapboxFixture.takeIf { path.contains("/tilequery/") }
+            "api.mapbox.com" -> when {
+                path.contains("/tilequery/") -> "mapbox-tilequery-transit-$mapboxPlace.json"
+                path.contains("/search/searchbox/v1/category/") -> "mapbox-searchbox-${path.substringAfterLast('/')}-$mapboxPlace.json"
+                else -> null
+            }
             else -> null
         }
     }

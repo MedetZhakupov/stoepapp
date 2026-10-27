@@ -254,26 +254,10 @@ struct NearbySection: View {
     var openLayer: ((MapDataLayer) -> Void)?
 
     var body: some View {
-        if !report.nearby.isEmpty {
+        let groups = report.nearbyGroups
+        if !groups.isEmpty {
             ReportSectionView(title: "Around you", systemImage: "figure.walk", source: report.source(for: .nearby)) {
-                ForEach(report.nearby.sorted { $0.distanceM < $1.distanceM }) { place in
-                    HStack(spacing: 12) {
-                        Image(systemName: place.type.systemImage)
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(.stoepAccentText)
-                            .frame(width: 36, height: 36)
-                            .background(.stoepAccentTint, in: .circle)
-                        VStack(alignment: .leading) {
-                            Text(verbatim: place.name).foregroundStyle(.stoepInk)
-                            Text(place.type.title).font(.stoep(.caption)).foregroundStyle(.stoepInkSecondary)
-                        }
-                        Spacer()
-                        Text(verbatim: place.distanceM.formattedDistance)
-                            .font(.stoep(.value))
-                            .foregroundStyle(.stoepInkSecondary)
-                    }
-                    .accessibilityElement(children: .combine)
-                }
+                NearbyList(groups: groups)
                 if let openLayer {
                     Button { openLayer(.nearby) } label: {
                         Label("Show on the map", systemImage: "map")

@@ -57,6 +57,8 @@ data class FreePart(
     val valueLatest: ValueLatest? = null,
     val liveability: Liveability? = null,
     val nearby: List<NearbyPlace>? = null,
+    /** The kinds of place looked up for `nearby` and how far; a kind with no places means none within the radius. */
+    val nearbySearched: List<NearbySearch>? = null,
     val expat: ExpatNotes? = null,
     val teasers: Teasers = Teasers(),
 )
@@ -140,7 +142,22 @@ data class NearbyPlace(
     val type: String,
     val name: String,
     val distanceM: Int,
+    val lat: Double? = null,
+    val lon: Double? = null,
 )
+
+@Serializable
+data class NearbySearch(
+    /** A `NearbyPlace.type`. */
+    val type: String,
+    val radiusM: Int,
+    /** `unavailable` when this kind's lookup failed; absent when it ran. */
+    val status: String? = null,
+) {
+    companion object {
+        const val UNAVAILABLE = "unavailable"
+    }
+}
 
 @Serializable
 data class WorkItem(

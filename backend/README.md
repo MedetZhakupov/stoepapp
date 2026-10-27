@@ -36,7 +36,7 @@ Unknown or malformed BAG IDs return 404. An upstream outage during resolve/sugge
 | pass.neighbourhood | CBS Kerncijfers wijken en buurten 2025/2024/2023 (OData), newest non-empty value per field | none |
 | free.expat.vveLikely | BAG: more than one unit in the pand | none |
 | free.energy | EP-Online API v5 | `EP_ONLINE_API_KEY` |
-| free.nearby | Mapbox Tilequery on `mapbox.mapbox-streets-v8` | `MAPBOX_SERVER_TOKEN` |
+| free.nearby | Per kind: Mapbox Tilequery `transit_stop_label` (metro, tram, bus within 1 km); Mapbox Search Box category search (train station 3 km, supermarket 1 km, park 1.5 km). `free.nearbySearched` lists every kind and radius, so "none within" can be shown | `MAPBOX_SERVER_TOKEN` |
 
 The report is split into `free` and `pass` (SPEC v2 §11). In phase 1 `pass` is always returned and the app gates
 what it shows; phase 2 will return `pass: null` without a verified `X-Stoep-Pass` header.

@@ -100,7 +100,11 @@ class ReportService(
                 sources += SourceRef("energy", EpOnline.SOURCE, today)
                 Energy(it.label, it.registeredOn)
             }
-            val nearby = places.await()?.also { sources += SourceRef("nearby", MapboxNearby.SOURCE, today) }
+            val nearby = places.await()?.also {
+                sources += SourceRef("nearby", MapboxNearby.SOURCE, today)
+                // A kind that failed is shown as unavailable; retry on the next request rather than caching it.
+                if (it.isPartial) failed.set(true)
+            }
 
             unavailable.filterKeys { it in SECTION_ORDER }.forEach { (section, source) ->
                 sources += SourceRef(section, source, status = UNAVAILABLE)
@@ -113,7 +117,8 @@ class ReportService(
                 free = FreePart(
                     building = building,
                     energy = energy,
-                    nearby = nearby,
+                    nearby = nearby?.places,
+                    nearbySearched = nearby?.searched,
                     expat = expat,
                     // Value, liveability and the works/schools/safety sections have no source yet.
                     teasers = Teasers(),
