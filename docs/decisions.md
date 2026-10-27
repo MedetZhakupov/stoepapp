@@ -3,6 +3,20 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Map · 3D sun study with a day–night loop (2026-10-27)
+
+- **Truly 3D sun.** The sun path, the ray to the building and the sun were lines lifted with `line-z-offset`,
+  which still render as flat ribbons facing the camera, so they looked 2D on the 3D map. They're now small floating
+  fill extrusions (octagon blocks with a base and top height): a bead every 5 minutes along the path, beads every
+  ~2.5 m up the ray, and a three-layer block "ball" for the sun. They keep their volume and height from any pitch.
+  The ground ring, compass ticks and sunny-side arc stay flat on the ground, which is where they belong.
+- **Light follows the sun** during a sun study: the Mapbox Standard light preset is day, dawn or dusk (sun within
+  6° of the horizon, by morning or evening) or night (sun more than 4° below), on top of the directional light and
+  shadows that already followed the sun.
+- **Play loops day and night** until Pause: from the current time, wrapping past midnight, with night running three
+  times faster than daylight so most of the loop shows the sun. Reduce Motion steps an hour at a time. The button
+  reads "Play" / "Pause".
+
 ## Around you · complete per kind (2026-10-27)
 
 Goal: when a user opens "Around you", every kind of place is shown, on the map and in the list.

@@ -109,7 +109,7 @@ struct MapboxMapView: View {
         let isDark = state.appearance == .dark
         let selected = UIColor(state.selectedBuildingColor).resolvedColor(with: state.appearance.traitCollection)
         return .standard(
-            lightPreset: isDark ? .night : .day,
+            lightPreset: lightPreset(isDark: isDark),
             // "Around you" draws its own markers, so the map's generic POI labels stay off.
             showPointOfInterestLabels: false,
             show3dObjects: state.is3D,
@@ -120,6 +120,17 @@ struct MapboxMapView: View {
             colorWater: isDark ? Self.nightWater : nil,
             show3dFacades: state.is3D
         )
+    }
+
+    /// During a sun study the base map's light follows the sun (day, dawn, dusk, night); otherwise the appearance.
+    private func lightPreset(isDark: Bool) -> StandardLightPreset {
+        guard let study = state.sunStudy else { return isDark ? .night : .day }
+        switch SunPathGeometry(study: study).lightPhase {
+        case .day: return .day
+        case .dawn: return .dawn
+        case .dusk: return .dusk
+        case .night: return .night
+        }
     }
 
     /// `highlight` tints the building; `select` repaints it in one flat colour.

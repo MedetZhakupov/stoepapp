@@ -38,56 +38,27 @@ struct SunStudyContent: MapStyleContent {
             .lineWidth(2.5)
             .lineEmissiveStrength(1)
 
-        if geometry.arc.count > 1 {
-            elevatedLine(id: "sun-arc", points: geometry.arc, color: Self.sunColor, width: 4)
-        }
-
-        if let sunPoint = geometry.sunPoint {
-            // Ray from the building up to the sun.
-            elevatedLine(id: "sun-ray", points: [.init(coordinate: centerCoordinate, height: 0), sunPoint],
-                         color: Self.sunColor.withAlphaComponent(0.8), width: 2)
-            // The sun itself: a tiny segment with a wide round cap reads as a dot at the right height.
-            elevatedLine(id: "sun-disc", points: [sunPoint, nudged(sunPoint)], color: Self.sunDisc, width: 20)
-        }
+        // The sun path, the ray and the sun are floating 3D blocks (fill extrusions), so they keep their height
+        // in the sky from any angle instead of lying flat on the map.
+        blocks(id: "sun-arc", geometry.arcBlocks, color: Self.sunColor, opacity: 0.9)
+        blocks(id: "sun-ray", geometry.rayBlocks, color: Self.sunColor, opacity: 0.75)
+        blocks(id: "sun-disc", geometry.sunBlocks, color: Self.sunDisc, opacity: 1)
     }
 
-    private var centerCoordinate: CLLocationCoordinate2D {
-        let lats = geometry.ring.map(\.latitude), lons = geometry.ring.map(\.longitude)
-        return CLLocationCoordinate2D(latitude: (lats.min()! + lats.max()!) / 2, longitude: (lons.min()! + lons.max()!) / 2)
-    }
-
-    private func nudged(_ point: SunPathGeometry.Point3D) -> SunPathGeometry.Point3D {
-        .init(coordinate: SunPathGeometry.offset(point.coordinate, meters: 0.3, azimuth: 90), height: point.height)
-    }
-
-    /// A line whose height above the ground follows `points`, via `line-z-offset` interpolated on `line-progress`.
     @MapStyleContentBuilder
-    private func elevatedLine(id: String, points: [SunPathGeometry.Point3D], color: UIColor, width: Double) -> some MapStyleContent {
-        lineSource(id: id, points: points)
-        LineLayer(id: id, source: id)
-            .lineColor(color)
-            .lineWidth(width)
-            .lineCap(.round)
-            .lineElevationReference(.sea)
-            .lineZOffset(Self.heightExpression(for: points))
-            .lineEmissiveStrength(1)
-    }
-
-    private func lineSource(id: String, points: [SunPathGeometry.Point3D]) -> GeoJSONSource {
-        var source = GeoJSONSource(id: id).data(.geometry(.lineString(LineString(points.map(\.coordinate)))))
-        source.lineMetrics = true
-        return source
-    }
-
-    private static func heightExpression(for points: [SunPathGeometry.Point3D]) -> Exp {
-        let stops = SunPathGeometry.heightStops(along: points)
-        return Exp(.interpolate) {
-            Exp(.linear)
-            Exp(.lineProgress)
-            for stop in stops {
-                stop.progress
-                stop.height
-            }
+    private func blocks(id: String, _ blocks: [SunPathGeometry.Block], color: UIColor, opacity: Double) -> some MapStyleContent {
+        let features = blocks.map { block in
+            var feature = Feature(geometry: .polygon(Polygon([block.footprint])))
+            feature.properties = ["base": .number(block.base), "top": .number(block.top)]
+            return feature
         }
+        GeoJSONSource(id: id).data(.featureCollection(FeatureCollection(features: features)))
+        FillExtrusionLayer(id: id, source: id)
+            .fillExtrusionColor(color)
+            .fillExtrusionOpacity(opacity)
+            .fillExtrusionBase(Exp(.get) { "base" })
+            .fillExtrusionHeight(Exp(.get) { "top" })
+            .fillExtrusionEmissiveStrength(1)
+            .fillExtrusionCastShadows(false)
     }
 }

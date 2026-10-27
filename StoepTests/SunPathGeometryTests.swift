@@ -46,11 +46,24 @@ struct SunPathGeometryTests {
         }
     }
 
-    @Test func heightStopsAreIncreasingAndSpanTheLine() throws {
-        let geometry = SunPathGeometry(study: SunStudy(center: amsterdam, date: date(10, 23, 12)), calendar: calendar)
-        let stops = SunPathGeometry.heightStops(along: geometry.arc)
-        #expect(stops.first?.progress == 0)
-        #expect(try #require(stops.last?.progress) == 1)
-        #expect(zip(stops, stops.dropFirst()).allSatisfy { $0.progress < $1.progress })
+    @Test func blocksFloatAtTheirHeight() throws {
+        let geometry = SunPathGeometry(study: SunStudy(center: amsterdam, date: date(6, 21, 13)), radius: 55, calendar: calendar)
+        let sunPoint = try #require(geometry.sunPoint)
+        let sun = geometry.sunBlocks
+        #expect(sun.count == 3)
+        #expect(sun.map(\.base).min()! < sunPoint.height && sun.map(\.top).max()! > sunPoint.height && sun.allSatisfy { $0.base > 0 })
+        #expect(geometry.arcBlocks.count == geometry.arc.count)
+        // The ray climbs from the building to the sun.
+        let ray = geometry.rayBlocks
+        #expect(ray.count > 5)
+        #expect(zip(ray, ray.dropFirst()).allSatisfy { $0.base <= $1.base })
+    }
+
+    @Test func lightFollowsTheSun() {
+        func phase(_ hour: Int) -> SunPathGeometry.LightPhase {
+            SunPathGeometry(study: SunStudy(center: amsterdam, date: date(10, 23, hour)), calendar: calendar).lightPhase
+        }
+        #expect(phase(13) == .day)
+        #expect(phase(2) == .night)
     }
 }

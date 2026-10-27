@@ -53,7 +53,7 @@ struct SunlightLayerCard: View {
 
             HStack(spacing: 12) {
                 Button(action: togglePlay) {
-                    Label(playTask == nil ? "Play the day" : "Pause", systemImage: playTask == nil ? "play.fill" : "pause.fill")
+                    Label(playTask == nil ? "Play" : "Pause", systemImage: playTask == nil ? "play.fill" : "pause.fill")
                         .font(.stoep(.subheadline, weight: .bold))
                         .foregroundStyle(.stoepAccentText)
                         .padding(.horizontal, 14)
@@ -127,24 +127,25 @@ struct SunlightLayerCard: View {
         hour = Self.currentHourFraction()
     }
 
-    /// Runs the time from sunrise to sunset. With Reduce Motion it steps an hour at a time instead of gliding.
+    /// Loops through the whole day and night from the current time until paused. Night runs three times faster
+    /// than daylight, so most of the loop shows the sun. With Reduce Motion it steps an hour at a time.
     private func togglePlay() {
         if let playTask {
             playTask.cancel()
             self.playTask = nil
             return
         }
-        let range = daylightHours ?? 6...20
+        let daylight = daylightHours
         playTask = Task {
-            let step = reduceMotion ? 1.0 : 0.1
             let pause: Duration = reduceMotion ? .milliseconds(700) : .milliseconds(50)
-            var current = range.lowerBound
-            while !Task.isCancelled && current <= range.upperBound {
+            var current = hour
+            while !Task.isCancelled {
+                let isDay = daylight?.contains(current) ?? true
+                let step = reduceMotion ? 1.0 : (isDay ? 0.1 : 0.3)
+                current = (current + step).truncatingRemainder(dividingBy: 24)
                 hour = current
-                current += step
                 try? await Task.sleep(for: pause)
             }
-            playTask = nil
         }
     }
 

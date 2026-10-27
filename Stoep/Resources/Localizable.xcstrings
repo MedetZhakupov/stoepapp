@@ -1661,12 +1661,12 @@
         }
       }
     },
-    "Play the day" : {
+    "Play" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Speel de dag af"
+            "value" : "Afspelen"
           }
         }
       }
