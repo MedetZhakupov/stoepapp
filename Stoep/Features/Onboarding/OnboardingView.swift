@@ -221,8 +221,7 @@ struct OnboardingView: View {
         case 2:
             map.areas = []
             map.highlightedBuilding = house
-            map.pins = [MapPin(id: data.house.bagId, coordinate: house, label: data.house.name, isSelected: true)]
-                + data.permits.map { MapPin(id: $0.id, coordinate: $0.coordinate, label: $0.title, kind: .works) }
+            map.pins = data.permits.map { MapPin(id: $0.id, coordinate: $0.coordinate, label: $0.title, kind: .works) }
             map.onPinTap = { pin in
                 guard let permit = data.permits.first(where: { $0.id == pin.id }) else { return }
                 selectedPermit = permit
@@ -232,7 +231,6 @@ struct OnboardingView: View {
         default:
             map.areas = []
             map.highlightedBuilding = house
-            map.pins = [MapPin(id: data.house.bagId, coordinate: house, label: data.house.name, isSelected: true)]
             map.move(to: MapCamera(center: house, zoom: 17, pitch: 55, bearing: 25))
             try? await Task.sleep(for: .milliseconds(reduceMotion ? 0 : 700))
             sampleDetent = .peek

@@ -37,11 +37,10 @@ struct MapPin: Identifiable, Equatable {
     var id: String
     var coordinate: CLLocationCoordinate2D
     var label: String
-    var isSelected = false
     var kind: Kind = .home
 
     static func == (lhs: MapPin, rhs: MapPin) -> Bool {
-        lhs.id == rhs.id && lhs.isSelected == rhs.isSelected && lhs.label == rhs.label && lhs.kind == rhs.kind
+        lhs.id == rhs.id && lhs.label == rhs.label && lhs.kind == rhs.kind
             && lhs.coordinate.latitude == rhs.coordinate.latitude && lhs.coordinate.longitude == rhs.coordinate.longitude
     }
 }

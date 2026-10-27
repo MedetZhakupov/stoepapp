@@ -33,7 +33,7 @@ struct MapKitMapView: View {
                 }
                 ForEach(state.pins) { pin in
                     Annotation(pin.label, coordinate: pin.coordinate, anchor: .bottom) {
-                        HomePin(isSelected: pin.isSelected, kind: pin.kind)
+                        HomePin(kind: pin.kind)
                             .onTapGesture { state.onPinTap?(pin) }
                             .accessibilityAddTraits(.isButton)
                     }

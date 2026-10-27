@@ -22,9 +22,10 @@ confirmed against the live source.
   lit block spans roughly numbers 124–132A. The highlight is then the Mapbox building that contains the address,
   not the exact BAG pand. Drawing the BAG pand footprint ourselves (the backend already reads it) as our own
   extrusion would fix this.
-- **No pin when lit.** The selected home's pin is hidden once its building is highlighted in 3D. It stays as the
-  fallback when no building contains the address, in 2D, and on the MapKit fallback. Switching homes clears the
-  old highlight at once and ignores late answers for a home that's no longer selected.
+- **No pin for the open home, anywhere.** After review the fallback pin was dropped too: the open home never gets a
+  pin (Explore, 2D, MapKit, onboarding). The building highlight marks it; where Mapbox finds no building, the
+  camera framing and the report sheet do. Saved homes keep small pins, and works markers stay. Switching homes
+  clears the old highlight at once and ignores late answers for a home that's no longer selected.
 
 ## Step 5 · Brand check (2026-10-27)
 

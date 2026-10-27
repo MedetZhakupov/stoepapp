@@ -106,14 +106,11 @@ struct ExploreView: View {
         return Binding(get: { isPresented }, set: { _ in })
     }
 
+    /// Pins for saved homes. The open home gets no pin: its building is highlighted instead.
     private func syncPins() {
         let selected = model.currentReport?.address.bagId
-        var pins = savedHomes.map {
-            MapPin(id: $0.bagId, coordinate: .init(latitude: $0.lat, longitude: $0.lon), label: $0.addressLine1, isSelected: $0.bagId == selected)
+        model.map.pins = savedHomes.filter { $0.bagId != selected }.map {
+            MapPin(id: $0.bagId, coordinate: .init(latitude: $0.lat, longitude: $0.lon), label: $0.addressLine1)
         }
-        if let report = model.currentReport, !pins.contains(where: { $0.id == report.address.bagId }) {
-            pins.append(MapPin(id: report.address.bagId, coordinate: report.address.coordinate, label: report.address.line1, isSelected: true))
-        }
-        model.map.pins = pins
     }
 }

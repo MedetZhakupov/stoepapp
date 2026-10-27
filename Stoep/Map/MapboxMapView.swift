@@ -26,11 +26,9 @@ struct MapboxMapView: View {
                         .fillOpacity(area.opacity)
                 }
 
-                // The selected home's pin is dropped once its building is lit up in 3D; it stays as the
-                // fallback when no building was found, in 2D and on MapKit.
-                ForEvery(state.pins.filter { !hidesPin($0) }) { pin in
+                ForEvery(state.pins) { pin in
                     MapViewAnnotation(coordinate: pin.coordinate) {
-                        HomePin(isSelected: pin.isSelected, kind: pin.kind)
+                        HomePin(kind: pin.kind)
                             .onTapGesture { state.onPinTap?(pin) }
                             .accessibilityLabel(Text(pin.label))
                             .accessibilityAddTraits(.isButton)
@@ -119,10 +117,6 @@ struct MapboxMapView: View {
     /// `highlight` tints the building; `select` repaints it in one flat colour.
     private static let buildingState = StandardBuildingsFeature.State(highlight: true)
 
-    private func hidesPin(_ pin: MapPin) -> Bool {
-        pin.kind == .home && pin.isSelected && selectedBuilding != nil && state.is3D
-    }
-
     private static let nightLand = StyleColor(UIColor(red: 0x0F / 255, green: 0x15 / 255, blue: 0x28 / 255, alpha: 1))
     private static let nightWater = StyleColor(UIColor(red: 0x1C / 255, green: 0x2F / 255, blue: 0x5A / 255, alpha: 1))
     private static let nightBuildings = StyleColor(UIColor(red: 0x22 / 255, green: 0x2A / 255, blue: 0x47 / 255, alpha: 1))
@@ -138,8 +132,7 @@ struct MapboxMapView: View {
 
     /// Selects the Standard-style building under the highlighted coordinate so it's painted in the accent colour.
     private func highlightBuilding(proxy: MapProxy) {
-        // Drop the previous home's building straight away, so its highlight doesn't linger and the new pin shows
-        // until the new building is found.
+        // Drop the previous home's building straight away, so its highlight doesn't linger.
         selectedBuilding = nil
         guard let coordinate = state.highlightedBuilding else { return }
         // Wait for the camera flight to land before querying what's rendered under the point.
