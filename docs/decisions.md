@@ -3,6 +3,27 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Step 4 · Onboarding v2 (2026-10-27)
+
+- **Page 3 is now "See what's coming next door".** The v1 risk-layer page (flood/heat/noise chips and their sample
+  cells) is gone. Three sample works markers (`hammer.fill` on the brick accent, `MapPin.Kind.works`) sit around
+  the sample house; tapping one shows a glass card with the type and status as labels, date, distance and the
+  notice title verbatim (2 lines). The card is marked "Sample".
+- **Sample permits are bundled** in `Onboarding.json` (`permits`) with the same codes as `Report.WorkItem`. Their
+  titles imitate published notices and say so in the file's `_comment`; there is no link, because there is no real
+  notice behind them. Titles stay Dutch in both languages, like real notice titles.
+- **Work type/status labels** (`Stoep/Features/Report/WorksLabels.swift`) cover every §8.1 code in EN and NL, with a
+  logged fallback for unknown codes. Step 8 reuses them.
+- **Page 4 copy:** "Free report. Pay once for the rest." / "No subscription. A Stoep Pass covers your whole
+  search." The hint stays "Drag the sheet up".
+- **Locked rows visible at medium.** §5 says page 4 shows locked rows at the medium detent, but step 3 only locked
+  sections at large. The medium detent now shows a `PassSummary` under the header: locked rows ("Value history,
+  neighbourhood figures and risks") without a pass, a "Stoep Pass active" chip with one. This also gives Explore the
+  §3 "pass status chip" at medium. In onboarding the rows have no buy action.
+- Onboarding still ends in Explore (since step 2) and makes no API calls.
+- **Noticed, not fixed:** page 1 reacts to taps a few seconds late in the simulator while the orbit animation runs
+  (a camera move every 33 ms). The sample house pin also appears to sit on Rozengracht rather than on Bloemgracht; its coordinate in the sample data may need checking.
+
 ## Step 3 · Gating (2026-10-26)
 
 **Without an active pass, `ReportView` renders `report.freeOnly`** (the `pass` part removed). Every section then

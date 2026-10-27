@@ -32,6 +32,10 @@ struct ReportView: View {
                     if report.isBasic {
                         BasicReportNotice()
                     }
+                    if !isLarge {
+                        // Pass status near the top at medium, so the locked rows show without scrolling.
+                        PassSummary(hasLockedContent: locked != nil)
+                    }
                     // Flood and noise are free map layers (§6.2), so their tiles read the full report.
                     OnTheMapSection(report: self.report, openLayer: openLayer)
                     if isLarge {

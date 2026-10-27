@@ -9,7 +9,7 @@ struct OnboardingView: View {
     @State private var page = 0
     @State private var interactedPages: Set<Int> = []
     @State private var selectedNeighbourhood: OnboardingData.Neighbourhood?
-    @State private var riskLayer: RiskLayer = .flood
+    @State private var selectedPermit: OnboardingData.Permit?
     @State private var showsSampleReport = false
     @State private var sampleDetent: PresentationDetent = .peek
 
@@ -29,6 +29,14 @@ struct OnboardingView: View {
                     .transition(.scale.combined(with: .opacity))
             }
 
+            if let permit = selectedPermit, page == 2 {
+                PermitCallout(permit: permit)
+                    .padding(.top, 70)
+                    .padding(.horizontal, 16)
+                    .frame(maxHeight: .infinity, alignment: .top)
+                    .transition(.scale.combined(with: .opacity))
+            }
+
             VStack(spacing: 12) {
                 if page == 3 {
                     // The panel moves up; the sample report sits at peek with the hint just above it.
@@ -42,9 +50,6 @@ struct OnboardingView: View {
                     }
                 } else {
                     Spacer()
-                    if page == 2 {
-                        RiskLayerChips(selection: $riskLayer)
-                    }
                     if !interactedPages.contains(page) {
                         HintLabel(text: hint)
                             .transition(.opacity)
@@ -68,11 +73,8 @@ struct OnboardingView: View {
         .animation(.spring, value: page)
         .animation(.default, value: interactedPages)
         .animation(.spring, value: selectedNeighbourhood?.id)
+        .animation(.spring, value: selectedPermit?.id)
         .task(id: page) { await configure(page: page) }
-        .onChange(of: riskLayer) {
-            markInteracted(2)
-            showRiskLayer()
-        }
         .onChange(of: sampleDetent) {
             if sampleDetent != .peek { markInteracted(3) }
         }
@@ -146,8 +148,8 @@ struct OnboardingView: View {
         switch page {
         case 0: "See any home in 3D"
         case 1: "Know the neighbourhood"
-        case 2: "Spot the risks before you bid"
-        default: "Share any listing, get the facts"
+        case 2: "See what's coming next door"
+        default: "Free report. Pay once for the rest."
         }
     }
 
@@ -155,8 +157,8 @@ struct OnboardingView: View {
         switch page {
         case 0: "Every report starts with the building itself, right on the map."
         case 1: "Liveability, families and incomes for every neighbourhood."
-        case 2: "Flood depth, heat and noise, from official Dutch data."
-        default: "Share a link from any listing app and get a clear report in seconds."
+        case 2: "Building permits and plans near the home, from official notices."
+        default: "No subscription. A Stoep Pass covers your whole search."
         }
     }
 
@@ -164,7 +166,7 @@ struct OnboardingView: View {
         switch page {
         case 0: "Drag to rotate"
         case 1: "Tap a neighbourhood"
-        case 2: "Try a layer"
+        case 2: "Tap a marker"
         default: "Drag the sheet up"
         }
     }
@@ -192,10 +194,12 @@ struct OnboardingView: View {
         guard let data else { return }
         let house = data.house.coordinate
         map.onTap = nil
+        map.onPinTap = nil
         map.onUserGesture = { markInteracted(page) }
         map.pins = []
         map.highlightedBuilding = nil
         selectedNeighbourhood = nil
+        selectedPermit = nil
         showsSampleReport = false
 
         switch page {
@@ -215,8 +219,16 @@ struct OnboardingView: View {
                 markInteracted(1)
             }
         case 2:
-            showRiskLayer()
-            map.move(to: MapCamera(center: house, zoom: 14.6, pitch: 40, bearing: 10))
+            map.areas = []
+            map.highlightedBuilding = house
+            map.pins = [MapPin(id: data.house.bagId, coordinate: house, label: data.house.name, isSelected: true)]
+                + data.permits.map { MapPin(id: $0.id, coordinate: $0.coordinate, label: $0.title, kind: .works) }
+            map.onPinTap = { pin in
+                guard let permit = data.permits.first(where: { $0.id == pin.id }) else { return }
+                selectedPermit = permit
+                markInteracted(2)
+            }
+            map.move(to: MapCamera(center: house, zoom: 16.4, pitch: 45, bearing: 15))
         default:
             map.areas = []
             map.highlightedBuilding = house
@@ -238,71 +250,45 @@ struct OnboardingView: View {
             try? await Task.sleep(for: .milliseconds(33))
         }
     }
-
-    private func showRiskLayer() {
-        guard let data else { return }
-        let cells: [OnboardingData.Cell]
-        let color: (OnboardingData.Cell) -> Color
-        switch riskLayer {
-        case .flood:
-            cells = data.floodCells
-            color = { _ in .blue }
-        case .heat:
-            cells = data.heatCells
-            color = { $0.level == .high ? .red : .orange }
-        case .noise:
-            cells = data.noiseCells
-            color = { ($0.db ?? 0) >= 65 ? .purple : .indigo }
-        }
-        map.areas = cells.enumerated().map { index, cell in
-            MapArea(id: "\(riskLayer)-\(index)", ring: ring(cell.polygon), color: color(cell),
-                    opacity: riskLayer == .flood ? min(0.25 + (cell.depth ?? 0) * 0.5, 0.7) : 0.45)
-        }
-    }
 }
 
-enum RiskLayer: CaseIterable, Hashable {
-    case flood, heat, noise
-
-    var title: LocalizedStringKey {
-        switch self {
-        case .flood: "Flood"
-        case .heat: "Heat"
-        case .noise: "Noise"
-        }
-    }
-
-    var systemImage: String {
-        switch self {
-        case .flood: "water.waves"
-        case .heat: "thermometer.sun"
-        case .noise: "speaker.wave.3"
-        }
-    }
-}
-
-private struct RiskLayerChips: View {
-    @Binding var selection: RiskLayer
+/// Sample permit card on page 3: type, status, date and distance as codes turned into labels, and the
+/// notice title verbatim, as the report will show real notices.
+private struct PermitCallout: View {
+    let permit: OnboardingData.Permit
 
     var body: some View {
-        GlassEffectContainer(spacing: 8) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                ForEach(RiskLayer.allCases, id: \.self) { layer in
-                    Button {
-                        withAnimation { selection = layer }
-                    } label: {
-                        Label(layer.title, systemImage: layer.systemImage)
-                            .font(.stoep(.subheadline, weight: .semibold))
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 10)
-                            .foregroundStyle(selection == layer ? Color.stoepOnAccent : .stoepInk)
-                    }
-                    .buttonStyle(.plain)
-                    .glassEffect(selection == layer ? .regular.tint(.stoepAccent).interactive() : .regular.interactive(), in: .capsule)
-                    .accessibilityAddTraits(selection == layer ? .isSelected : [])
-                }
+                Image(systemName: "hammer.fill").foregroundStyle(.stoepBrick)
+                Text(WorkType.title(for: permit.type))
+                    .font(.stoep(.headline))
+                    .foregroundStyle(.stoepInk)
+                Spacer()
+                Text("Sample")
+                    .font(.stoep(.caption))
+                    .foregroundStyle(.stoepInkSecondary)
             }
+            Text(verbatim: permit.title)
+                .font(.stoep(.subheadline))
+                .foregroundStyle(.stoepInk)
+                .lineLimit(2)
+            HStack(spacing: 6) {
+                Text(WorkStatus.title(for: permit.status))
+                if let day = permit.day {
+                    Text(verbatim: "·")
+                    Text(day, format: .dateTime.day().month(.abbreviated).year())
+                }
+                Text(verbatim: "·")
+                Text(verbatim: permit.distanceM.formattedDistance)
+            }
+            .font(.stoep(.caption))
+            .foregroundStyle(.stoepInkSecondary)
         }
+        .padding(16)
+        .frame(maxWidth: 360, alignment: .leading)
+        .glassEffect(.regular, in: .rect(cornerRadius: StoepRadius.card))
+        .accessibilityElement(children: .combine)
     }
 }
 

@@ -28,7 +28,7 @@ struct MapboxMapView: View {
 
                 ForEvery(state.pins) { pin in
                     MapViewAnnotation(coordinate: pin.coordinate) {
-                        HomePin(isSelected: pin.isSelected)
+                        HomePin(isSelected: pin.isSelected, kind: pin.kind)
                             .onTapGesture { state.onPinTap?(pin) }
                             .accessibilityLabel(Text(pin.label))
                             .accessibilityAddTraits(.isButton)

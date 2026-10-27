@@ -119,136 +119,37 @@
       ]
     }
   ],
-  "floodCells": [
+  "permits": [
     {
-      "depth": 0.3,
-      "polygon": [
-        [
-          4.879,
-          52.37
-        ],
-        [
-          4.8885,
-          52.372
-        ],
-        [
-          4.89,
-          52.368
-        ],
-        [
-          4.881,
-          52.366
-        ]
-      ]
+      "id": "sample-1",
+      "type": "building_permit",
+      "status": "granted",
+      "date": "2026-08-14",
+      "distanceM": 40,
+      "lat": 52.37381,
+      "lon": 4.88152,
+      "title": "Omgevingsvergunning voor het verbouwen en uitbreiden van een woning, Bloemgracht 76"
     },
     {
-      "depth": 0.8,
-      "polygon": [
-        [
-          4.87,
-          52.382
-        ],
-        [
-          4.877,
-          52.379
-        ],
-        [
-          4.879,
-          52.37
-        ],
-        [
-          4.87,
-          52.372
-        ]
-      ]
+      "id": "sample-2",
+      "type": "infrastructure",
+      "status": "planned",
+      "date": "2027-03-01",
+      "distanceM": 120,
+      "lat": 52.37465,
+      "lon": 4.8813,
+      "title": "Herinrichting kademuren en brug Bloemgracht–Prinsengracht"
+    },
+    {
+      "id": "sample-3",
+      "type": "demolition",
+      "status": "objection_period",
+      "date": "2026-10-02",
+      "distanceM": 210,
+      "lat": 52.3729,
+      "lon": 4.879,
+      "title": "Omgevingsvergunning voor het slopen van een bedrijfspand, Rozengracht 133"
     }
   ],
-  "heatCells": [
-    {
-      "level": "high",
-      "polygon": [
-        [
-          4.881,
-          52.376
-        ],
-        [
-          4.8885,
-          52.377
-        ],
-        [
-          4.889,
-          52.373
-        ],
-        [
-          4.881,
-          52.372
-        ]
-      ]
-    },
-    {
-      "level": "medium",
-      "polygon": [
-        [
-          4.8885,
-          52.377
-        ],
-        [
-          4.894,
-          52.378
-        ],
-        [
-          4.8935,
-          52.372
-        ],
-        [
-          4.889,
-          52.373
-        ]
-      ]
-    }
-  ],
-  "noiseCells": [
-    {
-      "db": 68,
-      "polygon": [
-        [
-          4.883,
-          52.376
-        ],
-        [
-          4.8845,
-          52.3762
-        ],
-        [
-          4.885,
-          52.37
-        ],
-        [
-          4.8835,
-          52.37
-        ]
-      ]
-    },
-    {
-      "db": 58,
-      "polygon": [
-        [
-          4.877,
-          52.379
-        ],
-        [
-          4.886,
-          52.38
-        ],
-        [
-          4.8862,
-          52.379
-        ],
-        [
-          4.8772,
-          52.378
-        ]
-      ]
-    }
-  ]
+  "_comment": "Sample data for onboarding only. Permit titles are written to look like published notices; they are not real notices."
 }

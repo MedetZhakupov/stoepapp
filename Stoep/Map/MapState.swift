@@ -27,13 +27,21 @@ enum CameraTransition: Equatable {
 }
 
 struct MapPin: Identifiable, Equatable {
+    enum Kind: Equatable {
+        /// A home: the selected address or a saved one.
+        case home
+        /// A permit or plan nearby (upcoming works), in the brick accent.
+        case works
+    }
+
     var id: String
     var coordinate: CLLocationCoordinate2D
     var label: String
     var isSelected = false
+    var kind: Kind = .home
 
     static func == (lhs: MapPin, rhs: MapPin) -> Bool {
-        lhs.id == rhs.id && lhs.isSelected == rhs.isSelected && lhs.label == rhs.label
+        lhs.id == rhs.id && lhs.isSelected == rhs.isSelected && lhs.label == rhs.label && lhs.kind == rhs.kind
             && lhs.coordinate.latitude == rhs.coordinate.latitude && lhs.coordinate.longitude == rhs.coordinate.longitude
     }
 }

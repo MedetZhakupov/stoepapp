@@ -2,7 +2,7 @@ import SwiftUI
 
 extension EnvironmentValues {
     /// Opens the pass sheet from a locked section. `nil` where buying isn't offered (the onboarding sample).
-    @Entry var openPassSheet: ((ReportSection) -> Void)? = nil
+    @Entry var openPassSheet: ((ReportSection?) -> Void)? = nil
 }
 
 extension Report {
@@ -17,7 +17,8 @@ extension Report {
 /// Teaser line and a redacted placeholder for pass-only content (spec v2 §4.3). The teaser comes from
 /// `free.teasers` or a plain description of what's included; the placeholder text is never shown unredacted.
 struct LockedRows: View {
-    let section: ReportSection
+    /// `nil` for the summary row at the medium detent, which covers several sections.
+    let section: ReportSection?
     let teaser: Text
 
     @Environment(\.openPassSheet) private var openPassSheet
@@ -58,7 +59,7 @@ struct LockedRows: View {
 
         if let openPassSheet {
             Button {
-                Analytics.track(.lockedSectionTapped, ["section": section.rawValue])
+                Analytics.track(.lockedSectionTapped, ["section": section?.rawValue ?? "summary"])
                 openPassSheet(section)
             } label: { content }
             .buttonStyle(.plain)
@@ -86,3 +87,36 @@ struct LockedSectionView: View {
         }
     }
 }
+
+/// The pass status at the medium detent (spec v2 §3): what's locked without a pass, or that the pass is active.
+struct PassSummary: View {
+    let hasLockedContent: Bool
+
+    @Environment(\.passActive) private var passActive
+
+    var body: some View {
+        if passActive {
+            Label("Stoep Pass active", systemImage: "checkmark.seal.fill")
+                .font(.stoep(.subheadline, weight: .semibold))
+                .foregroundStyle(.stoepInk)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(.stoepTile, in: .capsule)
+                .labelStyle(BrickIconLabelStyle())
+        } else if hasLockedContent {
+            LockedRows(section: nil, teaser: Text("Value history, neighbourhood figures and risks"))
+                .padding(16)
+                .background(.stoepTile, in: .rect(cornerRadius: StoepRadius.card))
+        }
+    }
+}
+
+private struct BrickIconLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 6) {
+            configuration.icon.foregroundStyle(.stoepBrick)
+            configuration.title
+        }
+    }
+}
+

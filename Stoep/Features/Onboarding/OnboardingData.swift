@@ -25,18 +25,24 @@ nonisolated struct OnboardingData: Decodable, Sendable {
         }
     }
 
-    struct Cell: Decodable, Sendable {
-        var depth: Double?
-        var level: RiskLevel?
-        var db: Int?
-        var polygon: [[Double]]
+    /// A sample upcoming-works item. Codes match `Report.WorkItem`; the title is sample text in the style of
+    /// a published notice, shown verbatim like real titles.
+    struct Permit: Decodable, Identifiable, Sendable {
+        var id: String
+        var type: String
+        var status: String
+        var date: String
+        var distanceM: Int
+        var lat: Double
+        var lon: Double
+        var title: String
+        var coordinate: CLLocationCoordinate2D { .init(latitude: lat, longitude: lon) }
+        var day: Date? { try? Date(date, strategy: .iso8601.year().month().day()) }
     }
 
     var house: House
     var neighbourhoods: [Neighbourhood]
-    var floodCells: [Cell]
-    var heatCells: [Cell]
-    var noiseCells: [Cell]
+    var permits: [Permit]
 
     static func load(bundle: Bundle = .main) -> OnboardingData? {
         guard let url = bundle.url(forResource: "Onboarding", withExtension: "json"),
