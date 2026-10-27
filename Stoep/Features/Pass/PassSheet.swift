@@ -226,8 +226,8 @@ private struct IncludedRow: View {
         } icon: {
             Image(systemName: systemImage)
                 .foregroundStyle(.stoepAccentText)
-                .font(.system(size: 22))
-                .frame(width: 32)
+                .scaledSymbol(size: 22)
+                .frame(minWidth: 32)
         }
     }
 }

@@ -145,7 +145,7 @@ final class MapState {
     var bottomInset: CGFloat = 0
     /// Building drawn in `selectedBuildingColor`.
     var highlightedBuilding: CLLocationCoordinate2D?
-    var selectedBuildingColor: Color = .stoepAccent
+    var selectedBuildingColor: Color = .stoepBrick
     /// Set by `StoepMap` from the colour scheme; providers style the base map from it.
     var appearance: MapAppearance = .light
     var interactive = true

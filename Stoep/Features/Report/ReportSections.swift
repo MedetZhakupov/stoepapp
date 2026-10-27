@@ -180,7 +180,7 @@ struct NeighbourhoodSection: View {
                             HStack(spacing: 6) {
                                 row
                                 Image(systemName: "chevron.right")
-                                    .font(.system(size: 13, weight: .semibold))
+                                    .scaledSymbol(size: 13, weight: .semibold)
                                     .foregroundStyle(.stoepInkTertiary)
                             }
                             .contentShape(.rect)

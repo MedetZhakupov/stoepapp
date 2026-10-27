@@ -27,7 +27,7 @@ struct LockedRows: View {
         let content = VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Image(systemName: "lock.fill")
-                    .font(.system(size: 13, weight: .semibold))
+                    .scaledSymbol(size: 13, weight: .semibold, relativeTo: .subheadline)
                     .foregroundStyle(.stoepBrick)
                 teaser
                     .font(.stoep(.subheadline, weight: .semibold))

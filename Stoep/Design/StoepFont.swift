@@ -96,6 +96,12 @@ extension Font {
 }
 
 extension View {
+    /// An SF Symbol size that scales with Dynamic Type, for icons that sit inline with text.
+    /// Icons inside fixed-size controls (44 pt buttons, icon wells) keep a fixed `.system(size:)`.
+    func scaledSymbol(size: CGFloat, weight: Font.Weight = .regular, relativeTo style: Font.TextStyle = .body) -> some View {
+        modifier(ScaledSymbol(size: size, weight: weight, style: style))
+    }
+
     /// Font plus the style's tracking. Use for `display` and `title`, which are tightened.
     func stoepFont(_ style: StoepTextStyle) -> some View {
         font(.stoep(style)).tracking(style.tracking)
@@ -112,5 +118,19 @@ enum Manrope {
         case .regular, .light, .thin, .ultraLight: "Manrope-Regular"
         default: "Manrope-Medium"
         }
+    }
+}
+
+private struct ScaledSymbol: ViewModifier {
+    @ScaledMetric private var size: CGFloat
+    let weight: Font.Weight
+
+    init(size: CGFloat, weight: Font.Weight, style: Font.TextStyle) {
+        _size = ScaledMetric(wrappedValue: size, relativeTo: style)
+        self.weight = weight
+    }
+
+    func body(content: Content) -> some View {
+        content.font(.system(size: size, weight: weight))
     }
 }

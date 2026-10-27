@@ -95,7 +95,7 @@ struct SunlightLayerCard: View {
                 Image(systemName: "calendar")
                 Text(date, format: .dateTime.day().month(.abbreviated))
                 Image(systemName: "chevron.down")
-                    .font(.system(size: 11, weight: .bold))
+                    .scaledSymbol(size: 11, weight: .bold, relativeTo: .caption)
             }
             .font(.stoep(.subheadline, weight: .bold))
             .foregroundStyle(.stoepInk)

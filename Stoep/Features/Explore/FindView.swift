@@ -167,7 +167,7 @@ private struct RecentHomeRow: View {
                 EnergyLabelBadge(label: label)
             }
             Image(systemName: "chevron.right")
-                .font(.system(size: 13, weight: .semibold))
+                .scaledSymbol(size: 13, weight: .semibold)
                 .foregroundStyle(.stoepInkTertiary)
         }
         .padding(.vertical, 8)

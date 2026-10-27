@@ -87,7 +87,7 @@ private struct SuggestionRow: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "mappin.circle")
-                .font(.system(size: 22))
+                .scaledSymbol(size: 22)
                 .foregroundStyle(.stoepAccent)
             VStack(alignment: .leading, spacing: 2) {
                 Text(highlighted(lines.first))

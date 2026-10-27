@@ -3,6 +3,36 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Step 5 · Brand check (2026-10-27)
+
+**Brand source:** the Delft design spec (`DESIGN_SPEC.md`, §2) is the brand file SPEC v2 §4.1 asks to confirm
+against. The app's colour sets match it exactly; SPEC v2's values are approximate ("≈").
+
+| Token | SPEC v2 (≈) | Brand file = app (light / dark) | Decision |
+| --- | --- | --- | --- |
+| `AccentColor` (brandPrimary) | `#1F3A93` / `#6E8EF5` | `#2340A0` / `#7B97F0` | Keep brand file |
+| Dark `Background` | `#0B1324` | `#0B1022` (surfaces `#141A33`, tiles `#1C2442`) | Keep brand file |
+| `Brick` | `#B5452E` | `#B8492A` / `#E0764F` | Keep brand file |
+
+- **Contrast (measured):** every text token (`Ink`, `InkSecondary`, `AccentText`, risk texts) passes WCAG AA on
+  every ground (`Background`, `Surface`, `Tile`, `GroupedBackground`) in both modes. Lowest pairs: `OnBrick` on
+  `Brick` 5.2:1 (light), `AccentText` on `AccentTint` 5.2:1 (dark). `StoepDesignTests` now asserts these, so a token
+  change that breaks AA fails the build's tests.
+- **Typography:** already compliant. All text uses Manrope through `Font.stoep`, built on
+  `Font.custom(_:size:relativeTo:)`; number styles (`value`, `caption`, `source`, …) use `.monospacedDigit()`. Body
+  and callout keep proportional figures for running copy; numbers are never set in those styles.
+- **Fixed sizes:** no text uses a fixed size. SF Symbols that sit inline with text (lock glyph, chevrons, pass-sheet
+  rows, search pin, empty-state icon) now scale with Dynamic Type via `scaledSymbol(size:weight:relativeTo:)`.
+  Icons inside fixed-size controls (44 pt Save, map controls, 36–40 pt icon wells) stay fixed so the controls keep
+  their shape; their labels still scale.
+- **Decision: brick follows SPEC v2, not the brand file.** The brand file says brick is "the Save button only".
+  SPEC v2 (newer, the single source of truth) says brick is for the selected building, upcoming-works markers and
+  the pass badge. So: the selected building is now brick (light and the dark "lit window"), Save is a Delft blue
+  circle (`AccentColor` with `OnAccent` heart), and brick is also used for the lock glyph, the "Best value" badge
+  and the active-pass seal. Revert by switching `MapState.selectedBuildingColor` and `SaveButton` back if the brand
+  file should win.
+- Checked in the simulator in light and dark against the local backend.
+
 ## Step 4 · Onboarding v2 (2026-10-27)
 
 - **Page 3 is now "See what's coming next door".** The v1 risk-layer page (flood/heat/noise chips and their sample

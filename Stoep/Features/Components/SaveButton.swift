@@ -21,9 +21,9 @@ struct SaveButton: View {
         Button(action: toggleSaved) {
             Image(systemName: isSaved ? "heart.fill" : "heart")
                 .font(.system(size: 19, weight: .semibold))
-                .foregroundStyle(.stoepOnBrick)
+                .foregroundStyle(.stoepOnAccent)
                 .frame(width: 44, height: 44)
-                .background(.stoepBrick, in: .circle)
+                .background(.stoepAccent, in: .circle)
                 .contentTransition(.symbolEffect(.replace))
         }
         .buttonStyle(.plain)

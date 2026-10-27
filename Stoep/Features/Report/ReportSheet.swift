@@ -123,7 +123,7 @@ private struct MatchRow: View {
             }
             Spacer(minLength: 8)
             Image(systemName: "chevron.right")
-                .font(.system(size: 13, weight: .semibold))
+                .scaledSymbol(size: 13, weight: .semibold)
                 .foregroundStyle(.stoepInkTertiary)
         }
         .padding(.vertical, 10)
@@ -171,7 +171,7 @@ struct InlineMessage: View {
         ScrollView {
             VStack(spacing: 10) {
                 Image(systemName: systemImage)
-                    .font(.system(size: 40))
+                    .scaledSymbol(size: 40, relativeTo: .largeTitle)
                     .foregroundStyle(.stoepInkSecondary)
                     .accessibilityHidden(true)
                 Text(title)
