@@ -3,7 +3,8 @@ import SwiftUI
 /// The Delft palette. Every colour has a light and a dark value in the asset catalog;
 /// views use these tokens and never a hex literal. Shared with the share extension.
 extension ShapeStyle where Self == Color {
-    /// Delft blue: primary buttons (Save included), links, the selected layer, the home pin, chart lines. Also the app tint.
+    /// Delft blue: primary buttons (Save included), links, the selected layer and building, the home pin, chart lines.
+    /// Also the app tint.
     static var stoepAccent: Color { Color("AccentColor") }
     /// The accent used as text: value ranges, links, section icons.
     static var stoepAccentText: Color { Color("AccentText") }
@@ -11,8 +12,8 @@ extension ShapeStyle where Self == Color {
     static var stoepOnAccent: Color { Color("OnAccent") }
     /// Icon wells, the paste-link row, the selected tab pill.
     static var stoepAccentTint: Color { Color("AccentTint") }
-    /// The small brick accent (SPEC v2 §4.1): the selected building, upcoming-works markers and Stoep Pass
-    /// marks (pass badge, lock glyph). Never for body text, status or large areas.
+    /// The small brick accent: upcoming-works markers and Stoep Pass marks (pass badge, lock glyph).
+    /// Never for body text, status or large areas.
     static var stoepBrick: Color { Color("Brick") }
     static var stoepOnBrick: Color { Color("OnBrick") }
     /// The sun disc in the sun study. Decorative only, never text.

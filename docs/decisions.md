@@ -8,8 +8,11 @@ confirmed against the live source.
 - **3D facades on.** Mapbox Standard's `show3dFacades` (SDK 11.33) is enabled in 3D, so buildings get procedural
   window facades where Mapbox has them. Textured custom buildings aren't possible in Standard; only famous
   landmarks have modelled textures (`show3dLandmarks`, on by default).
+- **Highlight colour is Delft blue** (`AccentColor`, lighter in dark mode), per the brand file, after review: brick
+  on the building didn't read as Delft. This supersedes step 5's "selected building is brick"; brick stays for
+  works markers and pass marks.
 - **Highlight instead of select.** The selected home uses the Standard `highlight` feature state with
-  `colorBuildingHighlight` = brick. Tried both: at report zoom levels `highlight` and `select` both paint the
+  `colorBuildingHighlight` = the selected-building colour. Tried both: at report zoom levels `highlight` and `select` both paint the
   building one flat colour, so the windows don't survive either way. Kept `highlight` (switch in
   `MapboxMapView.buildingState`).
 - **Right building.** The old code took the building drawn at the address's pixel, which in a pitched view can be
@@ -47,8 +50,8 @@ against. The app's colour sets match it exactly; SPEC v2's values are approximat
   their shape; their labels still scale.
 - **Decision: brick follows SPEC v2, not the brand file.** The brand file says brick is "the Save button only".
   SPEC v2 (newer, the single source of truth) says brick is for the selected building, upcoming-works markers and
-  the pass badge. So: the selected building is now brick (light and the dark "lit window"), Save is a Delft blue
-  circle (`AccentColor` with `OnAccent` heart), and brick is also used for the lock glyph, the "Best value" badge
+  the pass badge. So: the selected building was made brick (since reverted to Delft blue, see "Building highlight
+  without a pin"), Save is a Delft blue circle (`AccentColor` with `OnAccent` heart), and brick is also used for the lock glyph, the "Best value" badge
   and the active-pass seal. Revert by switching `MapState.selectedBuildingColor` and `SaveButton` back if the brand
   file should win.
 - Checked in the simulator in light and dark against the local backend.
