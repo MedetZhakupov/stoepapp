@@ -26,7 +26,9 @@ struct MapboxMapView: View {
                         .fillOpacity(area.opacity)
                 }
 
-                ForEvery(state.pins) { pin in
+                // The selected home's pin is dropped once its building is lit up in 3D; it stays as the
+                // fallback when no building was found, in 2D and on MapKit.
+                ForEvery(state.pins.filter { !hidesPin($0) }) { pin in
                     MapViewAnnotation(coordinate: pin.coordinate) {
                         HomePin(isSelected: pin.isSelected, kind: pin.kind)
                             .onTapGesture { state.onPinTap?(pin) }
@@ -62,7 +64,7 @@ struct MapboxMapView: View {
                 }
 
                 if let selectedBuilding {
-                    FeatureState(selectedBuilding, .init(select: true))
+                    FeatureState(selectedBuilding, Self.buildingState)
                 }
 
                 if let study = state.sunStudy {
@@ -105,11 +107,20 @@ struct MapboxMapView: View {
             lightPreset: isDark ? .night : .day,
             showPointOfInterestLabels: state.activeLayers.contains(.nearby),
             show3dObjects: state.is3D,
+            colorBuildingHighlight: StyleColor(selected),
             colorBuildings: isDark ? Self.nightBuildings : nil,
             colorBuildingSelect: StyleColor(selected),
             colorLand: isDark ? Self.nightLand : nil,
-            colorWater: isDark ? Self.nightWater : nil
+            colorWater: isDark ? Self.nightWater : nil,
+            show3dFacades: state.is3D
         )
+    }
+
+    /// `highlight` tints the building; `select` repaints it in one flat colour.
+    private static let buildingState = StandardBuildingsFeature.State(highlight: true)
+
+    private func hidesPin(_ pin: MapPin) -> Bool {
+        pin.kind == .home && pin.isSelected && selectedBuilding != nil && state.is3D
     }
 
     private static let nightLand = StyleColor(UIColor(red: 0x0F / 255, green: 0x15 / 255, blue: 0x28 / 255, alpha: 1))
@@ -127,19 +138,35 @@ struct MapboxMapView: View {
 
     /// Selects the Standard-style building under the highlighted coordinate so it's painted in the accent colour.
     private func highlightBuilding(proxy: MapProxy) {
-        guard let coordinate = state.highlightedBuilding else {
-            selectedBuilding = nil
-            return
-        }
+        // Drop the previous home's building straight away, so its highlight doesn't linger and the new pin shows
+        // until the new building is found.
+        selectedBuilding = nil
+        guard let coordinate = state.highlightedBuilding else { return }
         // Wait for the camera flight to land before querying what's rendered under the point.
         Task {
             try? await Task.sleep(for: .seconds(reduceMotion ? 0.3 : 1.8))
             guard let map = proxy.map else { return }
+            // In a pitched view the pixel at the address can show the roof of the building in front, so query
+            // around it (buildings rise up the screen) and keep the one whose footprint holds the address.
             let point = map.point(for: coordinate)
-            map.queryRenderedFeatures(with: point, featureset: .standardBuildings) { result in
-                let building = try? result.get().first
-                Task { @MainActor in selectedBuilding = building }
+            let area = CGRect(x: point.x - 90, y: point.y - 160, width: 180, height: 220)
+            map.queryRenderedFeatures(with: area, featureset: .standardBuildings) { result in
+                let building = (try? result.get())?.first { Self.footprint($0.geometry, contains: coordinate) }
+                Task { @MainActor in
+                    // Ignore a late answer for a home that is no longer selected.
+                    guard state.highlightedBuilding?.latitude == coordinate.latitude,
+                          state.highlightedBuilding?.longitude == coordinate.longitude else { return }
+                    selectedBuilding = building
+                }
             }
+        }
+    }
+
+    static func footprint(_ geometry: Geometry, contains coordinate: CLLocationCoordinate2D) -> Bool {
+        switch geometry {
+        case .polygon(let polygon): polygon.contains(coordinate)
+        case .multiPolygon(let multiPolygon): multiPolygon.contains(coordinate)
+        default: false
         }
     }
 

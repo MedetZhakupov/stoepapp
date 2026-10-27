@@ -3,6 +3,26 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Map · Building highlight without a pin (2026-10-27)
+
+- **3D facades on.** Mapbox Standard's `show3dFacades` (SDK 11.33) is enabled in 3D, so buildings get procedural
+  window facades where Mapbox has them. Textured custom buildings aren't possible in Standard; only famous
+  landmarks have modelled textures (`show3dLandmarks`, on by default).
+- **Highlight instead of select.** The selected home uses the Standard `highlight` feature state with
+  `colorBuildingHighlight` = brick. Tried both: at report zoom levels `highlight` and `select` both paint the
+  building one flat colour, so the windows don't survive either way. Kept `highlight` (switch in
+  `MapboxMapView.buildingState`).
+- **Right building.** The old code took the building drawn at the address's pixel, which in a pitched view can be
+  the roof of the building in front. It now queries an area around the address and keeps the building whose
+  footprint contains the address point. Checked against BAG: Keizersgracht 123 matches its pand exactly.
+- **Known data limit.** Mapbox sometimes merges several canal houses into one building: for Keizersgracht 130C the
+  lit block spans roughly numbers 124–132A. The highlight is then the Mapbox building that contains the address,
+  not the exact BAG pand. Drawing the BAG pand footprint ourselves (the backend already reads it) as our own
+  extrusion would fix this.
+- **No pin when lit.** The selected home's pin is hidden once its building is highlighted in 3D. It stays as the
+  fallback when no building contains the address, in 2D, and on the MapKit fallback. Switching homes clears the
+  old highlight at once and ignores late answers for a home that's no longer selected.
+
 ## Step 5 · Brand check (2026-10-27)
 
 **Brand source:** the Delft design spec (`DESIGN_SPEC.md`, §2) is the brand file SPEC v2 §4.1 asks to confirm
