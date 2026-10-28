@@ -1,11 +1,13 @@
 import SwiftUI
 
-/// Five round layer buttons with the selected one centred. Swipe or tap to change layer; the order is cyclic.
+/// Five round layer buttons in a fixed order; the selected one gets the accent disc, which slides to the layer tapped.
+/// The buttons never move, so tapping one doesn't reshuffle the row. Swiping steps through the layers, wrapping at the ends.
 struct LayerCarousel: View {
     let selection: MapDataLayer
     let select: (MapDataLayer) -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var selectionDisc
 
     static let order: [MapDataLayer] = [.flood, .noise, .sunlight, .liveability, .nearby]
 
@@ -13,9 +15,8 @@ struct LayerCarousel: View {
         VStack(spacing: 8) {
             GlassEffectContainer(spacing: 14) {
                 HStack(spacing: 14) {
-                    // Identified by layer, so changing the selection slides the row.
-                    ForEach(Array((-2...2).map { (offset: $0, layer: Self.layer(offsetBy: $0, from: selection)) }), id: \.layer) { item in
-                        button(for: item.layer, offset: item.offset)
+                    ForEach(Self.order, id: \.self) { layer in
+                        button(for: layer)
                     }
                 }
             }
@@ -46,27 +47,27 @@ struct LayerCarousel: View {
     }
 
     @ViewBuilder
-    private func button(for layer: MapDataLayer, offset: Int) -> some View {
-        let size: CGFloat = offset == 0 ? 64 : abs(offset) == 1 ? 56 : 44
+    private func button(for layer: MapDataLayer) -> some View {
+        let isSelected = layer == selection
         Button {
             select(layer)
         } label: {
             Image(systemName: layer.systemImage)
-                .font(.system(size: offset == 0 ? 24 : abs(offset) == 1 ? 20 : 16, weight: .semibold))
-                .foregroundStyle(offset == 0 ? Color.stoepOnAccent : .stoepInk)
-                .frame(width: size, height: size)
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(isSelected ? Color.stoepOnAccent : .stoepInk)
+                .frame(width: 56, height: 56)
                 .background {
-                    if offset == 0 {
+                    if isSelected {
                         Circle().fill(.stoepAccent)
+                            .matchedGeometryEffect(id: "selection", in: selectionDisc)
                     }
                 }
                 .contentShape(.circle)
         }
         .buttonStyle(.plain)
-        .modifier(CarouselGlass(isEnabled: offset != 0))
-        .opacity(abs(offset) == 2 ? 0.45 : 1)
+        .modifier(CarouselGlass(isEnabled: !isSelected))
         .accessibilityLabel(layer.title)
-        .accessibilityAddTraits(offset == 0 ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
 
     private func step(_ delta: Int) {

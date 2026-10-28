@@ -3,6 +3,13 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Layer focus · carousel in a fixed order (2026-10-28)
+
+- The carousel kept the selected layer centred, so every tap rotated the ring and buttons wrapped from one side to
+  the other. The user found the jumping poor UX. The five buttons now stay put in a fixed order (flood, noise,
+  sunlight, liveability, nearby), all one size; only the accent disc slides to the layer tapped
+  (`matchedGeometryEffect`). Swipe still steps through the layers and wraps at the ends.
+
 ## Map · sun study drawn like a sun-path diagram (2026-10-28)
 
 - **The bead chain is gone.** Rows of tiny extrusions read as a jagged caterpillar, not a sun path. Following the
