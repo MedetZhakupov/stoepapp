@@ -11,65 +11,40 @@ nonisolated struct SunStudy: Equatable, Sendable {
     }
 }
 
-/// The 3D shapes of a sun study: a ground ring with compass ticks, the day's sun path as a dome-shaped arc
-/// over the building, and the current sun. Heights are metres above ground; providers draw them as floating 3D blocks.
+/// The 3D shapes of a sun study: a ground ring with compass ticks and hour bands, the day's sun path as a dome-shaped
+/// arc over the building with a mark at each hour, and the current sun. Heights are metres above ground.
 nonisolated struct SunPathGeometry: Sendable {
     struct Point3D: Sendable {
         var coordinate: CLLocationCoordinate2D
         var height: Double
     }
 
-    /// A small floating 3D block: a polygon footprint extruded from `base` to `top` metres above the ground.
-    /// Providers draw these as fill extrusions, which stay truly 3D at any camera pitch.
-    struct Block: Sendable {
-        var footprint: [CLLocationCoordinate2D]
-        var base: Double
-        var top: Double
+    /// One daylight hour on the band outside the ring, under where the sun is that hour.
+    struct SunHour: Sendable {
+        var segment: [CLLocationCoordinate2D]
+        /// How high the sun gets that hour, from 0 (horizon) to 1 (the day's highest).
+        var strength: Double
     }
 
     let sun: SolarPosition
+    /// The building the study is centred on.
+    let center: CLLocationCoordinate2D
     let ring: [CLLocationCoordinate2D]
     let ticks: [[CLLocationCoordinate2D]]
     /// Daylight part of the sun path, sunrise to sunset.
     let arc: [Point3D]
+    /// The sun on the path at each whole hour.
+    let hourMarks: [Point3D]
     /// The sun's current spot on the dome, or `nil` while it's below the horizon.
     let sunPoint: Point3D?
     /// Where the sun stands at noon (azimuth, degrees from north): the sunny side of the building.
     let noonAzimuth: Double
-    /// A ground arc on the ring, centred on `noonAzimuth`, marking the sunny side.
-    let sunnySide: [CLLocationCoordinate2D]
+    /// The band outside the ring, one segment per daylight hour.
+    let sunHours: [SunHour]
 
-    /// The day's sun path as a string of small beads in the sky.
-    var arcBlocks: [Block] { arc.map { Self.block(at: $0, radius: 0.9, halfHeight: 0.9) } }
-
-    /// Beads from the building up to the sun, every few metres.
-    var rayBlocks: [Block] {
-        guard let sunPoint else { return [] }
-        let groundCenter = center
-        let length = (pow(Self.groundDistance(groundCenter, sunPoint.coordinate), 2) + pow(sunPoint.height, 2)).squareRoot()
-        let count = max(Int(length / 2.5), 1)
-        return (1..<count).map { index in
-            let t = Double(index) / Double(count)
-            let coordinate = CLLocationCoordinate2D(
-                latitude: groundCenter.latitude + (sunPoint.coordinate.latitude - groundCenter.latitude) * t,
-                longitude: groundCenter.longitude + (sunPoint.coordinate.longitude - groundCenter.longitude) * t
-            )
-            return Self.block(at: Point3D(coordinate: coordinate, height: sunPoint.height * t), radius: 0.35, halfHeight: 0.35)
-        }
-    }
-
-    /// The sun itself: three stacked blocks, wide in the middle and narrower above and below, so it reads as a ball.
-    var sunBlocks: [Block] {
-        guard let sunPoint else { return [] }
-        let layers: [(radius: Double, offset: Double, halfHeight: Double)] = [(2.4, -2.6, 0.9), (3.6, 0, 1.7), (2.4, 2.6, 0.9)]
-        return layers.map { layer in
-            Self.block(at: Point3D(coordinate: sunPoint.coordinate, height: sunPoint.height + layer.offset),
-                       radius: layer.radius, halfHeight: layer.halfHeight)
-        }
-    }
-
-    /// The building the study is centred on.
-    let center: CLLocationCoordinate2D
+    /// Sunrise and sunset: the ends of the path, on the ground.
+    var sunrise: Point3D? { arc.first }
+    var sunset: Point3D? { arc.last }
 
     init(study: SunStudy, radius: Double = 55, step: TimeInterval = 5 * 60, calendar: Calendar = .current) {
         let center = study.center
@@ -82,19 +57,51 @@ nonisolated struct SunPathGeometry: Sendable {
         }
 
         let dayStart = calendar.startOfDay(for: study.date)
-        arc = stride(from: 0.0, through: 24 * 3600, by: step).compactMap { seconds in
-            let position = SolarCalculator.position(at: dayStart.addingTimeInterval(seconds), coordinate: center)
-            return position.isAboveHorizon ? Self.domePoint(center, position: position, radius: radius) : nil
-        }
+        let daylight = stride(from: 0.0, through: 24 * 3600, by: step)
+            .map { (seconds: $0, position: SolarCalculator.position(at: dayStart.addingTimeInterval($0), coordinate: center)) }
+            .filter { $0.position.isAboveHorizon }
+        arc = daylight.map { Self.domePoint(center, position: $0.position, radius: radius) }
+        hourMarks = daylight.filter { $0.seconds.truncatingRemainder(dividingBy: 3600) == 0 }
+            .map { Self.domePoint(center, position: $0.position, radius: radius) }
         sunPoint = sun.isAboveHorizon ? Self.domePoint(center, position: sun, radius: radius) : nil
 
         noonAzimuth = SolarCalculator.position(at: dayStart.addingTimeInterval(12 * 3600), coordinate: center).azimuthDegrees
-        sunnySide = stride(from: noonAzimuth - Self.sunnySideHalfWidth, through: noonAzimuth + Self.sunnySideHalfWidth, by: 5)
-            .map { Self.offset(center, meters: radius, azimuth: $0) }
+        let highest = max(daylight.map(\.position.elevationDegrees).max() ?? 1, 1)
+        let hours = Dictionary(grouping: daylight) { Int($0.seconds / 3600) }.sorted { $0.key < $1.key }.map(\.value)
+        sunHours = hours.indices.map { index in
+            // An hour runs from where the sun is at its start to where the next hour starts, less a small gap.
+            let hour = hours[index]
+            let start = hour.first!.position.azimuthDegrees
+            let end = index + 1 < hours.count ? hours[index + 1].first!.position.azimuthDegrees : hour.last!.position.azimuthDegrees
+            let from = start + Self.bandGap, to = max(end - Self.bandGap, from + 0.5)
+            let segment = (stride(from: from, to: to, by: 1).map { $0 } + [to])
+                .map { Self.offset(center, meters: radius * Self.bandRadius, azimuth: $0) }
+            return SunHour(segment: segment, strength: max(hour.map(\.position.elevationDegrees).max()!, 0) / highest)
+        }
     }
 
-    /// Half the angle the sunny-side arc covers, in degrees.
-    static let sunnySideHalfWidth = 45.0
+    /// The hour band sits just outside the ring, as a share of the ring radius.
+    static let bandRadius = 1.14
+    /// Degrees left open between two hours on the band.
+    private static let bandGap = 1.2
+
+    /// Heights along `points` as (progress, height) stops for a `line-progress` interpolation, progress 0–1 by ground distance.
+    static func heightStops(along points: [Point3D]) -> [(progress: Double, height: Double)] {
+        guard points.count > 1 else { return [] }
+        var distances: [Double] = [0]
+        for (a, b) in zip(points, points.dropFirst()) {
+            distances.append(distances.last! + groundDistance(a.coordinate, b.coordinate))
+        }
+        guard let total = distances.last, total > 0 else { return [] }
+        var stops: [(Double, Double)] = []
+        for (distance, point) in zip(distances, points) {
+            let progress = distance / total
+            // `interpolate` needs strictly increasing inputs.
+            if let last = stops.last, progress <= last.0 { continue }
+            stops.append((progress, point.height))
+        }
+        return stops
+    }
 
     // MARK: - Local flat-earth maths (fine at building scale)
 
@@ -109,10 +116,9 @@ nonisolated struct SunPathGeometry: Sendable {
         )
     }
 
-    /// An octagon footprint around `point`, extruded `halfHeight` below and above it (never below the ground).
-    static func block(at point: Point3D, radius: Double, halfHeight: Double) -> Block {
-        let footprint = stride(from: 0.0, through: 360, by: 45).map { offset(point.coordinate, meters: radius, azimuth: $0) }
-        return Block(footprint: footprint, base: max(point.height - halfHeight, 0), top: max(point.height + halfHeight, halfHeight * 2))
+    /// A small octagon around `point`, for a thin post standing on the ground.
+    static func footprint(around point: CLLocationCoordinate2D, radius: Double) -> [CLLocationCoordinate2D] {
+        stride(from: 0.0, through: 360, by: 45).map { offset(point, meters: radius, azimuth: $0) }
     }
 
     static func offset(_ center: CLLocationCoordinate2D, meters: Double, azimuth: Double) -> CLLocationCoordinate2D {

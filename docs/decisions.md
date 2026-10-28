@@ -3,6 +3,18 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Map · sun study drawn like a sun-path diagram (2026-10-28)
+
+- **The bead chain is gone.** Rows of tiny extrusions read as a jagged caterpillar, not a sun path. Following the
+  user's reference, the path is one smooth orange line raised to the sun's height (`line-z-offset`), with a
+  white-rimmed dot at each whole hour, bigger dots at sunrise and sunset, and the sun as a glowing disc
+  (`symbol-z-offset`, so they float at their height and hide behind buildings).
+- **What makes it read as 3D:** a thin white post from the ground up to each hour dot and to the sun (fill
+  extrusions), and a dashed ground line from sunrise to sunset that the arc stands over. A ring marker sits on the
+  building, and a white ray runs from it up to the sun.
+- **Hour band instead of a fixed 90° sunny-side arc:** one segment per daylight hour just outside the ring, under where
+  the sun is that hour, paler for the low morning and evening sun and deeper orange the higher it gets.
+
 ## Map · 3D sun study with a day–night loop (2026-10-27)
 
 - **Truly 3D sun.** The sun path, the ray to the building and the sun were lines lifted with `line-z-offset`,

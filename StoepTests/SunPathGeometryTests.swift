@@ -23,12 +23,15 @@ struct SunPathGeometryTests {
         #expect(geometry.ring.count == 73)
     }
 
-    @Test func sunnySideFacesTheNoonSun() throws {
+    @Test func hourBandFollowsTheSun() throws {
         let geometry = SunPathGeometry(study: SunStudy(center: amsterdam, date: date(3, 21, 9)), calendar: calendar)
         #expect(geometry.noonAzimuth > 135 && geometry.noonAzimuth < 225, "Noon sun is in the southern sky")
-        let middle = try #require(geometry.sunnySide.dropFirst(geometry.sunnySide.count / 2).first)
-        #expect(middle.latitude < amsterdam.latitude, "The arc sits on the south side of the ring")
-        #expect(geometry.sunnySide.count == 19, "90° of arc in 5° steps")
+        #expect((11...14).contains(geometry.sunHours.count), "About 12 daylight hours at the equinox")
+        let strongest = try #require(geometry.sunHours.max { $0.strength < $1.strength })
+        #expect(strongest.strength == 1)
+        let middle = try #require(strongest.segment.dropFirst(strongest.segment.count / 2).first)
+        #expect(middle.latitude < amsterdam.latitude, "The strongest hour sits on the south side of the ring")
+        #expect(geometry.sunHours.first!.strength < 0.3 && geometry.sunHours.last!.strength < 0.3, "Morning and evening are weak")
     }
 
     @Test func noSunAtNight() {
@@ -46,17 +49,15 @@ struct SunPathGeometryTests {
         }
     }
 
-    @Test func blocksFloatAtTheirHeight() throws {
+    @Test func pathRisesFromTheGroundAndMarksTheHours() throws {
         let geometry = SunPathGeometry(study: SunStudy(center: amsterdam, date: date(6, 21, 13)), radius: 55, calendar: calendar)
-        let sunPoint = try #require(geometry.sunPoint)
-        let sun = geometry.sunBlocks
-        #expect(sun.count == 3)
-        #expect(sun.map(\.base).min()! < sunPoint.height && sun.map(\.top).max()! > sunPoint.height && sun.allSatisfy { $0.base > 0 })
-        #expect(geometry.arcBlocks.count == geometry.arc.count)
-        // The ray climbs from the building to the sun.
-        let ray = geometry.rayBlocks
-        #expect(ray.count > 5)
-        #expect(zip(ray, ray.dropFirst()).allSatisfy { $0.base <= $1.base })
+        let sunrise = try #require(geometry.sunrise), sunset = try #require(geometry.sunset)
+        #expect(sunrise.height < 2 && sunset.height < 2, "The path starts and ends on the ground")
+        #expect((15...17).contains(geometry.hourMarks.count), "About 16 daylight hours at midsummer")
+        #expect(geometry.hourMarks.map(\.height).max()! > 40)
+        let stops = SunPathGeometry.heightStops(along: geometry.arc)
+        #expect(stops.first!.progress == 0 && abs(stops.last!.progress - 1) < 1e-9)
+        #expect(zip(stops, stops.dropFirst()).allSatisfy { $0.progress < $1.progress })
     }
 
     @Test func lightFollowsTheSun() {
