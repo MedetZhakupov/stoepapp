@@ -77,17 +77,17 @@ struct LayerCarousel: View {
                 .font(.system(size: distance == 0 ? 24 : distance == 1 ? 20 : 16, weight: .semibold))
                 .foregroundStyle(distance == 0 ? Color.stoepOnAccent : .stoepInk)
                 .frame(width: size, height: size)
+                // Always there and only faded, so the disc grows in with the button as it slides to the centre
+                // instead of popping in when it arrives.
                 .background {
-                    if distance == 0 {
-                        Circle().fill(.stoepAccent)
-                    }
+                    Circle().fill(.stoepAccent).opacity(distance == 0 ? 1 : 0)
                 }
                 .contentShape(.circle)
         }
         .buttonStyle(.plain)
-        // The two off the row are invisible, without glass (the container draws glass whatever the opacity), and
-        // fade in as they slide into the row.
-        .modifier(CarouselGlass(isEnabled: distance == 1 || distance == 2))
+        // Glass stays on through the centre (the disc covers it) so it never switches off mid-slide. The two off
+        // the row are invisible and without glass, since the container draws glass whatever the opacity.
+        .modifier(CarouselGlass(isEnabled: distance <= 2))
         .opacity(distance == 2 ? 0.45 : distance > 2 ? 0 : 1)
         .allowsHitTesting(distance <= 2)
         .accessibilityHidden(distance > 2)
@@ -112,7 +112,7 @@ struct LayerCarousel: View {
     }
 }
 
-/// Glass on the unselected carousel buttons; the selected one is a solid accent disc.
+/// Glass on the carousel buttons in the row; the selected one has a solid accent disc over it.
 private struct CarouselGlass: ViewModifier {
     let isEnabled: Bool
 

@@ -11,6 +11,8 @@ confirmed against the live source.
   leaving fades out past one edge and the next layer fades in from the other, like a slot reel. Tapping a button two
   places away slides two steps, going the short way round. A brief try with a fixed row and a sliding disc was
   dropped because the user prefers the selection centred.
+- The accent disc is on every button and only faded, and the glass stays on through the centre, so the selected
+  look grows in with the slide; adding the disc on arrival made it pop in.
 - The strip lays out seven buttons in a frame the width of five, so it never widens the screen. The two outside the
   row get no glass, because the glass container ignores opacity; an edge mask was tried and left a visible
   rectangle behind the glass.
