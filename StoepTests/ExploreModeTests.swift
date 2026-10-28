@@ -119,6 +119,14 @@ struct ExploreModeTests {
         #expect(LayerCarousel.layer(offsetBy: -1, from: .flood) == .nearby)
         #expect(LayerCarousel.layer(offsetBy: -2, from: .sunlight) == .flood)
     }
+
+    @Test func carouselSlidesTheShortWayRound() {
+        #expect(LayerCarousel.shortestStep(from: .nearby, to: .flood) == 1)
+        #expect(LayerCarousel.shortestStep(from: .flood, to: .nearby) == -1)
+        #expect(LayerCarousel.shortestStep(from: .flood, to: .sunlight) == 2)
+        #expect(LayerCarousel.shortestStep(from: .noise, to: .nearby) == -2)
+        #expect(LayerCarousel.shortestStep(from: .sunlight, to: .sunlight) == 0)
+    }
 }
 
 extension ExploreModeTests {

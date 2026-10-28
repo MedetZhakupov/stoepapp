@@ -3,12 +3,17 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
-## Layer focus · carousel in a fixed order (2026-10-28)
+## Layer focus · endless layer carousel (2026-10-28)
 
-- The carousel kept the selected layer centred, so every tap rotated the ring and buttons wrapped from one side to
-  the other. The user found the jumping poor UX. The five buttons now stay put in a fixed order (flood, noise,
-  sunlight, liveability, nearby), all one size; only the accent disc slides to the layer tapped
-  (`matchedGeometryEffect`). Swipe still steps through the layers and wraps at the ends.
+- The carousel keeps the selected layer centred, but the row used to be rebuilt around it, so on each change the
+  button at one end jumped across to the other end. The user found the jump poor UX. It is now an endless strip: the
+  buttons are identified by their place on the strip, not by layer, so a change slides the whole row. The button
+  leaving fades out past one edge and the next layer fades in from the other, like a slot reel. Tapping a button two
+  places away slides two steps, going the short way round. A brief try with a fixed row and a sliding disc was
+  dropped because the user prefers the selection centred.
+- The strip lays out seven buttons in a frame the width of five, so it never widens the screen. The two outside the
+  row get no glass, because the glass container ignores opacity; an edge mask was tried and left a visible
+  rectangle behind the glass.
 
 ## Map · sun study drawn like a sun-path diagram (2026-10-28)
 
