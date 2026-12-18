@@ -1,0 +1,17 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "t1000_maximale_waterdiepte.5607291",
+   "geometry": null,
+   "properties": {
+    "ror": 5
+   }
+  }
+ ],
+ "totalFeatures": 1,
+ "numberMatched": 1,
+ "numberReturned": 1,
+ "crs": null
+}

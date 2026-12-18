@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Flood has no clean live tile source for the app to overlay (see `MapLayerCatalog`), so this reads
-/// straight from `Report.Risks.floodDepthM`, matching how the rest of Stoep turns API numbers into sentences.
+/// The map shows the Rijkswaterstaat flood-depth tiles (`MapLayerCatalog.rasterTiles`); this card reads the depth at
+/// the address from `Report.Risks.floodDepthM`, matching how the rest of Stoep turns API numbers into sentences.
 struct FloodLayerCard: View {
     let report: Report?
 
@@ -49,7 +49,7 @@ struct FloodLayerCard: View {
                     .foregroundStyle(.stoepInkSecondary)
             }
 
-            Text("From the Klimaateffectatlas flood scenarios.")
+            Text("Rijkswaterstaat flood maps (ROR), 1-in-1,000-years scenario. Depth is the middle of a map class.")
                 .font(.stoep(.source))
                 .foregroundStyle(.stoepInkSecondary)
         }

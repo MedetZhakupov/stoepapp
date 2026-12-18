@@ -361,12 +361,12 @@
         }
       }
     },
-    "Average noise from traffic, trains and planes over 24 hours (Lden). Above 55 dB counts as noisy." : {
+    "Average road traffic noise over 24 hours (Lden). Above 55 dB counts as noisy." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gemiddeld geluid van verkeer, treinen en vliegtuigen over 24 uur (Lden). Boven 55 dB geldt als lawaaiig."
+            "value" : "Gemiddeld geluid van wegverkeer over 24 uur (Lden). Boven 55 dB geldt als lawaaiig."
           }
         }
       }
@@ -791,12 +791,12 @@
         }
       }
     },
-    "Expected water depth in a rare, major flood (Klimaateffectatlas)." : {
+    "Expected water depth in a rare, major flood (Rijkswaterstaat flood maps)." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwachte waterdiepte bij een zeldzame, grote overstroming (Klimaateffectatlas)."
+            "value" : "Verwachte waterdiepte bij een zeldzame, grote overstroming (overstromingskaarten van Rijkswaterstaat)."
           }
         }
       }
@@ -871,16 +871,6 @@
         }
       }
     },
-    "Flood, heat and foundation risk" : {
-      "localizations" : {
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Overstroming, hitte en funderingsrisico"
-          }
-        }
-      }
-    },
     "Foundation and subsidence" : {
       "localizations" : {
         "nl" : {
@@ -901,12 +891,12 @@
         }
       }
     },
-    "From the Klimaateffectatlas flood scenarios." : {
+    "Rijkswaterstaat flood maps (ROR), 1-in-1,000-years scenario. Depth is the middle of a map class." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uit de overstromingsscenario’s van de Klimaateffectatlas."
+            "value" : "Overstromingskaarten van Rijkswaterstaat (ROR), scenario eens in de 1.000 jaar. De diepte is het midden van een kaartklasse."
           }
         }
       }
@@ -1421,12 +1411,12 @@
         }
       }
     },
-    "Noise and air quality" : {
+    "Road traffic noise" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geluid en luchtkwaliteit"
+            "value" : "Geluid van wegverkeer"
           }
         }
       }

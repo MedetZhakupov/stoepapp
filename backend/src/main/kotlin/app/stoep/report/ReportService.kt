@@ -4,9 +4,13 @@ import app.stoep.cache.ReportCache
 import app.stoep.sources.BagClient
 import app.stoep.sources.CbsNeighbourhoods
 import app.stoep.sources.EpOnline
+import app.stoep.sources.LiveabilityLookup
 import app.stoep.sources.Locatieserver
 import app.stoep.sources.MapboxNearby
+import app.stoep.sources.PostgisLiveability
 import app.stoep.sources.RceMonuments
+import app.stoep.sources.RivmNoise
+import app.stoep.sources.RorFlood
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -30,6 +34,10 @@ class ReportService(
     private val cbs: CbsNeighbourhoods,
     private val epOnline: EpOnline,
     private val mapbox: MapboxNearby,
+    private val flood: RorFlood,
+    private val noise: RivmNoise,
+    /** `null` without PostgreSQL: the liveability section is then not offered. */
+    private val liveability: LiveabilityLookup?,
     private val cache: ReportCache,
     private val clock: Clock = Clock.systemUTC(),
 ) {
@@ -71,6 +79,11 @@ class ReportService(
             }
             val figures = async { doc.buurtcode?.let { section("neighbourhood", CbsNeighbourhoods.SOURCE) { cbs.figures(it) } } }
             val label = async { section("energy", EpOnline.SOURCE) { epOnline.label(bagId) } }
+            val floodDepth = async { section("flood", RorFlood.SOURCE) { flood.depthAt(address.lat, address.lon) } }
+            val noiseDb = async { section("noise", RivmNoise.SOURCE) { noise.lden(address.lat, address.lon) } }
+            val score = async {
+                liveability?.let { section("liveability", PostgisLiveability.SOURCE) { it.at(address.lat, address.lon) } }
+            }
             val places = async {
                 if (mapbox.isEnabled) section("nearby", MapboxNearby.SOURCE) { mapbox.places(address.lat, address.lon) } else null
             }
@@ -100,6 +113,21 @@ class ReportService(
                 sources += SourceRef("energy", EpOnline.SOURCE, today)
                 Energy(it.label, it.registeredOn)
             }
+            val liveabilityScore = score.await()?.also {
+                sources += SourceRef("liveability", PostgisLiveability.SOURCE, it.asOf)
+            }
+            // Flood and noise are one section. It is there when either lookup worked (an address outside every flood
+            // cell has no depth); it is unavailable only when both failed. A half-failed section is not cached.
+            val depth = floodDepth.await()
+            val noiseLevel = noiseDb.await()
+            val risksFailed = listOf("flood", "noise").filter { unavailable.containsKey(it) }
+            val risks = if (risksFailed.size < 2) {
+                sources += SourceRef("risks", RISKS_SOURCE)
+                Risks(floodDepthM = depth, noiseDb = noiseLevel)
+            } else {
+                sources += SourceRef("risks", RISKS_SOURCE, status = UNAVAILABLE)
+                null
+            }
             val nearby = places.await()?.also {
                 sources += SourceRef("nearby", MapboxNearby.SOURCE, today)
                 // A kind that failed is shown as unavailable; retry on the next request rather than caching it.
@@ -117,14 +145,16 @@ class ReportService(
                 free = FreePart(
                     building = building,
                     energy = energy,
+                    liveability = liveabilityScore?.let { Liveability(it.score, it.cityAvg) },
                     nearby = nearby?.places,
                     nearbySearched = nearby?.searched,
                     expat = expat,
-                    // Value, liveability and the works/schools/safety sections have no source yet.
+                    // Value and the works/schools/safety sections have no source yet. Risk teasers wait for heat and
+                    // foundation: the levels (low/medium/high) are decided in the app, and two of four risks have no data.
                     teasers = Teasers(),
                 ),
                 // Phase 1 (spec v2 §10.1): always included; the app gates what it shows.
-                pass = PassPart(neighbourhood = neighbourhood),
+                pass = PassPart(neighbourhood = neighbourhood, risks = risks),
                 sources = sources.sortedBy { SECTION_ORDER.indexOf(it.section) },
             )
         }
@@ -143,8 +173,9 @@ class ReportService(
         /** A BAG verblijfsobject (or ligplaats/standplaats) ID: 16 digits. */
         val BAG_ID = Regex("\\d{16}")
         private val SECTION_ORDER = listOf(
-            "building", "energy", "value", "neighbourhood", "risks", "works", "schools", "safety", "nearby", "expat",
+            "building", "energy", "value", "neighbourhood", "liveability", "risks", "works", "schools", "safety", "nearby", "expat",
         )
         private const val UNAVAILABLE = "unavailable"
+        private val RISKS_SOURCE = "${RorFlood.SOURCE}; ${RivmNoise.SOURCE}"
     }
 }

@@ -67,4 +67,27 @@ struct ReportContractTests {
         #expect(report.value?.estimateLow == nil)
         #expect(report.building?.buildYear == 1755)
     }
+
+    /// What the backend returns for Keizersgracht 130C: liveability and risks, with heat and foundation absent.
+    @Test func decodesTheBackendRisksAndLiveabilitySource() throws {
+        let body = #"""
+        {
+          "id": "rpt_2", "generatedAt": "2026-12-18T11:00:00Z",
+          "address": { "bagId": "0363010001025354", "street": "Keizersgracht", "number": "130", "city": "Amsterdam", "lat": 52.3767, "lon": 4.8866 },
+          "free": { "liveability": { "score": 4.62, "cityAvg": 4.18 }, "teasers": {} },
+          "pass": { "risks": { "floodDepthM": 3.5, "noiseDb": 49 } },
+          "sources": [
+            { "section": "liveability", "name": "Leefbaarometer 3.0 (BZK)", "asOf": "2020-01-01" },
+            { "section": "risks", "name": "Rijkswaterstaat ROR overstromingsgevaarkaarten; RIVM Atlas Leefomgeving" }
+          ]
+        }
+        """#
+        let report = try JSONDecoder.stoep.decode(Report.self, from: Data(body.utf8))
+        #expect(report.risks?.floodDepthM == 3.5)
+        #expect(report.risks?.noiseDb == 49)
+        #expect(report.risks?.heatStress == nil)
+        #expect(report.risks?.foundationRisk == nil)
+        #expect(report.source(for: .liveability)?.name == "Leefbaarometer 3.0 (BZK)")
+        #expect(report.source(for: .risks)?.isUnavailable == false)
+    }
 }

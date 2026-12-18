@@ -8,6 +8,7 @@ import io.ktor.client.request.HttpResponseData
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
+import java.util.Locale
 import java.util.concurrent.CopyOnWriteArrayList
 
 /** Loads a recorded response from `src/test/resources/fixtures`. */
@@ -21,6 +22,9 @@ class Fixtures(
     private val rceFixture: String = "rce-points-keizersgracht-130.json",
     /** Fixture suffix for the Mapbox lookups, e.g. `keizersgracht-130`. */
     private val mapboxPlace: String = "keizersgracht-130",
+    /** Overrides for the flood and noise lookups, which otherwise answer from the point asked about. */
+    private val floodFixture: String? = null,
+    private val noiseFixture: String? = null,
     /** Hosts that answer 503, to simulate an outage. */
     private val failingHosts: Set<String> = emptySet(),
 ) {
@@ -78,6 +82,15 @@ class Fixtures(
             }
             "service.pdok.nl" -> rceFixture.takeIf { path.startsWith("/rce/") }
             "public.ep-online.nl" -> "ep-online-${path.substringAfterLast('/')}.json"
+            "ldo-geoserver.lizard.net" -> floodFixture ?: run {
+                val point = Regex("POINT\\(([-\\d.]+) ([-\\d.]+)\\)").find(params["cql_filter"].orEmpty())
+                point?.let { "ror3-%.4f-%.4f.json".format(Locale.ROOT, it.groupValues[1].toDouble(), it.groupValues[2].toDouble()) }
+            }
+            "data.rivm.nl" -> noiseFixture ?: run {
+                val bbox = params["bbox"].orEmpty().split(',').mapNotNull { it.toDoubleOrNull() }
+                // bbox is minLat,minLon,maxLat,maxLon around the point.
+                if (bbox.size == 4) "rivm-noise-%.4f-%.4f.json".format(Locale.ROOT, (bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2) else null
+            }
             "api.mapbox.com" -> when {
                 path.contains("/tilequery/") -> "mapbox-tilequery-transit-$mapboxPlace.json"
                 path.contains("/search/searchbox/v1/category/") -> "mapbox-searchbox-${path.substringAfterLast('/')}-$mapboxPlace.json"

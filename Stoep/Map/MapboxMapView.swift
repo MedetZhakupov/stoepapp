@@ -61,10 +61,30 @@ struct MapboxMapView: View {
                         noiseSource
                         RasterLayer(id: "lyr-\(sourceId)", source: sourceId)
                             .rasterOpacity(0.7)
-                    } else if let tileset = MapLayerCatalog.tilesets[layer] {
-                        RasterSource(id: "src-\(layer.rawValue)").url(tileset)
-                        RasterLayer(id: "lyr-\(layer.rawValue)", source: "src-\(layer.rawValue)")
-                            .rasterOpacity(0.6)
+                    } else if let tiles = MapLayerCatalog.rasterTiles[layer] {
+                        let sourceId = "src-\(layer.rawValue)"
+                        let rasterSource: RasterSource = {
+                            var source = RasterSource(id: sourceId).tiles(tiles)
+                            source.tileSize = 256
+                            return source
+                        }()
+                        rasterSource
+                        RasterLayer(id: "lyr-\(layer.rawValue)", source: sourceId)
+                            .rasterOpacity(0.7)
+                    } else if let tileset = MapLayerCatalog.vectorTilesets[layer] {
+                        // Leefbaarometer buurt scores, red (3.5) to green (5), the same scale as `Color.liveability`.
+                        VectorSource(id: "src-\(layer.rawValue)").url(tileset.url)
+                        FillLayer(id: "lyr-\(layer.rawValue)", source: "src-\(layer.rawValue)")
+                            .sourceLayer(tileset.sourceLayer)
+                            .fillColor(Exp(.interpolate) {
+                                Exp(.linear)
+                                Exp(.get) { "score" }
+                                3.5
+                                UIColor.systemRed
+                                5
+                                UIColor.systemGreen
+                            })
+                            .fillOpacity(0.5)
                     }
                 }
 

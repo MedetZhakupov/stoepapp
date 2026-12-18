@@ -208,7 +208,7 @@ struct RisksSection: View {
         } else if let risks = report.risks {
             ReportSectionView(title: "Risks", systemImage: "exclamationmark.shield", source: report.source(for: .risks)) {
                 if let depth = risks.floodDepthM {
-                    FactRow(label: "Flood depth", info: "Expected water depth in a rare, major flood (Klimaateffectatlas).") {
+                    FactRow(label: "Flood depth", info: "Expected water depth in a rare, major flood (Rijkswaterstaat flood maps).") {
                         HStack {
                             Text(Measurement(value: depth, unit: UnitLength.meters), format: .measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(1))))
                             RiskCapsule(level: RiskLevel(floodDepthM: depth))
@@ -226,7 +226,7 @@ struct RisksSection: View {
                     }
                 }
                 if let noise = risks.noiseDb {
-                    FactRow(label: "Noise", info: "Average noise from traffic, trains and planes over 24 hours (Lden). Above 55 dB counts as noisy.") {
+                    FactRow(label: "Noise", info: "Average road traffic noise over 24 hours (Lden). Above 55 dB counts as noisy.") {
                         HStack {
                             Text("\(noise) dB")
                             RiskCapsule(level: RiskLevel(noiseDb: noise))

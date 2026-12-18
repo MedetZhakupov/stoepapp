@@ -13,6 +13,8 @@ data class Config(
     val mapboxServerToken: String = "",
     /** Import job only (tileset publishing); the API server never uses it. */
     val mapboxSecretToken: String = "",
+    /** Mapbox account that owns the published tilesets (the part before the dot in `owner.tileset`). */
+    val mapboxUsername: String = "",
     val databaseUrl: String = "",
 ) {
     companion object {
@@ -25,6 +27,7 @@ data class Config(
                 epOnlineApiKey = value("EP_ONLINE_API_KEY"),
                 mapboxServerToken = value("MAPBOX_SERVER_TOKEN"),
                 mapboxSecretToken = value("MAPBOX_SECRET_TOKEN"),
+                mapboxUsername = value("MAPBOX_USERNAME"),
                 databaseUrl = value("DATABASE_URL"),
             )
         }

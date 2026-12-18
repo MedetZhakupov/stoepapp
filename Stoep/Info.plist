@@ -40,6 +40,8 @@
 	<false/>
 	<key>MBXAccessToken</key>
 	<string>$(MAPBOX_ACCESS_TOKEN)</string>
+	<key>MBXTilesetOwner</key>
+	<string>$(MAPBOX_TILESET_OWNER)</string>
 	<key>StoepAPIBaseURL</key>
 	<string>$(STOEP_API_BASE_URL)</string>
 	<key>UIAppFonts</key>

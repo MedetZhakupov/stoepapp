@@ -2,7 +2,7 @@ package app.stoep.sources
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
-import io.ktor.client.engine.cio.CIO
+import io.ktor.client.engine.java.Java
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.request.HttpRequestBuilder
@@ -23,11 +23,14 @@ import kotlinx.serialization.json.intOrNull
 
 class UpstreamException(val source: String, val status: Int) : RuntimeException("$source responded $status")
 
-/** One HTTP client for all upstream sources. Tests pass a MockEngine. */
-fun upstreamClient(engine: HttpClientEngine = CIO.create()): HttpClient = HttpClient(engine) {
+/**
+ * One HTTP client for all upstream sources. Tests pass a MockEngine. The JDK engine is used because Ktor's own CIO TLS
+ * stack fails the handshake with data.rivm.nl (RIVM Atlas Leefomgeving).
+ */
+fun upstreamClient(engine: HttpClientEngine = Java.create(), requestTimeoutMillis: Long = 10_000): HttpClient = HttpClient(engine) {
     expectSuccess = false
     install(HttpTimeout) {
-        requestTimeoutMillis = 10_000
+        this.requestTimeoutMillis = requestTimeoutMillis
         connectTimeoutMillis = 5_000
     }
     defaultRequest {
