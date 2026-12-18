@@ -68,6 +68,7 @@ class Fixtures(
             "opendata.cbs.nl" -> {
                 val table = path.split('/').dropLast(1).last()
                 when {
+                    table == "85773NED" && path.endsWith("/TypedDataSet") -> "cbs-85773NED-index.json"
                     path.endsWith("/TypedDataSet") -> {
                         val code = Regex("'(BU[0-9A-Z]+)'").find(params["\$filter"].orEmpty())?.groupValues?.get(1)
                         "cbs-$table-$code.json"
