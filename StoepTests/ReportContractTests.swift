@@ -90,4 +90,21 @@ struct ReportContractTests {
         #expect(report.source(for: .liveability)?.name == "Leefbaarometer 3.0 (BZK)")
         #expect(report.source(for: .risks)?.isUnavailable == false)
     }
+
+    @Test func reportWithoutPassStillKnowsWhichSectionsAreLocked() throws {
+        // What the backend sends without a verified X-Stoep-Pass: no `pass` key, `sources` untouched.
+        let withheld = json
+            .replacingOccurrences(of: #""sources": ["#, with: #""sources": [{ "section": "neighbourhood", "name": "CBS", "asOf": "2026-10-15" },"#)
+        var object = try #require(JSONSerialization.jsonObject(with: Data(withheld.utf8)) as? [String: Any])
+        object["pass"] = nil
+        let report = try JSONDecoder.stoep.decode(Report.self, from: JSONSerialization.data(withJSONObject: object))
+        #expect(report.pass == nil)
+        #expect(report.lockedSections == [.neighbourhood])
+        #expect(report.free.building?.buildYear == 1755)
+    }
+
+    @Test func reportWithPassLocksWhatThePassHolds() throws {
+        let report = try JSONDecoder.stoep.decode(Report.self, from: Data(json.utf8))
+        #expect(report.lockedSections == [.neighbourhood])
+    }
 }

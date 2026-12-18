@@ -16,6 +16,10 @@ data class Config(
     /** Mapbox account that owns the published tilesets (the part before the dot in `owner.tileset`). */
     val mapboxUsername: String = "",
     val databaseUrl: String = "",
+    /** The app's bundle ID; a signed transaction for any other app is ignored. */
+    val bundleId: String = "com.medetzhakupov.stoep",
+    /** App Store environments whose purchases unlock the pass (`Production`, `Sandbox`; TestFlight is Sandbox). */
+    val passEnvironments: Set<String> = setOf("Production", "Sandbox"),
 ) {
     companion object {
         fun load(env: Map<String, String> = System.getenv(), dotEnv: File = File(".env")): Config {
@@ -29,6 +33,9 @@ data class Config(
                 mapboxSecretToken = value("MAPBOX_SECRET_TOKEN"),
                 mapboxUsername = value("MAPBOX_USERNAME"),
                 databaseUrl = value("DATABASE_URL"),
+                bundleId = value("STOEP_BUNDLE_ID").ifEmpty { "com.medetzhakupov.stoep" },
+                passEnvironments = value("STOEP_PASS_ENVIRONMENTS").split(',').map { it.trim() }.filter { it.isNotEmpty() }
+                    .toSet().ifEmpty { setOf("Production", "Sandbox") },
             )
         }
 

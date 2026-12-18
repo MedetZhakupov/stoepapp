@@ -31,6 +31,7 @@ dependencies {
     implementation("ch.qos.logback:logback-classic:1.5.32")
 
     testImplementation(kotlin("test"))
+    testImplementation("org.bouncycastle:bcpkix-jdk18on:1.80")
     testImplementation("io.ktor:ktor-server-test-host:$ktorVersion")
     testImplementation("io.ktor:ktor-client-mock:$ktorVersion")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")

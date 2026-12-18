@@ -28,7 +28,7 @@ nonisolated struct SampleStoepAPI: StoepAPI {
         matches(partial)
     }
 
-    func report(bagId: String, sourceURL: URL?) async throws -> Report {
+    func report(bagId: String, sourceURL: URL?, passProof: String?) async throws -> Report {
         try await Task.sleep(for: .milliseconds(700))
         guard var report = reports.first(where: { $0.address.bagId == bagId }) else { throw StoepAPIError.notFound }
         report.sourceUrl = sourceURL ?? report.sourceUrl

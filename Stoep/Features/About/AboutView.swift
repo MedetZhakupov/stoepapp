@@ -99,8 +99,12 @@ struct AboutView: View {
 }
 
 enum Legal {
-    static let termsURL = URL(string: "https://stoep.app/terms")!
-    static let privacyURL = URL(string: "https://stoep.app/privacy")!
+    /// Served from `docs/legal` by GitHub Pages (Settings → Pages → `main` / `docs`). Move to a custom domain later by changing `base`.
+    private static let base = "https://medetzhakupov.github.io/stoepapp/legal/"
+    private static let isDutch = Locale.current.language.languageCode?.identifier == "nl"
+
+    static let termsURL = URL(string: base + (isDutch ? "terms-nl.html" : "terms.html"))!
+    static let privacyURL = URL(string: base + (isDutch ? "privacy-nl.html" : "privacy.html"))!
 }
 
 struct DataSource: Identifiable {

@@ -23,6 +23,8 @@ nonisolated enum PassProduct: String, CaseIterable, Sendable {
 nonisolated struct PassPurchase: Equatable, Sendable {
     var product: PassProduct
     var purchaseDate: Date
+    /// The signed transaction (JWS) the backend verifies against Apple's root certificate. `nil` in tests.
+    var signedTransaction: String? = nil
 }
 
 /// Owns the Stoep Pass: products, purchases and the expiry the app computes from them.
@@ -34,6 +36,8 @@ final class PassStore {
 
     private(set) var products: [Product] = []
     private(set) var passExpiry: Date?
+    /// Value for the `X-Stoep-Pass` header: the signed transactions behind the current pass, or `nil` without one.
+    private(set) var passProof: String?
     private(set) var productsFailed = false
 
     var isActive: Bool { passExpiry.map { $0 > .now } ?? false }
@@ -77,9 +81,10 @@ final class PassStore {
             guard case .verified(let transaction) = result,
                   transaction.revocationDate == nil,
                   let product = PassProduct(rawValue: transaction.productID) else { continue }
-            purchases.append(PassPurchase(product: product, purchaseDate: transaction.purchaseDate))
+            purchases.append(PassPurchase(product: product, purchaseDate: transaction.purchaseDate, signedTransaction: result.jwsRepresentation))
         }
         passExpiry = Self.expiry(of: purchases)
+        passProof = isActive ? Self.proof(of: purchases) : nil
     }
 
     func purchase(_ product: Product) async throws -> PurchaseOutcome {
@@ -114,6 +119,25 @@ final class PassStore {
             let start = max(expiry ?? purchase.purchaseDate, purchase.purchaseDate)
             return calendar.date(byAdding: .day, value: purchase.product.days, to: start)
         }
+    }
+}
+
+extension PassStore {
+    /// The header the backend gets: at most `limit` newest signed transactions from the run of back-to-back passes that
+    /// ends in the current expiry, comma separated. Earlier passes that ended before a gap don't affect expiry, so
+    /// they're left out; a run longer than `limit` loses its oldest passes, which can only shorten the expiry the
+    /// backend computes. Each transaction is about 4.5 KB, hence the cap.
+    nonisolated static func proof(of purchases: [PassPurchase], limit: Int = 3, calendar: Calendar = .gregorianUTC) -> String? {
+        var run: [PassPurchase] = []
+        var expiry: Date?
+        for purchase in purchases.sorted(by: { $0.purchaseDate < $1.purchaseDate }) {
+            if let expiry, purchase.purchaseDate >= expiry { run = [] }
+            let start = max(expiry ?? purchase.purchaseDate, purchase.purchaseDate)
+            expiry = calendar.date(byAdding: .day, value: purchase.product.days, to: start)
+            run.append(purchase)
+        }
+        let signed = run.suffix(limit).compactMap(\.signedTransaction)
+        return signed.isEmpty ? nil : signed.joined(separator: ",")
     }
 }
 

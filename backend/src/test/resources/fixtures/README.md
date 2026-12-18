@@ -11,6 +11,8 @@ Recorded on 2026-10-25 from the live, keyless services (no live calls run in tes
   (recorded 2026-10-27).
 - `mapbox-searchbox-{category}-*`: Mapbox Search Box category search for `train_station`, `supermarket` and `park`
   (recorded 2026-10-27). Access tokens are not stored in the files.
+- `cbs-85773NED-*`: CBS OData v3 price index of existing owner-occupied homes (2020=100), months from 2022-01, and
+  `TableInfos` (recorded 2026-12-18).
 
 - `ror3-{lon}-{lat}.json`: Rijkswaterstaat ROR3 WFS `t1000_maximale_waterdiepte` point query (Keizersgracht 130C, dry; a
   Gorinchem polder point, class 5). `rivm-noise-{lat}-{lon}.json`: RIVM WMS GetFeatureInfo on

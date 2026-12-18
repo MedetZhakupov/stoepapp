@@ -182,7 +182,7 @@ extension Report {
         var woz: [WOZPoint]
         var estimateLow: Int?
         var estimateHigh: Int?
-        /// `woz_indexed` or `cbs_m2` (fallback when WOZ data can't be used).
+        /// `cbs_buurt_woz_indexed`: the buurt's average WOZ value moved to today with the CBS price index. Indicative only.
         var method: String?
     }
 

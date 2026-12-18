@@ -29,6 +29,10 @@ class CbsNeighbourhoods(
         val familiesPct: Double?,
         val ownerOccupiedPct: Double?,
         val avgIncomeEur: Int?,
+        /** Average WOZ value of the buurt's homes, in euros: the newest table that has one. */
+        val avgWozEur: Int?,
+        /** Year of the WOZ value date (1 January) behind [avgWozEur]. */
+        val avgWozValueYear: Int?,
         val asOf: LocalDate?,
     )
 
@@ -48,12 +52,18 @@ class CbsNeighbourhoods(
             val withChildren = row["HuishoudensMetKinderen"]?.double
             if (total != null && withChildren != null && total > 0) round1(withChildren / total * 100) else null
         }
+        // CBS values the buurt average at 1 January of the year before the table's year; in thousands of euros.
+        val woz = rows.firstNotNullOfOrNull { (table, row) ->
+            row["GemiddeldeWOZWaardeVanWoningen"]?.double?.let { it to TABLE_YEARS[table] }
+        }
         Figures(
             households = first("HuishoudensTotaal")?.roundToInt(),
             familiesPct = familiesPct,
             ownerOccupiedPct = first("Koopwoningen"),
             // CBS reports income in thousands of euros.
             avgIncomeEur = first("GemiddeldInkomenPerInkomensontvanger")?.let { (it * 1000).roundToInt() },
+            avgWozEur = woz?.let { (thousands, _) -> (thousands * 1000).roundToInt() },
+            avgWozValueYear = woz?.second?.let { it - 1 },
             asOf = modified(rows.first().first),
         )
     }
@@ -79,6 +89,8 @@ class CbsNeighbourhoods(
 
     companion object {
         const val SOURCE = "CBS Kerncijfers wijken en buurten"
+        /** Table year per table, so a figure can be dated. */
+        private val TABLE_YEARS = mapOf("86165NED" to 2025, "85984NED" to 2024, "85618NED" to 2023)
         private val COLUMN_SUFFIX = Regex("_\\d+$")
         private val BUURT_CODE = Regex("BU[0-9A-Z]{8}")
 

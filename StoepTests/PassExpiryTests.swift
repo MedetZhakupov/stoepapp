@@ -43,4 +43,33 @@ struct PassExpiryTests {
         // 1 Jan +90 = 1 Apr; +90 = 30 Jun; +180 = 27 Dec.
         #expect(PassStore.expiry(of: purchases) == day("2026-12-27"))
     }
+
+    // MARK: - X-Stoep-Pass header
+
+    private func signed(_ product: PassProduct, on date: String) -> PassPurchase {
+        PassPurchase(product: product, purchaseDate: day(date), signedTransaction: "jws-\(date)")
+    }
+
+    @Test func proofHoldsTheTransactionsOfTheCurrentRunOldestFirst() {
+        let purchases = [signed(.threeMonths, on: "2026-04-01"), signed(.threeMonths, on: "2026-01-01")]
+        #expect(PassStore.proof(of: purchases) == "jws-2026-01-01,jws-2026-04-01")
+    }
+
+    @Test func proofLeavesOutPassesBeforeAGap() {
+        let purchases = [signed(.threeMonths, on: "2026-01-01"), signed(.sixMonths, on: "2026-09-01")]
+        #expect(PassStore.proof(of: purchases) == "jws-2026-09-01")
+    }
+
+    @Test func proofKeepsTheNewestWhenTheRunIsLong() {
+        let purchases = [
+            signed(.threeMonths, on: "2026-01-01"), signed(.threeMonths, on: "2026-04-01"),
+            signed(.threeMonths, on: "2026-06-30"), signed(.threeMonths, on: "2026-09-28"),
+        ]
+        #expect(PassStore.proof(of: purchases, limit: 3) == "jws-2026-04-01,jws-2026-06-30,jws-2026-09-28")
+    }
+
+    @Test func proofIsNilWithoutSignedTransactions() {
+        #expect(PassStore.proof(of: []) == nil)
+        #expect(PassStore.proof(of: [buy(.threeMonths, on: "2026-01-01")]) == nil)
+    }
 }

@@ -81,8 +81,71 @@ CC BY 4.0) and confirm the licence of that layer in writing.
   while curl worked, so the noise lookup failed in the running server. All sources were re-checked live afterwards.
 
 **Not verified:** the Swift changes were not compiled or run (no Xcode in this session; Revyl is not available), and
-the Mapbox publish was not run. Backend tests (52, no network) pass; the PostGIS import and lookup tests run when
+the Mapbox publish was not run. Backend tests (71, no network) pass; the PostGIS import and lookup tests run when
 `TEST_DATABASE_URL` is set and were run against PostgreSQL 14 with PostGIS 3.2 here.
+
+## Backend · hosting and pass gating phase 2 (2026-12-18)
+
+- **Hosting: Render**, as a Docker web service plus managed PostgreSQL with PostGIS, in Frankfurt (`backend/render.yaml`,
+  `backend/Dockerfile`). Chosen because it runs a container and offers PostGIS as a managed database without
+  operating Postgres ourselves, and a Blueprint keeps the config in git. Alternatives that fit the same image: Fly.io
+  (cheaper, but Postgres is self-managed), Railway. Nothing is Render-specific except `render.yaml`. This was not
+  deployed from the build session (no Render account access); the owner runs the Blueprint.
+- **`pass` is withheld, not hidden** (SPEC v2 §11, phase 2). The backend returns `pass: null` (key omitted) unless
+  `X-Stoep-Pass` carries a verified pass. The report cache keeps the full report and strips `pass` per request, with
+  `Vary: X-Stoep-Pass` and `Cache-Control: private`, so one user's response is never another's.
+- **Verification is offline**: the JWS carries its Apple certificate chain, which must end in the bundled Apple Root CA -
+  G3 (fingerprint checked). No Apple key or App Store Server API credential is needed. Trade-off: refunds are not seen
+  and a leaked JWS can be replayed; the App Store Server API (In-App Purchase key) would close both. Left for later.
+- **Header holds the run of passes, not just one**, because stacked passes need every purchase to compute expiry.
+  Signed transactions are about 4.5 KB, so the app sends the newest 3 of the current run, the server takes up to 4
+  and Netty's header limit was raised to 32 KB. More than 3 stacked passes under-count the oldest, which shortens the
+  expiry the server sees but never lengthens it.
+- **Sandbox purchases count** by default (`STOEP_PASS_ENVIRONMENTS=Production,Sandbox`), because TestFlight and App
+  Review buy in Sandbox. Drop it to `Production` once that no longer matters.
+- **App:** the app sends `PassStore.passProof` and refetches the open report when it changes (a purchase, restore or
+  expiry), since the backend sends a different report with and without it. Locks no longer depend on the `pass`
+  part, which is now absent: `Report.lockedSections` reads the pass part if present, otherwise `sources`.
+  Only sections the backend builds appear in `sources`, so locks for value and risks show up when those exist.
+- **Tests:** `PassVerifierTest` and the pass cases in `ApiTest` use a fake Apple chain generated in the tests
+  (`FakeApple`), because only Apple can sign real transactions. Real Apple signatures are untested until a TestFlight
+  build is run against the deployment.
+
+## Report · value section (2026-12-18)
+
+**What was confirmed (2026-12-18)**
+
+- **WOZ-waardeloket forbids automated retrieval.** The site's own text (bundled in its `main.js`, shown in its
+  disclaimer and terms dialogs) says: "Het massaal of geautomatiseerd onttrekken van gegevens aan het
+  WOZ-Waardeloket en/of het verstrekken aan derden is niet toegestaan", and that it is meant for citizens looking up
+  individual homes, with a cap on lookups per period. Our backend would fetch and pass values on to users, so it is
+  **not scraped**. The official WOZ API Bevragen (Kadaster) is limited to bodies with a legal task (OIN and
+  PKIOverheid certificate), which Stoep is not. Per-home WOZ values are therefore not available to us;
+  `free.valueLatest` and `pass.value.woz` stay empty, and a person looking up one home on the waardeloket is the
+  only route. Reopen if the Kadaster offers a licence to commercial parties.
+- **CBS has no price per m².** Searched the CBS catalogue (titles and summaries for koopwoning, WOZ, oppervlakte,
+  verkoopprijzen, Woningvoorraad): no table with price per m² or average floor area per buurt. The Kadaster's
+  price-per-m² figures are dashboards without a licence-clean open API. So the planned `cbs_m2` method is not built.
+- **What is open (CBS, keyless OData, CC BY 4.0):** average WOZ value per buurt (Kerncijfers wijken en buurten,
+  `GemiddeldeWOZWaardeVanWoningen`, x 1 000 euro, value date 1 January of the year before the table year, none for
+  buurten under 20 homes or under 85 % known); CBS price index of existing homes, national, monthly
+  (85773NED, 2020 = 100).
+
+**What was built**
+
+- `pass.value` = indicative range: buurt average WOZ (newest table that has one; the same rows the neighbourhood
+  section reads) x price index at the latest month / index at January of its value date, minus and plus 10 %,
+  rounded to 5 000 euro. `method` is `cbs_buurt_woz_indexed`; `woz` is empty. Example, Keizersgracht 130C: 871 000
+  (1 Jan 2024) x 156.7 / 130.5 gives 940 000 to 1 150 000.
+- **It describes a typical home in the buurt, not this home.** It does not use the home's size or type, and the
+  10 % is a convention, not a measured error. The app labels it "Indicative, not a valuation" (already in place).
+  Its source entry reads `CBS Kerncijfers wijken en buurten {year}; CBS Prijsindex bestaande koopwoningen`, dated
+  with the price-index table's last-modified date.
+- No range when the buurt has no average WOZ or CBS has no index for that January (section `null`, no `sources`
+  entry). If CBS fails, `value` is `null` with `status: unavailable`, and the report is not cached.
+- **Noticed, not changed:** the app's "Estimate" tooltip says "The latest WOZ value indexed with the CBS house price
+  index", which is not what this range is. The wording needs updating on the iOS side.
+- Tests use recorded fixtures (`cbs-85773NED-*`), no network.
 
 ## Layer focus · endless layer carousel (2026-10-28)
 
@@ -325,4 +388,4 @@ and iOS (`Stoep/Models/Report.swift`), following §11. Types for the new section
 | EP-Online | API v5, `Authorization` header = key. 401 without key. Fields `Energieklasse`, `Registratiedatum`. |
 | Mapbox | Tilequery on `mapbox.mapbox-streets-v8` (`transit_stop_label`, `poi_label`) for nearby places; server token. |
 
-Still to confirm in later steps: WOZ terms, Officiële Bekendmakingen, DSO, DUO, Inspectie, police/CBS crime, CBS price index, brand colours.
+Still to confirm in later steps: Officiële Bekendmakingen, DSO, DUO, Inspectie, police/CBS crime, brand colours.
