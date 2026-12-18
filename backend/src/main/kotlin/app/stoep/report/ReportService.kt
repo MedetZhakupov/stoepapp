@@ -3,6 +3,7 @@ package app.stoep.report
 import app.stoep.cache.ReportCache
 import app.stoep.sources.BagClient
 import app.stoep.sources.CbsNeighbourhoods
+import app.stoep.sources.CbsPriceIndex
 import app.stoep.sources.EpOnline
 import app.stoep.sources.Locatieserver
 import app.stoep.sources.MapboxNearby
@@ -28,6 +29,7 @@ class ReportService(
     private val bag: BagClient,
     private val monuments: RceMonuments,
     private val cbs: CbsNeighbourhoods,
+    private val priceIndex: CbsPriceIndex,
     private val epOnline: EpOnline,
     private val mapbox: MapboxNearby,
     private val cache: ReportCache,
@@ -52,13 +54,14 @@ class ReportService(
         val unavailable = ConcurrentHashMap<String, String>()
 
         /** Runs one section's lookup; on failure the section is `null` and listed as unavailable. */
-        suspend fun <T> section(name: String, source: String, block: suspend () -> T): T? = try {
+        suspend fun <T> section(name: String, source: String, alsoFor: String? = null, block: suspend () -> T): T? = try {
             block()
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             failed.set(true)
             unavailable.putIfAbsent(name, source)
+            alsoFor?.let { unavailable.putIfAbsent(it, source) }
             log.warn("Section {} ({}) failed for {}: {}", name, source, bagId, e.message)
             null
         }
@@ -69,7 +72,17 @@ class ReportService(
             val monument = async {
                 facts.await()?.let { section("monument", RceMonuments.SOURCE) { monuments.isMonument(it.footprint) } }
             }
-            val figures = async { doc.buurtcode?.let { section("neighbourhood", CbsNeighbourhoods.SOURCE) { cbs.figures(it) } } }
+            // The value section reads the same buurt row, so a failure here makes both sections unavailable.
+            val figures = async {
+                doc.buurtcode?.let { section("neighbourhood", CbsNeighbourhoods.SOURCE, alsoFor = "value") { cbs.figures(it) } }
+            }
+            val index = async {
+                figures.await()?.let { f ->
+                    f.avgWozEur?.let { _ ->
+                        f.avgWozValueYear?.let { year -> section("value", CbsPriceIndex.SOURCE) { priceIndex.change(year) } }
+                    }
+                }
+            }
             val label = async { section("energy", EpOnline.SOURCE) { epOnline.label(bagId) } }
             val places = async {
                 if (mapbox.isEnabled) section("nearby", MapboxNearby.SOURCE) { mapbox.places(address.lat, address.lon) } else null
@@ -96,6 +109,13 @@ class ReportService(
                     avgIncomeEur = it.avgIncomeEur,
                 )
             }
+            val value = figures.await()?.let { f ->
+                val change = index.await()
+                if (f.avgWozEur == null || change == null) return@let null
+                val (low, high) = ValueEstimate.range(f.avgWozEur, change.factor)
+                sources += SourceRef("value", "${CbsNeighbourhoods.SOURCE} ${f.avgWozValueYear}; ${CbsPriceIndex.SOURCE}", change.asOf)
+                Value(estimateLow = low, estimateHigh = high, method = ValueEstimate.METHOD)
+            }
             val energy = label.await()?.let {
                 sources += SourceRef("energy", EpOnline.SOURCE, today)
                 Energy(it.label, it.registeredOn)
@@ -120,11 +140,12 @@ class ReportService(
                     nearby = nearby?.places,
                     nearbySearched = nearby?.searched,
                     expat = expat,
-                    // Value, liveability and the works/schools/safety sections have no source yet.
+                    // No per-home WOZ source is allowed, so `valueLatest` stays empty.
+                    // Liveability and the works/schools/safety sections have no source yet.
                     teasers = Teasers(),
                 ),
                 // Phase 1 (spec v2 §10.1): always included; the app gates what it shows.
-                pass = PassPart(neighbourhood = neighbourhood),
+                pass = PassPart(value = value, neighbourhood = neighbourhood),
                 sources = sources.sortedBy { SECTION_ORDER.indexOf(it.section) },
             )
         }

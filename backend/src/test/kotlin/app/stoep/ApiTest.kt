@@ -121,10 +121,10 @@ class ApiTest {
             assertNull(report.free.nearby)
             assertTrue(fixtures.requests.none { it.url.host == "public.ep-online.nl" || it.url.host == "api.mapbox.com" })
 
-            assertEquals(listOf("building", "neighbourhood", "expat"), report.sources.map { it.section })
+            assertEquals(listOf("building", "value", "neighbourhood", "expat"), report.sources.map { it.section })
             assertEquals("Kadaster BAG", report.sources[0].name)
-            assertEquals("CBS Kerncijfers wijken en buurten", report.sources[1].name)
-            assertEquals(LocalDate.parse("2026-10-15"), report.sources[1].asOf)
+            assertEquals("CBS Kerncijfers wijken en buurten", report.sources[2].name)
+            assertEquals(LocalDate.parse("2026-10-15"), report.sources[2].asOf)
         }
     }
 
@@ -209,7 +209,7 @@ class ApiTest {
                 report.free.nearbySearched.orEmpty().map { it.type to it.radiusM },
             )
             assertTrue(report.free.nearbySearched.orEmpty().all { it.status == null })
-            assertEquals(listOf("building", "energy", "neighbourhood", "nearby", "expat"), report.sources.map { it.section })
+            assertEquals(listOf("building", "energy", "value", "neighbourhood", "nearby", "expat"), report.sources.map { it.section })
         }
     }
 
@@ -260,6 +260,31 @@ class ApiTest {
             assertEquals("unavailable", source.status)
             assertEquals("CBS Kerncijfers wijken en buurten", source.name)
             assertNull(cache.get(bagId))
+        }
+    }
+
+    @Test
+    fun valueIsAnIndicativeRangeFromCbsOnly() = api {
+        val report = client.get("/v1/report/$bagId").report()
+        val value = assertNotNull(report.pass?.value)
+        // Buurt average WOZ 871 000 (value date 1 Jan 2024) x price index 156.7 / 130.5, then -10% / +10%.
+        assertEquals(940_000, value.estimateLow)
+        assertEquals(1_150_000, value.estimateHigh)
+        assertEquals("cbs_buurt_woz_indexed", value.method)
+        assertEquals(emptyList(), value.woz, "No per-home WOZ values: the waardeloket forbids automated retrieval")
+        assertNull(report.free.valueLatest)
+        val source = report.sources.single { it.section == "value" }
+        assertEquals("CBS Kerncijfers wijken en buurten 2024; CBS Prijsindex bestaande koopwoningen", source.name)
+        assertEquals(LocalDate.parse("2026-11-23"), source.asOf)
+        assertNull(source.status)
+    }
+
+    @Test
+    fun valueIsUnavailableWhenCbsFails() {
+        api(Fixtures(failingHosts = setOf("opendata.cbs.nl"))) {
+            val report = client.get("/v1/report/$bagId").report()
+            assertNull(report.pass?.value)
+            assertEquals("unavailable", report.sources.single { it.section == "value" }.status)
         }
     }
 

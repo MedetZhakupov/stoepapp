@@ -108,7 +108,7 @@ data class Value(
     val woz: List<WozPoint> = emptyList(),
     val estimateLow: Int? = null,
     val estimateHigh: Int? = null,
-    /** `woz_indexed` or `cbs_m2`. */
+    /** `cbs_buurt_woz_indexed` (see `ValueEstimate`); `woz_indexed` and `cbs_m2` are reserved for sources not used yet. */
     val method: String? = null,
 )
 

@@ -9,6 +9,7 @@ import app.stoep.report.ReportService
 import app.stoep.resolve.AddressResolver
 import app.stoep.sources.BagClient
 import app.stoep.sources.CbsNeighbourhoods
+import app.stoep.sources.CbsPriceIndex
 import app.stoep.sources.EpOnline
 import app.stoep.sources.Locatieserver
 import app.stoep.sources.MapboxNearby
@@ -107,6 +108,7 @@ class Dependencies(val resolver: AddressResolver, val reports: ReportService, va
                     bag = BagClient(http),
                     monuments = RceMonuments(http),
                     cbs = CbsNeighbourhoods(http),
+                    priceIndex = CbsPriceIndex(http),
                     epOnline = EpOnline(http, config.epOnlineApiKey),
                     mapbox = MapboxNearby(http, config.mapboxServerToken),
                     cache = cache,
