@@ -36,5 +36,6 @@ open Stoep.xcodeproj
 ## Open items
 
 - Data-layer tilesets (`MapLayerCatalog`) are empty until the import job publishes them.
-- Pass prices in `Stoep.storekit` and the Terms/Privacy URLs are placeholders; the products still need creating in App Store Connect.
-- App icon is not designed yet.
+- Pass prices in `Stoep.storekit` are placeholders; the products still need creating in App Store Connect. See [docs/app-store-checklist.md](docs/app-store-checklist.md).
+- Terms and Privacy pages are in `docs/legal` (EN/NL) and need a legal review and GitHub Pages enabled before launch.
+- App icon: Delft-tile draft in `Assets.xcassets` (generator in `docs/icon`); review before launch.
