@@ -3,6 +3,42 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Report · value section (2026-12-18)
+
+**What was confirmed (2026-12-18)**
+
+- **WOZ-waardeloket forbids automated retrieval.** The site's own text (bundled in its `main.js`, shown in its
+  disclaimer and terms dialogs) says: "Het massaal of geautomatiseerd onttrekken van gegevens aan het
+  WOZ-Waardeloket en/of het verstrekken aan derden is niet toegestaan", and that it is meant for citizens looking up
+  individual homes, with a cap on lookups per period. Our backend would fetch and pass values on to users, so it is
+  **not scraped**. The official WOZ API Bevragen (Kadaster) is limited to bodies with a legal task (OIN and
+  PKIOverheid certificate), which Stoep is not. Per-home WOZ values are therefore not available to us;
+  `free.valueLatest` and `pass.value.woz` stay empty, and a person looking up one home on the waardeloket is the
+  only route. Reopen if the Kadaster offers a licence to commercial parties.
+- **CBS has no price per m².** Searched the CBS catalogue (titles and summaries for koopwoning, WOZ, oppervlakte,
+  verkoopprijzen, Woningvoorraad): no table with price per m² or average floor area per buurt. The Kadaster's
+  price-per-m² figures are dashboards without a licence-clean open API. So the planned `cbs_m2` method is not built.
+- **What is open (CBS, keyless OData, CC BY 4.0):** average WOZ value per buurt (Kerncijfers wijken en buurten,
+  `GemiddeldeWOZWaardeVanWoningen`, x 1 000 euro, value date 1 January of the year before the table year, none for
+  buurten under 20 homes or under 85 % known); CBS price index of existing homes, national, monthly
+  (85773NED, 2020 = 100).
+
+**What was built**
+
+- `pass.value` = indicative range: buurt average WOZ (newest table that has one; the same rows the neighbourhood
+  section reads) x price index at the latest month / index at January of its value date, minus and plus 10 %,
+  rounded to 5 000 euro. `method` is `cbs_buurt_woz_indexed`; `woz` is empty. Example, Keizersgracht 130C: 871 000
+  (1 Jan 2024) x 156.7 / 130.5 gives 940 000 to 1 150 000.
+- **It describes a typical home in the buurt, not this home.** It does not use the home's size or type, and the
+  10 % is a convention, not a measured error. The app labels it "Indicative, not a valuation" (already in place).
+  Its source entry reads `CBS Kerncijfers wijken en buurten {year}; CBS Prijsindex bestaande koopwoningen`, dated
+  with the price-index table's last-modified date.
+- No range when the buurt has no average WOZ or CBS has no index for that January (section `null`, no `sources`
+  entry). If CBS fails, `value` is `null` with `status: unavailable`, and the report is not cached.
+- **Noticed, not changed:** the app's "Estimate" tooltip says "The latest WOZ value indexed with the CBS house price
+  index", which is not what this range is. The wording needs updating on the iOS side.
+- Tests use recorded fixtures (`cbs-85773NED-*`), no network.
+
 ## Layer focus · endless layer carousel (2026-10-28)
 
 - The carousel keeps the selected layer centred, but the row used to be rebuilt around it, so on each change the
@@ -244,5 +280,5 @@ and iOS (`Stoep/Models/Report.swift`), following §11. Types for the new section
 | EP-Online | API v5, `Authorization` header = key. 401 without key. Fields `Energieklasse`, `Registratiedatum`. |
 | Mapbox | Tilequery on `mapbox.mapbox-streets-v8` (`transit_stop_label`, `poi_label`) for nearby places; server token. |
 
-Still to confirm in later steps: WOZ terms, Leefbaarometer, Klimaateffectatlas licence (flood depth is
-Esri-licensed), Officiële Bekendmakingen, DSO, DUO, Inspectie, police/CBS crime, CBS price index, brand colours.
+Still to confirm in later steps: Leefbaarometer, Klimaateffectatlas licence (flood depth is
+Esri-licensed), Officiële Bekendmakingen, DSO, DUO, Inspectie, police/CBS crime, brand colours.

@@ -34,6 +34,7 @@ Unknown or malformed BAG IDs return 404. An upstream outage during resolve/sugge
 | free.building (year, area, use, units) | PDOK BAG OGC API v2 (`verblijfsobject`, `pand`) | none |
 | free.building.monument | RCE rijksmonument points (PDOK WFS `ps-ch`), point inside the pand footprint | none |
 | pass.neighbourhood | CBS Kerncijfers wijken en buurten 2025/2024/2023 (OData), newest non-empty value per field | none |
+| pass.value (indicative range) | CBS Kerncijfers buurt average WOZ value x CBS price index of existing homes (85773NED, OData); not per home, see `docs/decisions.md` | none |
 | free.expat.vveLikely | BAG: more than one unit in the pand | none |
 | free.energy | EP-Online API v5 | `EP_ONLINE_API_KEY` |
 | free.nearby | Per kind: Mapbox Tilequery `transit_stop_label` (metro, tram, bus within 1 km); Mapbox Search Box category search (train station 3 km, supermarket 1 km, park 1.5 km). `free.nearbySearched` lists every kind and radius, so "none within" can be shown | `MAPBOX_SERVER_TOKEN` |
@@ -45,7 +46,7 @@ A section whose key is empty is `null` without calling its API. A section whose 
 `sources` entry with `"status": "unavailable"`, and the report is not cached, so the next request tries again.
 `sources` lists name and `asOf` for each section present. See `docs/decisions.md`.
 
-Not built yet: `value` (WOZ has no official API; fallback is CBS price per m²), `risks` (flood depth is Esri-licensed;
+Not built yet: per-home WOZ (`free.valueLatest`, `value.woz`: the waardeloket forbids automated retrieval), `risks` (flood depth is Esri-licensed;
 heat, foundation and noise need the PostGIS layer import), `liveability` (Leefbaarometer bulk load), `expat.erfpacht`
 (Amsterdam data API). `BAG_API_KEY` is read but unused: the keyless OGC API covers the building facts.
 
