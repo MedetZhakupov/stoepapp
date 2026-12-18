@@ -265,7 +265,7 @@ class ApiTest {
 
     @Test
     fun valueIsAnIndicativeRangeFromCbsOnly() = api {
-        val report = client.get("/v1/report/$bagId").report()
+        val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
         val value = assertNotNull(report.pass?.value)
         // Buurt average WOZ 871 000 (value date 1 Jan 2024) x price index 156.7 / 130.5, then -10% / +10%.
         assertEquals(940_000, value.estimateLow)
@@ -282,7 +282,7 @@ class ApiTest {
     @Test
     fun valueIsUnavailableWhenCbsFails() {
         api(Fixtures(failingHosts = setOf("opendata.cbs.nl"))) {
-            val report = client.get("/v1/report/$bagId").report()
+            val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
             assertNull(report.pass?.value)
             assertEquals("unavailable", report.sources.single { it.section == "value" }.status)
         }
