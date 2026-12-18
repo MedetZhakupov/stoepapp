@@ -75,6 +75,8 @@ final class ExploreModel {
     var passSheetSource: PassSheetSource?
 
     private let api: any StoepAPI
+    /// The `X-Stoep-Pass` value for report requests (`PassStore.passProof`); `nil` without a pass.
+    var passProof: () -> String? = { nil }
     private var sourceURL: URL?
     private var lastAction: (() -> Void)?
     /// Search text at the moment a suggestion was picked, to ignore the submit iOS sends right after.
@@ -336,13 +338,26 @@ final class ExploreModel {
         }
         run(retry: { [weak self] in self?.loadReport(bagId: bagId, candidate: candidate) }) { [self] in
             sheet = .loading(candidate)
-            let report = try await api.report(bagId: bagId, sourceURL: sourceURL)
+            let report = try await api.report(bagId: bagId, sourceURL: sourceURL, passProof: passProof())
             sheet = .loaded(report)
             if map.camera != .building(report.address.coordinate) {
                 map.move(to: .building(report.address.coordinate))
             }
             map.highlightedBuilding = report.address.coordinate
             Analytics.track(.reportCreated, ["source": sourceURL == nil ? "search" : "link"])
+        }
+    }
+
+    /// Fetches the open report again after the pass changed: the backend leaves `pass` out of a report requested
+    /// without one, so a pass bought (or restored) while it is open has to be sent along. Keeps what's on screen
+    /// if the request fails.
+    func reloadReportForPassChange() {
+        guard case .loaded(let current) = sheet else { return }
+        let bagId = current.address.bagId
+        Task {
+            guard let report = try? await api.report(bagId: bagId, sourceURL: sourceURL, passProof: passProof()),
+                  case .loaded(let open) = sheet, open.address.bagId == bagId else { return }
+            sheet = .loaded(report)
         }
     }
 

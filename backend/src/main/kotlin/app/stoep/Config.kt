@@ -14,6 +14,10 @@ data class Config(
     /** Import job only (tileset publishing); the API server never uses it. */
     val mapboxSecretToken: String = "",
     val databaseUrl: String = "",
+    /** The app's bundle ID; a signed transaction for any other app is ignored. */
+    val bundleId: String = "com.medetzhakupov.stoep",
+    /** App Store environments whose purchases unlock the pass (`Production`, `Sandbox`; TestFlight is Sandbox). */
+    val passEnvironments: Set<String> = setOf("Production", "Sandbox"),
 ) {
     companion object {
         fun load(env: Map<String, String> = System.getenv(), dotEnv: File = File(".env")): Config {
@@ -26,6 +30,9 @@ data class Config(
                 mapboxServerToken = value("MAPBOX_SERVER_TOKEN"),
                 mapboxSecretToken = value("MAPBOX_SECRET_TOKEN"),
                 databaseUrl = value("DATABASE_URL"),
+                bundleId = value("STOEP_BUNDLE_ID").ifEmpty { "com.medetzhakupov.stoep" },
+                passEnvironments = value("STOEP_PASS_ENVIRONMENTS").split(',').map { it.trim() }.filter { it.isNotEmpty() }
+                    .toSet().ifEmpty { setOf("Production", "Sandbox") },
             )
         }
 

@@ -1,0 +1,35 @@
+# Render Blueprint: the Stoep API (Docker) and its PostgreSQL + PostGIS database, both in Frankfurt.
+# Create it in the Render dashboard: New > Blueprint > pick this repo (Blueprint path: backend/render.yaml).
+# Secrets are marked `sync: false`: Render asks for them on first apply and keeps them out of git.
+services:
+  - type: web
+    name: stoep-api
+    runtime: docker
+    region: frankfurt
+    plan: starter
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: stoep-db
+          property: connectionString
+      - key: STOEP_BUNDLE_ID
+        value: com.medetzhakupov.stoep
+      - key: STOEP_PASS_ENVIRONMENTS
+        value: Production,Sandbox
+      - key: EP_ONLINE_API_KEY
+        sync: false
+      - key: MAPBOX_SERVER_TOKEN
+        sync: false
+
+databases:
+  - name: stoep-db
+    region: frankfurt
+    plan: basic-256mb
+    databaseName: stoep
+    user: stoep
+    ipAllowList: []   # internal connections only
+    # Render offers PostGIS; the backend runs CREATE EXTENSION IF NOT EXISTS postgis at startup.

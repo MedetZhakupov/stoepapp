@@ -19,6 +19,8 @@ struct RootView: View {
             }
         }
         .task { await model.pass.start() }
+        // The report the backend sent depends on the pass proof it got, so fetch it again when that changes.
+        .onChange(of: model.pass.passProof) { model.explore.reloadReportForPassChange() }
         .onChange(of: scenePhase) {
             // Expiry is computed on the device, so check again whenever the app comes back.
             if scenePhase == .active { Task { await model.pass.refresh() } }

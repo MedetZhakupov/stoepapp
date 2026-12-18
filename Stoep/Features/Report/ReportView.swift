@@ -17,8 +17,8 @@ struct ReportView: View {
 
     /// What this user may see: without a pass, the `pass` part is left out and its sections show locked.
     private var shown: Report { passActive ? report : report.freeOnly }
-    /// Pass data that exists but is locked. Only used to decide where to show a lock, never displayed.
-    private var locked: Report.Pass? { passActive ? nil : report.pass }
+    /// Sections whose data is locked. Only used to decide where to show a lock; no pass data is ever displayed.
+    private var locked: Set<ReportSection> { passActive ? [] : report.lockedSections }
 
     var body: some View {
         let report = shown
@@ -34,7 +34,7 @@ struct ReportView: View {
                     }
                     if !isLarge {
                         // Pass status near the top at medium, so the locked rows show without scrolling.
-                        PassSummary(hasLockedContent: locked != nil)
+                        PassSummary(hasLockedContent: !locked.isEmpty)
                     }
                     // Flood and noise are free map layers (§6.2), so their tiles read the full report.
                     OnTheMapSection(report: self.report, openLayer: openLayer)

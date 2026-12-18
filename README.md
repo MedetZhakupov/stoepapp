@@ -14,7 +14,7 @@ open Stoep.xcodeproj
 - **Xcode 26+, iOS 26+.** The `.xcodeproj` is generated from `project.yml` and git-ignored; rerun `xcodegen generate` after adding files.
 - **Backend secrets:** `cp backend/.env.example backend/.env` and fill in `BAG_API_KEY`, `EP_ONLINE_API_KEY`, `MAPBOX_SERVER_TOKEN` and `MAPBOX_SECRET_TOKEN`. These never go in `Config/*.xcconfig`, which is copied into the app bundle.
 - **Mapbox:** without a `pk.` token in `Config/Secrets.xcconfig` the app falls back to MapKit (`StoepMap` picks the provider).
-- **Backend:** `STOEP_API_BASE_URL` empty (default) serves the bundled `SampleReports.json` (a "sample data" badge shows in Explore). Set it in `Secrets.xcconfig` to use the Ktor API, e.g. `STOEP_API_BASE_URL = http:/$()/localhost:8080` with `backend/` running (see [backend/README.md](backend/README.md)).
+- **Backend:** `STOEP_API_BASE_URL` empty (default) serves the bundled `SampleReports.json` (a "sample data" badge shows in Explore). Set it in `Secrets.xcconfig` to use the Ktor API, e.g. `STOEP_API_BASE_URL = http:/$()/localhost:8080` with `backend/` running (see [backend/README.md](backend/README.md)). Release builds: `STOEP_API_BASE_URL[config=Release] = …` for the deployed API, see *Deploy* there.
 - **Stoep Pass:** two one-off, non-renewing products (`nl.stoep.pass.3m`, `nl.stoep.pass.6m`); the app computes expiry and stacks passes (`PassStore`). The Stoep scheme runs with `Stoep.storekit` for local purchases; a plain simulator launch has no products.
 
 ## Layout

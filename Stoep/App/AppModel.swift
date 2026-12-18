@@ -16,6 +16,7 @@ final class AppModel {
     init(api: any StoepAPI = APIEnvironment.makeClient()) {
         self.api = api
         explore = ExploreModel(api: api)
+        explore.passProof = { [pass] in pass.passProof }
     }
 
     func handle(_ url: URL) {

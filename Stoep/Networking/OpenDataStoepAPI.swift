@@ -21,7 +21,7 @@ nonisolated struct OpenDataStoepAPI: StoepAPI {
         try await pdok.suggest(partial).compactMap(\.candidate)
     }
 
-    func report(bagId: String, sourceURL: URL?) async throws -> Report {
+    func report(bagId: String, sourceURL: URL?, passProof: String?) async throws -> Report {
         if var sample = samples.first(where: { $0.address.bagId == bagId }) {
             sample.sourceUrl = sourceURL ?? sample.sourceUrl
             return sample

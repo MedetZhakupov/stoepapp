@@ -5,7 +5,8 @@ protocol StoepAPI: Sendable {
     func resolve(listingURL: URL) async throws -> [AddressCandidate]
     func resolve(query: String) async throws -> [AddressCandidate]
     func suggest(_ partial: String) async throws -> [AddressCandidate]
-    func report(bagId: String, sourceURL: URL?) async throws -> Report
+    /// `passProof` is `PassStore.passProof`; the backend leaves `pass` out of the report without a verified one.
+    func report(bagId: String, sourceURL: URL?, passProof: String?) async throws -> Report
 }
 
 nonisolated enum StoepAPIError: Error, Equatable {
