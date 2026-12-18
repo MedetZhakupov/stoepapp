@@ -5,6 +5,7 @@ import app.stoep.report.CandidatesResponse
 import app.stoep.report.Report
 import app.stoep.sources.upstreamClient
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpStatusCode
@@ -22,6 +23,8 @@ import kotlin.test.assertTrue
 
 class ApiTest {
     private val bagId = "0363010001025354"
+    private val apple = FakeApple()
+    private val passHeader get() = apple.transaction()
 
     private fun api(
         fixtures: Fixtures = Fixtures(),
@@ -29,12 +32,14 @@ class ApiTest {
         cache: InMemoryReportCache = InMemoryReportCache(),
         block: suspend ApplicationTestBuilder.() -> Unit,
     ) = testApplication {
-        application { stoep(Dependencies.create(upstreamClient(fixtures.engine), config, cache)) }
+        application { stoep(Dependencies.create(upstreamClient(fixtures.engine), config, cache, apple.verifier())) }
         block()
         assertEquals(emptyList(), fixtures.unmatched, "Requests without a fixture")
     }
 
     private suspend fun HttpResponse.candidates() = apiJson.decodeFromString<CandidatesResponse>(bodyAsText()).candidates
+    /** The wire format: a report without a pass leaves `pass` out (decoding it would fill in the default). */
+    private suspend fun HttpResponse.hasPass() = apiJson.parseToJsonElement(bodyAsText()).jsonObject.containsKey("pass")
     private suspend fun HttpResponse.report() = apiJson.decodeFromString<Report>(bodyAsText())
 
     @Test
@@ -82,7 +87,7 @@ class ApiTest {
     fun reportFromKeylessSources() {
         val fixtures = Fixtures()
         api(fixtures) {
-            val response = client.get("/v1/report/$bagId?sourceUrl=${"https://www.example.nl/x/".encodeURLParameter()}")
+            val response = client.get("/v1/report/$bagId?sourceUrl=${"https://www.example.nl/x/".encodeURLParameter()}") { header(PASS_HEADER, passHeader) }
             assertEquals(HttpStatusCode.OK, response.status)
             val report = response.report()
 
@@ -125,7 +130,7 @@ class ApiTest {
 
     @Test
     fun reportJsonUsesCodesAndDateFormatsTheAppDecodes() = api {
-        val body = client.get("/v1/report/$bagId").bodyAsText()
+        val body = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.bodyAsText()
         val json = apiJson.parseToJsonElement(body).jsonObject
         assertTrue(json["id"].toString().startsWith("\"rpt_"))
         assertTrue(Regex("\"\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z\"").matches(json["generatedAt"].toString()))
@@ -136,10 +141,47 @@ class ApiTest {
     }
 
     @Test
+    fun reportWithoutAVerifiedPassHasNoPassPart() = api {
+        for (headerValue in listOf(null, "garbage", apple.forged().transaction(), apple.transaction(purchasedAt = FakeApple.NOW.minusSeconds(86_400L * 100)))) {
+            val response = client.get("/v1/report/$bagId") { headerValue?.let { header(PASS_HEADER, it) } }
+            assertEquals(HttpStatusCode.OK, response.status)
+            val body = response.bodyAsText()
+            assertFalse(apiJson.parseToJsonElement(body).jsonObject.containsKey("pass"), "pass is left out: $body")
+            assertFalse(body.contains("Leliegracht e.o.\",\"households"), "no neighbourhood figures")
+            assertNotNull(response.report().free.building)
+            assertEquals("X-Stoep-Pass", response.headers["Vary"])
+            assertEquals("private", response.headers["Cache-Control"])
+        }
+    }
+
+    @Test
+    fun cachedReportDoesNotLeakPassDataBetweenRequests() {
+        val cache = InMemoryReportCache()
+        api(cache = cache) {
+            // Pass holder first: the full report is cached.
+            assertNotNull(client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report().pass?.neighbourhood)
+            assertNotNull(cache.get(bagId)?.pass)
+            // Then someone without a pass, served from that cache.
+            assertFalse(client.get("/v1/report/$bagId").hasPass())
+            assertFalse(client.get("/v1/report/$bagId") { header(PASS_HEADER, "nope") }.hasPass())
+            // And the holder again.
+            assertNotNull(client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report().pass?.neighbourhood)
+        }
+    }
+
+    @Test
+    fun cacheFilledByAFreeRequestStillServesPassHolders() {
+        api {
+            assertFalse(client.get("/v1/report/$bagId").hasPass())
+            assertNotNull(client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report().pass?.neighbourhood)
+        }
+    }
+
+    @Test
     fun reportWithKeysAddsEnergyAndNearby() {
         val fixtures = Fixtures()
         api(fixtures, Config(epOnlineApiKey = "test-ep-key", mapboxServerToken = "pk.test")) {
-            val report = client.get("/v1/report/$bagId").report()
+            val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
 
             val energy = assertNotNull(report.free.energy)
             assertEquals("C", energy.label)
@@ -194,7 +236,7 @@ class ApiTest {
     fun failedSectionIsLeftOutAndNotCached() {
         val cache = InMemoryReportCache()
         api(Fixtures(failingHosts = setOf("service.pdok.nl")), cache = cache) {
-            val report = client.get("/v1/report/$bagId").report()
+            val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
             assertNull(report.free.building?.monument)
             assertEquals(1755, report.free.building?.buildYear)
             assertTrue(report.sources.none { it.status != null }, "Only the monument field is missing")
@@ -211,7 +253,7 @@ class ApiTest {
     fun failedSourceIsMarkedUnavailable() {
         val cache = InMemoryReportCache()
         api(Fixtures(failingHosts = setOf("opendata.cbs.nl")), cache = cache) {
-            val report = client.get("/v1/report/$bagId").report()
+            val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
             assertNull(report.pass?.neighbourhood)
             assertNotNull(report.free.building)
             val source = report.sources.single { it.section == "neighbourhood" }
@@ -226,7 +268,7 @@ class ApiTest {
         val fixtures = Fixtures(mapboxPlace = "missing")
         val cache = InMemoryReportCache()
         api(fixtures, Config(mapboxServerToken = "pk.test"), cache) {
-            val report = client.get("/v1/report/$bagId").report()
+            val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
             // No fixtures at all: every lookup 404s, which means "nothing found", not a failure.
             assertEquals(emptyList(), report.free.nearby)
             assertEquals(6, report.free.nearbySearched?.size)
@@ -234,7 +276,7 @@ class ApiTest {
         }
         val outage = Fixtures(failingHosts = setOf("api.mapbox.com"))
         api(outage, Config(mapboxServerToken = "pk.test"), InMemoryReportCache()) {
-            val report = client.get("/v1/report/$bagId").report()
+            val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
             assertNull(report.free.nearby)
             assertEquals("unavailable", report.sources.single { it.section == "nearby" }.status)
         }

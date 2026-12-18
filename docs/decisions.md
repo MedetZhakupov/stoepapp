@@ -3,6 +3,33 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Backend · hosting and pass gating phase 2 (2026-12-18)
+
+- **Hosting: Render**, as a Docker web service plus managed PostgreSQL with PostGIS, in Frankfurt (`backend/render.yaml`,
+  `backend/Dockerfile`). Chosen because it runs a container and offers PostGIS as a managed database without
+  operating Postgres ourselves, and a Blueprint keeps the config in git. Alternatives that fit the same image: Fly.io
+  (cheaper, but Postgres is self-managed), Railway. Nothing is Render-specific except `render.yaml`. This was not
+  deployed from the build session (no Render account access); the owner runs the Blueprint.
+- **`pass` is withheld, not hidden** (SPEC v2 §11, phase 2). The backend returns `pass: null` (key omitted) unless
+  `X-Stoep-Pass` carries a verified pass. The report cache keeps the full report and strips `pass` per request, with
+  `Vary: X-Stoep-Pass` and `Cache-Control: private`, so one user's response is never another's.
+- **Verification is offline**: the JWS carries its Apple certificate chain, which must end in the bundled Apple Root CA -
+  G3 (fingerprint checked). No Apple key or App Store Server API credential is needed. Trade-off: refunds are not seen
+  and a leaked JWS can be replayed; the App Store Server API (In-App Purchase key) would close both. Left for later.
+- **Header holds the run of passes, not just one**, because stacked passes need every purchase to compute expiry.
+  Signed transactions are about 4.5 KB, so the app sends the newest 3 of the current run, the server takes up to 4
+  and Netty's header limit was raised to 32 KB. More than 3 stacked passes under-count the oldest, which shortens the
+  expiry the server sees but never lengthens it.
+- **Sandbox purchases count** by default (`STOEP_PASS_ENVIRONMENTS=Production,Sandbox`), because TestFlight and App
+  Review buy in Sandbox. Drop it to `Production` once that no longer matters.
+- **App:** the app sends `PassStore.passProof` and refetches the open report when it changes (a purchase, restore or
+  expiry), since the backend sends a different report with and without it. Locks no longer depend on the `pass`
+  part, which is now absent: `Report.lockedSections` reads the pass part if present, otherwise `sources`.
+  Only sections the backend builds appear in `sources`, so locks for value and risks show up when those exist.
+- **Tests:** `PassVerifierTest` and the pass cases in `ApiTest` use a fake Apple chain generated in the tests
+  (`FakeApple`), because only Apple can sign real transactions. Real Apple signatures are untested until a TestFlight
+  build is run against the deployment.
+
 ## Layer focus · endless layer carousel (2026-10-28)
 
 - The carousel keeps the selected layer centred, but the row used to be rebuilt around it, so on each change the

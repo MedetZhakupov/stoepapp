@@ -82,10 +82,10 @@ struct EnergySection: View {
 
 struct ValueSection: View {
     let report: Report
-    var locked: Report.Pass?
+    var locked: Set<ReportSection> = []
 
     var body: some View {
-        if report.value == nil, locked?.value != nil {
+        if report.value == nil, locked.contains(.value) {
             LockedSectionView(section: .value, title: "Value", systemImage: "eurosign.circle", teaser: Self.teaser)
         } else if let value = report.value {
             ReportSectionView(title: "Value", systemImage: "eurosign.circle", source: report.source(for: .value)) {
@@ -106,7 +106,7 @@ struct ValueSection: View {
                 if value.woz.count > 1 {
                     WOZChart(points: value.woz)
                 }
-                if locked?.value != nil {
+                if locked.contains(.value) {
                     LockedRows(section: .value, teaser: Self.teaser)
                 }
             }
@@ -145,7 +145,7 @@ struct WOZChart: View {
 
 struct NeighbourhoodSection: View {
     let report: Report
-    var locked: Report.Pass?
+    var locked: Set<ReportSection> = []
     var openLayer: ((MapDataLayer) -> Void)?
 
     var body: some View {
@@ -190,7 +190,7 @@ struct NeighbourhoodSection: View {
                         row
                     }
                 }
-                if locked?.neighbourhood != nil {
+                if locked.contains(.neighbourhood) {
                     LockedRows(section: .neighbourhood, teaser: Text("Households, families, owner-occupied homes and income"))
                 }
             }
@@ -200,10 +200,10 @@ struct NeighbourhoodSection: View {
 
 struct RisksSection: View {
     let report: Report
-    var locked: Report.Pass?
+    var locked: Set<ReportSection> = []
 
     var body: some View {
-        if report.risks == nil, locked?.risks != nil || report.free.teasers?.risksMediumOrHigh != nil {
+        if report.risks == nil, locked.contains(.risks) || report.free.teasers?.risksMediumOrHigh != nil {
             LockedSectionView(section: .risks, title: "Risks", systemImage: "exclamationmark.shield", teaser: teaser)
         } else if let risks = report.risks {
             ReportSectionView(title: "Risks", systemImage: "exclamationmark.shield", source: report.source(for: .risks)) {

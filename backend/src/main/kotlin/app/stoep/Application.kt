@@ -3,6 +3,7 @@ package app.stoep
 import app.stoep.cache.InMemoryReportCache
 import app.stoep.cache.PostgresReportCache
 import app.stoep.cache.ReportCache
+import app.stoep.pass.PassVerifier
 import app.stoep.report.CandidatesResponse
 import app.stoep.report.ReportService
 import app.stoep.resolve.AddressResolver
@@ -15,10 +16,13 @@ import app.stoep.sources.RceMonuments
 import app.stoep.sources.UpstreamException
 import app.stoep.sources.upstreamClient
 import io.ktor.client.HttpClient
+import io.netty.handler.codec.http.HttpServerCodec
+import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
+import io.ktor.server.engine.connector
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 import io.ktor.server.plugins.calllogging.CallLogging
@@ -40,6 +44,9 @@ val apiJson = Json {
     ignoreUnknownKeys = true
 }
 
+/** Carries the StoreKit 2 signed transaction(s) that prove a Stoep Pass. */
+const val PASS_HEADER = "X-Stoep-Pass"
+
 @Serializable
 private data class ErrorResponse(val error: String)
 
@@ -53,7 +60,17 @@ fun main() {
         if (config.epOnlineApiKey.isBlank()) "off (EP_ONLINE_API_KEY empty)" else "on",
         if (config.mapboxServerToken.isBlank()) "off (MAPBOX_SERVER_TOKEN empty)" else "on",
     )
-    embeddedServer(Netty, port = config.port, host = "0.0.0.0") {
+    embeddedServer(
+        Netty,
+        configure = {
+            connector {
+                port = config.port
+                host = "0.0.0.0"
+            }
+            // X-Stoep-Pass carries signed transactions (about 4.5 KB each); Netty's default 8 KB header limit is too small.
+            httpServerCodec = { HttpServerCodec(4096, 32 * 1024, 8192) }
+        },
+    ) {
         stoep(Dependencies.create(http, config, cache))
     }.start(wait = true)
 }
@@ -73,11 +90,17 @@ private fun reportCache(config: Config): ReportCache {
     }
 }
 
-class Dependencies(val resolver: AddressResolver, val reports: ReportService) {
+class Dependencies(val resolver: AddressResolver, val reports: ReportService, val passes: PassVerifier) {
     companion object {
-        fun create(http: HttpClient, config: Config, cache: ReportCache): Dependencies {
+        fun create(
+            http: HttpClient,
+            config: Config,
+            cache: ReportCache,
+            passVerifier: PassVerifier? = null,
+        ): Dependencies {
             val locatieserver = Locatieserver(http)
             return Dependencies(
+                passes = passVerifier ?: PassVerifier(setOf(PassVerifier.appleRootCa()), config.bundleId, config.passEnvironments),
                 resolver = AddressResolver(locatieserver),
                 reports = ReportService(
                     locatieserver = locatieserver,
@@ -130,7 +153,12 @@ fun Application.stoep(deps: Dependencies) {
             val sourceUrl = call.request.queryParameters["sourceUrl"]?.takeIf { it.startsWith("http") }
             val report = deps.reports.report(bagId, sourceUrl)
                 ?: return@get call.respond(HttpStatusCode.NotFound, ErrorResponse("not_found"))
-            call.respond(report)
+            // The cache holds the full report; `pass` is stripped per request, so nothing is shared between users.
+            // `Vary` and `private` keep any proxy from serving one user's response to another.
+            call.response.headers.append(HttpHeaders.Vary, PASS_HEADER)
+            call.response.headers.append(HttpHeaders.CacheControl, "private")
+            val hasPass = deps.passes.activeExpiry(call.request.headers[PASS_HEADER]) != null
+            call.respond(if (hasPass) report else report.copy(pass = null))
         }
     }
 }

@@ -14,6 +14,8 @@ docker compose up -d --wait       # PostgreSQL 16 + PostGIS (optional: without i
 ```
 
 Needs JDK 17+. Point the app at it with `STOEP_API_BASE_URL = http:/$()/localhost:8080` in `Config/Secrets.xcconfig`.
+Without a Stoep Pass the report has no `pass` part, so to see pass sections locally send a signed transaction
+(see Stoep Pass below) or use the app's StoreKit configuration against a deployed backend.
 
 ## Endpoints
 
@@ -21,7 +23,7 @@ Needs JDK 17+. Point the app at it with `STOEP_API_BASE_URL = http:/$()/localhos
 | --- | --- | --- | --- |
 | GET | `/v1/resolve` | `url` (shared link) or `q` (typed text) | `{ "candidates": [...] }`, up to 5 |
 | GET | `/v1/suggest` | `q` (partial address) | `{ "candidates": [...] }` |
-| GET | `/v1/report/{bagId}` | BAG verblijfsobject ID, optional `sourceUrl` | Report JSON (`Stoep/Models/Report.swift`), cached 7 days |
+| GET | `/v1/report/{bagId}` | BAG verblijfsobject ID, optional `sourceUrl`; optional `X-Stoep-Pass` header | Report JSON (`Stoep/Models/Report.swift`), cached 7 days. `pass` is left out without a verified pass |
 | GET | `/health` | | `{ "status": "ok" }` |
 
 Unknown or malformed BAG IDs return 404. An upstream outage during resolve/suggest returns 502.
@@ -38,8 +40,9 @@ Unknown or malformed BAG IDs return 404. An upstream outage during resolve/sugge
 | free.energy | EP-Online API v5 | `EP_ONLINE_API_KEY` |
 | free.nearby | Per kind: Mapbox Tilequery `transit_stop_label` (metro, tram, bus within 1 km); Mapbox Search Box category search (train station 3 km, supermarket 1 km, park 1.5 km). `free.nearbySearched` lists every kind and radius, so "none within" can be shown | `MAPBOX_SERVER_TOKEN` |
 
-The report is split into `free` and `pass` (SPEC v2 §11). In phase 1 `pass` is always returned and the app gates
-what it shows; phase 2 will return `pass: null` without a verified `X-Stoep-Pass` header.
+The report is split into `free` and `pass` (SPEC v2 §11). Phase 2 is live: `pass` is only returned with a verified
+`X-Stoep-Pass` header (below); otherwise it is left out (`pass: null`). `sources` still lists every section, so the
+app knows where to draw a lock.
 
 A section whose key is empty is `null` without calling its API. A section whose source fails is `null`, gets a
 `sources` entry with `"status": "unavailable"`, and the report is not cached, so the next request tries again.
@@ -49,6 +52,66 @@ Not built yet: `value` (WOZ has no official API; fallback is CBS price per m²),
 heat, foundation and noise need the PostGIS layer import), `liveability` (Leefbaarometer bulk load), `expat.erfpacht`
 (Amsterdam data API). `BAG_API_KEY` is read but unused: the keyless OGC API covers the building facts.
 
+## Stoep Pass (`X-Stoep-Pass`)
+
+The app sends the StoreKit 2 signed transactions (`VerificationResult.jwsRepresentation`) behind its current pass,
+comma separated, oldest first: the run of back-to-back passes that ends in today's expiry, newest 3 at most (each is
+about 4.5 KB; the server accepts up to 4 and a 32 KB header block). The server, in `pass/PassVerifier.kt`:
+
+1. checks the ES256 signature against the `x5c` chain in the JWS header (leaf, intermediate, root), that the chain's
+   root is the bundled **Apple Root CA - G3** (`src/main/resources/apple/AppleRootCA-G3.cer`, a public certificate;
+   SHA-256 `63:34:3A:BF:B8:9A:6A:03:EB:B5:7E:9B:3F:5F:A7:BE:7C:4F:5C:75:6F:30:17:B3:A8:C4:88:C3:65:3E:91:79`),
+   that the leaf and intermediate carry Apple's App Store marker extensions, and that the chain was valid on the
+   transaction's `signedDate`;
+2. accepts only `bundleId` = `STOEP_BUNDLE_ID`, an environment in `STOEP_PASS_ENVIRONMENTS`, no `revocationDate`,
+   and `productId` `nl.stoep.pass.3m` (90 days) or `nl.stoep.pass.6m` (180 days);
+3. folds the purchases in date order like `PassStore.expiry`: `expiry = max(expiry, purchaseDate) + days`.
+
+An unexpired result means a pass. A bad, missing or expired header is not an error, just no pass. The cache holds
+the full report; `pass` is removed per request, and the response carries `Vary: X-Stoep-Pass` and
+`Cache-Control: private`, so nothing is shared between users or by a proxy.
+
+Limits: no Apple key is needed (the JWS carries its own chain), but the server never asks Apple, so a refunded
+transaction keeps unlocking until its copy leaves the app (the app drops revoked ones) and a leaked JWS can be
+replayed by someone else. Closing both needs the App Store Server API (an In-App Purchase key from App Store Connect
+and server notifications); not built. Xcode's local StoreKit transactions are not signed by Apple and never verify,
+so a debug build against the deployed backend shows locked sections.
+
+## Deploy
+
+The API is a container (`Dockerfile`) that needs PostgreSQL with PostGIS. `render.yaml` is a [Render](https://render.com)
+Blueprint for it: a Docker web service and a managed PostgreSQL database with PostGIS, both in Frankfurt (data and users
+are Dutch), health check on `/health`, deploys on every commit to the connected branch. Nothing in it is a secret.
+
+Steps (needs a Render account; nothing here has been deployed yet):
+
+1. Push the repo to GitHub. In Render: **New > Blueprint**, pick the repo, set the Blueprint path to `backend/render.yaml`.
+2. Render asks for the `sync: false` secrets. Fill in `EP_ONLINE_API_KEY` and `MAPBOX_SERVER_TOKEN` (either can stay
+   empty: that section is then off). `DATABASE_URL` is wired to the database automatically.
+3. After the first deploy, `curl https://<service>.onrender.com/health` returns `{"status":"ok"}` and
+   `/v1/suggest?q=keizersgracht 130` returns candidates. The schema (including `CREATE EXTENSION postgis`) is applied at
+   startup.
+4. Release builds: in `Config/Secrets.xcconfig` add
+   `STOEP_API_BASE_URL[config=Release] = https:/$()/<service>.onrender.com` (or your custom domain, no trailing slash),
+   then archive. Leaving it empty keeps the bundled sample data. A custom domain such as `api.stoep.app` is set in
+   Render under Settings > Custom Domains plus a CNAME.
+
+Environment variables (see `.env.example`; never commit values):
+
+| Variable | Secret | Needed |
+| --- | --- | --- |
+| `DATABASE_URL` | yes | Set by the Blueprint. Empty or unreachable: reports are cached in memory per instance |
+| `EP_ONLINE_API_KEY` | yes | Energy labels. Empty = section off |
+| `MAPBOX_SERVER_TOKEN` | yes | Nearby places. Empty = section off |
+| `BAG_API_KEY` | yes | Unused |
+| `MAPBOX_SECRET_TOKEN` | yes | Import job only; do not set on the API service |
+| `STOEP_BUNDLE_ID` | no | Default `com.medetzhakupov.stoep` |
+| `STOEP_PASS_ENVIRONMENTS` | no | Default `Production,Sandbox` |
+| `PORT` | no | Set by the host; default 8080 |
+
+Any container host with PostGIS works the same way (`docker build backend`, set the variables, health check `/health`).
+Build the image locally with `docker build -t stoep-api backend`.
+
 ## Layout
 
 | Path | What |
@@ -57,6 +120,7 @@ heat, foundation and noise need the PostGIS layer import), `liveability` (Leefba
 | `src/main/kotlin/app/stoep/sources` | One client per upstream source |
 | `src/main/kotlin/app/stoep/resolve` | Listing URL parser (port of `Shared/ListingURLParser.swift`) and candidate matching |
 | `src/main/kotlin/app/stoep/report` | Report model and assembly |
+| `src/main/kotlin/app/stoep/pass` | `X-Stoep-Pass` verification (StoreKit 2 JWS, Apple root chain, expiry) |
 | `src/main/kotlin/app/stoep/cache` | `report` table cache (PostgreSQL) with an in-memory fallback |
 | `src/main/resources/db/schema.sql` | Schema, applied at startup |
 | `src/test/resources/fixtures` | Recorded upstream responses (see its README) |

@@ -23,13 +23,13 @@ nonisolated struct StoepAPIClient: StoepAPI {
         try await get("v1/suggest", query: ["q": partial], as: CandidatesResponse.self).candidates
     }
 
-    func report(bagId: String, sourceURL: URL?) async throws -> Report {
+    func report(bagId: String, sourceURL: URL?, passProof: String?) async throws -> Report {
         var query: [String: String] = [:]
         if let sourceURL { query["sourceUrl"] = sourceURL.absoluteString }
-        return try await get("v1/report/\(bagId)", query: query, as: Report.self)
+        return try await get("v1/report/\(bagId)", query: query, as: Report.self, headers: passProof.map { ["X-Stoep-Pass": $0] } ?? [:])
     }
 
-    private func get<T: Decodable>(_ path: String, query: [String: String], as type: T.Type) async throws -> T {
+    private func get<T: Decodable>(_ path: String, query: [String: String], as type: T.Type, headers: [String: String] = [:]) async throws -> T {
         var components = URLComponents(url: baseURL.appending(path: path), resolvingAgainstBaseURL: false)!
         if !query.isEmpty {
             components.queryItems = query.map { URLQueryItem(name: $0.key, value: $0.value) }
@@ -37,6 +37,8 @@ nonisolated struct StoepAPIClient: StoepAPI {
         var request = URLRequest(url: components.url!)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue(Locale.current.language.languageCode?.identifier ?? "en", forHTTPHeaderField: "Accept-Language")
+
+        for (name, value) in headers { request.setValue(value, forHTTPHeaderField: name) }
 
         let started = ContinuousClock.now
         let data: Data

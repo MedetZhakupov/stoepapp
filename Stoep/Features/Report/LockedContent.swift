@@ -12,6 +12,23 @@ extension Report {
         report.pass = nil
         return report
     }
+
+    /// The pass sections that exist for this address, so the app knows where to put a lock.
+    /// With the `pass` part present they are the sections it holds. Without it (the backend withholds it without a
+    /// verified pass) `sources` says which sections have data: it lists them whether or not the pass part is sent.
+    var lockedSections: Set<ReportSection> {
+        let candidates: [ReportSection] = [.value, .neighbourhood, .risks]
+        if let pass {
+            var sections = Set<ReportSection>()
+            if pass.value != nil { sections.insert(.value) }
+            if pass.neighbourhood != nil { sections.insert(.neighbourhood) }
+            if pass.risks != nil { sections.insert(.risks) }
+            return sections
+        }
+        return Set(candidates.filter { section in
+            source(for: section).map { !$0.isUnavailable } ?? false
+        })
+    }
 }
 
 /// Teaser line and a redacted placeholder for pass-only content (spec v2 §4.3). The teaser comes from
