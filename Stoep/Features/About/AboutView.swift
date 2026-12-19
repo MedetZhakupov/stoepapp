@@ -124,7 +124,6 @@ struct DataSource: Identifiable {
         DataSource(name: "Rijkswaterstaat flood maps (ROR)", feeds: "Flood depth", licence: "© Rijkswaterstaat, Public Domain Mark 1.0"),
         DataSource(name: "Atlas Leefomgeving (RIVM)", feeds: "Road traffic noise", licence: "© RIVM, Public Domain Mark 1.0"),
         DataSource(name: "RCE Monumentenregister", feeds: "Monument status", licence: "© Rijksdienst voor het Cultureel Erfgoed, CC0 1.0"),
-        DataSource(name: "Gemeente Amsterdam", feeds: "Erfpacht areas", licence: "© Gemeente Amsterdam, CC BY 4.0"),
         DataSource(name: "Mapbox", feeds: "Base map and places", licence: "© Mapbox, © OpenStreetMap contributors"),
     ]
 }

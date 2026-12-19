@@ -741,16 +741,6 @@
         }
       }
     },
-    "Erfpacht areas" : {
-      "localizations" : {
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erfpachtgebieden"
-          }
-        }
-      }
-    },
     "Estimate" : {
       "localizations" : {
         "nl" : {
