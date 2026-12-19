@@ -1,0 +1,69 @@
+{
+ "response": {
+  "numFound": 98362,
+  "start": 0,
+  "maxScore": 11.206467,
+  "numFoundExact": true,
+  "docs": [
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Leidsebuurt-Zuidoost",
+    "weergavenaam": "Weteringschans 31, 1017RV Amsterdam",
+    "buurtcode": "BU0363AH06",
+    "postcode": "1017RV",
+    "centroide_ll": "POINT(4.88481187 52.36221822)",
+    "adresseerbaarobject_id": "0363010000867204",
+    "huisnummer": 31,
+    "straatnaam": "Weteringschans"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Leidsebuurt-Zuidoost",
+    "weergavenaam": "Weteringschans 3A, 1017RV Amsterdam",
+    "buurtcode": "BU0363AH06",
+    "huisletter": "A",
+    "postcode": "1017RV",
+    "centroide_ll": "POINT(4.88392596 52.36266384)",
+    "adresseerbaarobject_id": "0363010000867153",
+    "huisnummer": 3,
+    "straatnaam": "Weteringschans"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Leidsebuurt-Zuidoost",
+    "weergavenaam": "Weteringschans 3B, 1017RV Amsterdam",
+    "buurtcode": "BU0363AH06",
+    "huisletter": "B",
+    "postcode": "1017RV",
+    "centroide_ll": "POINT(4.88392596 52.36266384)",
+    "adresseerbaarobject_id": "0363010000867154",
+    "huisnummer": 3,
+    "straatnaam": "Weteringschans"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Leidsebuurt-Zuidoost",
+    "weergavenaam": "Weteringschans 3C, 1017RV Amsterdam",
+    "buurtcode": "BU0363AH06",
+    "huisletter": "C",
+    "postcode": "1017RV",
+    "centroide_ll": "POINT(4.88392596 52.36266384)",
+    "adresseerbaarobject_id": "0363010000867155",
+    "huisnummer": 3,
+    "straatnaam": "Weteringschans"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Leidsebuurt-Zuidoost",
+    "weergavenaam": "Weteringschans 3D, 1017RV Amsterdam",
+    "buurtcode": "BU0363AH06",
+    "huisletter": "D",
+    "postcode": "1017RV",
+    "centroide_ll": "POINT(4.88392596 52.36266384)",
+    "adresseerbaarobject_id": "0363010000867156",
+    "huisnummer": 3,
+    "straatnaam": "Weteringschans"
+   }
+  ]
+ }
+}

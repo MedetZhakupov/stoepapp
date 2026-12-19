@@ -1,0 +1,68 @@
+{
+ "response": {
+  "numFound": 66086,
+  "start": 0,
+  "maxScore": 12.2331505,
+  "numFoundExact": true,
+  "docs": [
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Alfa-driehoek",
+    "weergavenaam": "Zekeringstraat 45, 1014BP Amsterdam",
+    "buurtcode": "BU0363BB07",
+    "postcode": "1014BP",
+    "centroide_ll": "POINT(4.84877274 52.39586263)",
+    "adresseerbaarobject_id": "0363010012087772",
+    "huisnummer": 45,
+    "straatnaam": "Zekeringstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Alfa-driehoek",
+    "weergavenaam": "Zekeringstraat 45, 1014BP Amsterdam",
+    "buurtcode": "BU0363BB07",
+    "postcode": "1014BP",
+    "centroide_ll": "POINT(4.84877274 52.39586263)",
+    "adresseerbaarobject_id": "0363010000936684",
+    "huisnummer": 45,
+    "straatnaam": "Zekeringstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Alfa-driehoek",
+    "weergavenaam": "Zekeringstraat 45A, 1014BP Amsterdam",
+    "buurtcode": "BU0363BB07",
+    "huisletter": "A",
+    "postcode": "1014BP",
+    "centroide_ll": "POINT(4.84881649 52.39588979)",
+    "adresseerbaarobject_id": "0363010000936685",
+    "huisnummer": 45,
+    "straatnaam": "Zekeringstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Alfa-driehoek",
+    "weergavenaam": "Zekeringstraat 45B, 1014BP Amsterdam",
+    "buurtcode": "BU0363BB07",
+    "huisletter": "B",
+    "postcode": "1014BP",
+    "centroide_ll": "POINT(4.8488167 52.39587181)",
+    "adresseerbaarobject_id": "0363010000936686",
+    "huisnummer": 45,
+    "straatnaam": "Zekeringstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Alfa-driehoek",
+    "weergavenaam": "Zekeringstraat 45C, 1014BP Amsterdam",
+    "buurtcode": "BU0363BB07",
+    "huisletter": "C",
+    "postcode": "1014BP",
+    "centroide_ll": "POINT(4.84881681 52.39586283)",
+    "adresseerbaarobject_id": "0363010000936687",
+    "huisnummer": 45,
+    "straatnaam": "Zekeringstraat"
+   }
+  ]
+ }
+}

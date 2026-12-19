@@ -1,0 +1,7 @@
+{
+  "odata.metadata":"https://opendata.cbs.nl/ODataApi/OData/86165NED/$metadata#Cbs.OData.WebAPI.TypedDataSet&$select=WijkenEnBuurten,AantalInwoners_5","value":[
+    {
+      "WijkenEnBuurten":"GM0363    ","AantalInwoners_5":934526
+    }
+  ]
+}

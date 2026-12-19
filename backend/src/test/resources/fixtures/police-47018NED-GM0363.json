@@ -1,0 +1,35 @@
+{
+ "odata.metadata": "https://dataderden.cbs.nl/ODataApi/OData/47018NED/$metadata#Cbs.OData.WebAPI.TypedDataSet&$select=SoortMisdrijf,Perioden,GeregistreerdeMisdrijven_1",
+ "value": [
+  {
+   "SoortMisdrijf": "0.0.0 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 81737
+  },
+  {
+   "SoortMisdrijf": "0.0.0 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 82926
+  },
+  {
+   "SoortMisdrijf": "0.0.0 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 81314
+  },
+  {
+   "SoortMisdrijf": "1.3.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 5035
+  },
+  {
+   "SoortMisdrijf": "1.3.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 5396
+  },
+  {
+   "SoortMisdrijf": "1.3.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 5294
+  }
+ ]
+}

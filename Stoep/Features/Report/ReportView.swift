@@ -44,6 +44,8 @@ struct ReportView: View {
                         ValueSection(report: report, locked: locked)
                         NeighbourhoodSection(report: report, locked: locked, openLayer: openLayer)
                         RisksSection(report: report, locked: locked)
+                        SchoolsSection(report: report, locked: locked)
+                        SafetySection(report: report, locked: locked)
                         NearbySection(report: report, openLayer: openLayer)
                         ExpatSection(report: report)
                         Text("Stoep combines Dutch open data. Figures can be out of date; check them before you make an offer.")

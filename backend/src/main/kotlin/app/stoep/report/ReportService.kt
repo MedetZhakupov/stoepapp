@@ -8,10 +8,13 @@ import app.stoep.sources.EpOnline
 import app.stoep.sources.LiveabilityLookup
 import app.stoep.sources.Locatieserver
 import app.stoep.sources.MapboxNearby
+import app.stoep.sources.PoliceSafety
+import app.stoep.sources.PostgisSchools
 import app.stoep.sources.PostgisLiveability
 import app.stoep.sources.RceMonuments
 import app.stoep.sources.RivmNoise
 import app.stoep.sources.RorFlood
+import app.stoep.sources.SchoolLookup
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -40,6 +43,9 @@ class ReportService(
     private val noise: RivmNoise,
     /** `null` without PostgreSQL: the liveability section is then not offered. */
     private val liveability: LiveabilityLookup?,
+    private val police: PoliceSafety,
+    /** `null` without PostgreSQL: the schools section is then not offered. */
+    private val schoolLookup: SchoolLookup?,
     private val cache: ReportCache,
     private val clock: Clock = Clock.systemUTC(),
 ) {
@@ -97,6 +103,12 @@ class ReportService(
             val score = async {
                 liveability?.let { section("liveability", PostgisLiveability.SOURCE) { it.at(address.lat, address.lon) } }
             }
+            val nearbySchools = async {
+                schoolLookup?.let { section("schools", PostgisSchools.SOURCE) { it.near(address.lat, address.lon) } }
+            }
+            val crime = async {
+                doc.buurtcode?.let { section("safety", PoliceSafety.SOURCE) { police.at(it) } }
+            }
             val places = async {
                 if (mapbox.isEnabled) section("nearby", MapboxNearby.SOURCE) { mapbox.places(address.lat, address.lon) } else null
             }
@@ -148,6 +160,12 @@ class ReportService(
                 sources += SourceRef("risks", RISKS_SOURCE, status = UNAVAILABLE)
                 null
             }
+            val schools = nearbySchools.await()?.also {
+                sources += SourceRef("schools", PostgisSchools.SOURCE, it.asOf)
+            }
+            val safety = crime.await()?.also {
+                sources += SourceRef("safety", PoliceSafety.SOURCE, it.asOf)
+            }
             val nearby = places.await()?.also {
                 sources += SourceRef("nearby", MapboxNearby.SOURCE, today)
                 // A kind that failed is shown as unavailable; retry on the next request rather than caching it.
@@ -169,13 +187,16 @@ class ReportService(
                     nearby = nearby?.places,
                     nearbySearched = nearby?.searched,
                     expat = expat,
-                    // No per-home WOZ source is allowed, so `valueLatest` stays empty. The works/schools/safety sections
-                    // have no source yet. Risk teasers wait for heat and foundation: the levels (low/medium/high) are
-                    // decided in the app, and two of four risks have no data.
-                    teasers = Teasers(),
+                    // No per-home WOZ source is allowed, so `valueLatest` stays empty. The works section has no source yet.
+                    // Risk teasers wait for heat and foundation: the levels (low/medium/high) are decided in the app, and
+                    // two of four risks have no data. Schools and safety teasers are counts of what the pass part holds.
+                    teasers = Teasers(
+                        schoolsWithin1km = schools?.within1km,
+                        safetyAvailable = safety?.let { true },
+                    ),
                 ),
                 // Phase 1 (spec v2 §10.1): always included; the app gates what it shows.
-                pass = PassPart(value = value, neighbourhood = neighbourhood, risks = risks),
+                pass = PassPart(value = value, neighbourhood = neighbourhood, risks = risks, schools = schools?.schools, safety = safety?.safety),
                 sources = sources.sortedBy { SECTION_ORDER.indexOf(it.section) },
             )
         }

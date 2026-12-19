@@ -74,12 +74,20 @@ class Fixtures(
                 when {
                     table == "85773NED" && path.endsWith("/TypedDataSet") -> "cbs-85773NED-index.json"
                     path.endsWith("/TypedDataSet") -> {
-                        val code = Regex("'(BU[0-9A-Z]+)'").find(params["\$filter"].orEmpty())?.groupValues?.get(1)
+                        val code = Regex("'((?:BU|WK|GM)[0-9A-Z]+) *'").find(params["\$filter"].orEmpty())?.groupValues?.get(1)
                         "cbs-$table-$code.json"
                     }
                     path.endsWith("/TableInfos") -> "cbs-$table-tableinfos.json"
                     else -> null
                 }
+            }
+            "dataderden.cbs.nl" -> when {
+                path.endsWith("/TypedDataSet") -> {
+                    val code = Regex("'((?:BU|WK|GM)[0-9A-Z]+) *'").find(params["\$filter"].orEmpty())?.groupValues?.get(1)
+                    "police-47018NED-$code.json"
+                }
+                path.endsWith("/TableInfos") -> "police-47018NED-tableinfos.json"
+                else -> null
             }
             "service.pdok.nl" -> rceFixture.takeIf { path.startsWith("/rce/") }
             "public.ep-online.nl" -> "ep-online-${path.substringAfterLast('/')}.json"

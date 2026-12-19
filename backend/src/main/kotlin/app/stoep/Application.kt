@@ -15,10 +15,13 @@ import app.stoep.sources.EpOnline
 import app.stoep.sources.LiveabilityLookup
 import app.stoep.sources.Locatieserver
 import app.stoep.sources.MapboxNearby
+import app.stoep.sources.PoliceSafety
 import app.stoep.sources.PostgisLiveability
+import app.stoep.sources.PostgisSchools
 import app.stoep.sources.RceMonuments
 import app.stoep.sources.RivmNoise
 import app.stoep.sources.RorFlood
+import app.stoep.sources.SchoolLookup
 import app.stoep.sources.UpstreamException
 import app.stoep.sources.upstreamClient
 import com.zaxxer.hikari.HikariDataSource
@@ -43,6 +46,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.slf4j.LoggerFactory
 import org.slf4j.event.Level
+import java.time.Clock
 
 /** Responses leave out null fields; the app decodes missing optionals as nil. */
 val apiJson = Json {
@@ -79,7 +83,13 @@ fun main() {
             httpServerCodec = { HttpServerCodec(4096, 32 * 1024, 8192) }
         },
     ) {
-        stoep(Dependencies.create(http, config, cache, liveability = database?.let(::PostgisLiveability)))
+        stoep(
+            Dependencies.create(
+                http, config, cache,
+                liveability = database?.let(::PostgisLiveability),
+                schools = database?.let(::PostgisSchools),
+            ),
+        )
     }.start(wait = true)
 }
 
@@ -106,6 +116,8 @@ class Dependencies(val resolver: AddressResolver, val reports: ReportService, va
             cache: ReportCache,
             liveability: LiveabilityLookup? = null,
             passVerifier: PassVerifier? = null,
+            schools: SchoolLookup? = null,
+            clock: Clock = Clock.systemUTC(),
         ): Dependencies {
             val locatieserver = Locatieserver(http)
             return Dependencies(
@@ -122,6 +134,9 @@ class Dependencies(val resolver: AddressResolver, val reports: ReportService, va
                     flood = RorFlood(http),
                     noise = RivmNoise(http),
                     liveability = liveability,
+                    police = PoliceSafety(http, clock),
+                    schoolLookup = schools,
+                    clock = clock,
                     cache = cache,
                 ),
             )

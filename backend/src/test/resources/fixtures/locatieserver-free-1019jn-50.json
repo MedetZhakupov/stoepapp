@@ -1,0 +1,65 @@
+{
+ "response": {
+  "numFound": 60612,
+  "start": 0,
+  "maxScore": 11.36247,
+  "numFoundExact": true,
+  "docs": [
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Rietlanden",
+    "weergavenaam": "C. van Eesterenlaan 50, 1019JN Amsterdam",
+    "buurtcode": "BU0363MA04",
+    "postcode": "1019JN",
+    "centroide_ll": "POINT(4.9381457 52.37257964)",
+    "adresseerbaarobject_id": "0363010000980902",
+    "huisnummer": 50,
+    "straatnaam": "C. van Eesterenlaan"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Rietlanden",
+    "weergavenaam": "C. van Eesterenlaan 38, 1019JN Amsterdam",
+    "buurtcode": "BU0363MA04",
+    "postcode": "1019JN",
+    "centroide_ll": "POINT(4.93815284 52.37332564)",
+    "adresseerbaarobject_id": "0363010000993890",
+    "huisnummer": 38,
+    "straatnaam": "C. van Eesterenlaan"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Rietlanden",
+    "weergavenaam": "C. van Eesterenlaan 40, 1019JN Amsterdam",
+    "buurtcode": "BU0363MA04",
+    "postcode": "1019JN",
+    "centroide_ll": "POINT(4.93815356 52.37325374)",
+    "adresseerbaarobject_id": "0363010000993891",
+    "huisnummer": 40,
+    "straatnaam": "C. van Eesterenlaan"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Rietlanden",
+    "weergavenaam": "C. van Eesterenlaan 42, 1019JN Amsterdam",
+    "buurtcode": "BU0363MA04",
+    "postcode": "1019JN",
+    "centroide_ll": "POINT(4.93815438 52.37317286)",
+    "adresseerbaarobject_id": "0363010000993892",
+    "huisnummer": 42,
+    "straatnaam": "C. van Eesterenlaan"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Rietlanden",
+    "weergavenaam": "C. van Eesterenlaan 44, 1019JN Amsterdam",
+    "buurtcode": "BU0363MA04",
+    "postcode": "1019JN",
+    "centroide_ll": "POINT(4.93815666 52.37294818)",
+    "adresseerbaarobject_id": "0363010000993893",
+    "huisnummer": 44,
+    "straatnaam": "C. van Eesterenlaan"
+   }
+  ]
+ }
+}

@@ -105,6 +105,43 @@ struct ReportContractTests {
 
     @Test func reportWithPassLocksWhatThePassHolds() throws {
         let report = try JSONDecoder.stoep.decode(Report.self, from: Data(json.utf8))
-        #expect(report.lockedSections == [.neighbourhood])
+        #expect(report.lockedSections == [.neighbourhood, .safety])
+    }
+    /// What the backend returns for a home with schools and safety, and without a pass.
+    @Test func decodesSchoolsAndSafetyAndLocksThemWithoutAPass() throws {
+        let body = #"""
+        {
+          "id": "rpt_3", "generatedAt": "2026-12-19T12:00:00Z",
+          "address": { "bagId": "0363010001025354", "street": "Keizersgracht", "number": "130", "city": "Amsterdam", "lat": 52.3767, "lon": 4.8866 },
+          "free": { "teasers": { "schoolsWithin1km": 3, "safetyAvailable": true } },
+          "pass": {
+            "schools": [
+              { "id": "20YA00", "name": "Theo Thijssen", "type": "primary", "denomination": "public", "distanceM": 350 },
+              { "id": "16PS18", "name": "Montessori Lyceum Pax", "type": "secondary_havo_vwo", "levels": ["vmbo", "havo", "vwo"], "distanceM": 2400 }
+            ],
+            "safety": { "level": "wijk", "residents": 5000, "per1000": 80.0, "cityAvgPer1000": 100.0, "trend": "up",
+                        "topCategories": [{ "code": "bicycle_theft", "sharePct": 31.5 }] }
+          },
+          "sources": [
+            { "section": "schools", "name": "DUO Open Onderwijsdata (CC BY 4.0)", "asOf": "2026-12-19" },
+            { "section": "safety", "name": "Politie", "asOf": "2026-11-16" }
+          ]
+        }
+        """#
+        let report = try JSONDecoder.stoep.decode(Report.self, from: Data(body.utf8))
+        #expect(report.schools?.count == 2)
+        #expect(report.schools?.first?.isSecondary == false)
+        #expect(report.schools?.last?.isSecondary == true)
+        #expect(report.schools?.last?.levels == ["vmbo", "havo", "vwo"])
+        #expect(report.safety?.level == "wijk")
+        #expect(report.safety?.topCategories.first?.code == "bicycle_theft")
+        #expect(report.free.teasers?.schoolsWithin1km == 3)
+        #expect(report.lockedSections == [.schools, .safety])
+
+        // Without a pass the backend leaves `pass` out; `sources` still says both sections exist.
+        let free = report.freeOnly
+        #expect(free.schools == nil)
+        #expect(free.safety == nil)
+        #expect(free.lockedSections == [.schools, .safety])
     }
 }

@@ -12,6 +12,7 @@ docker compose up -d --wait       # PostgreSQL 16 + PostGIS (optional: without i
 ./gradlew run                     # http://localhost:8080
 ./gradlew test                    # recorded fixtures only, no network (TEST_DATABASE_URL=postgresql://… also runs the PostGIS tests)
 ./gradlew importLayers            # load the Leefbaarometer buurt scores into PostGIS (needs DATABASE_URL)
+./gradlew importSchools           # load DUO school locations into PostGIS, placed through PDOK (needs DATABASE_URL, a few minutes)
 ./gradlew importTilesets          # publish the liveability tileset to Mapbox (needs MAPBOX_SECRET_TOKEN, MAPBOX_USERNAME)
 ```
 
@@ -44,6 +45,8 @@ Unknown or malformed BAG IDs return 404. An upstream outage during resolve/sugge
 | free.liveability | Leefbaarometer 3.0, measurement 2020 (BZK, CC0): buurt shapes and scores, municipality score as `cityAvg`. Matched by location in PostGIS, loaded by `importLayers`. Left out without a database | `DATABASE_URL` |
 | pass.risks.noiseDb | RIVM Atlas Leefomgeving, Lden road traffic 2020: WMS GetFeatureInfo on the layer the app draws (Public Domain Mark) | none |
 | pass.risks.floodDepthM | Rijkswaterstaat ROR3 maximum water depth, 1-in-1,000-years scenario: WFS point query, class midpoint in metres (Public Domain Mark). `null` outside every flood cell | none |
+| pass.schools, free.teasers.schoolsWithin1km | DUO Open Onderwijsdata `adressen_bo`, `adressen_vo`, `adressen_so` (CC BY 4.0): every funded primary, secondary and special school location. DUO publishes no coordinates, so `importSchools` places each postcode and house number through the PDOK Locatieserver (BAG). Primary and special within 1.5 km, secondary within 3 km, at most 6 per group, nearest first. Left out without a database. No inspection verdicts (below) | `DATABASE_URL` |
+| pass.safety, free.teasers.safetyAvailable | Police open data "Geregistreerde misdrijven; soort misdrijf, wijk, buurt, jaarcijfers" (`47018NED` on the police's CBS StatLine API, CC BY 4.0) over residents from CBS Kerncijfers (above): crimes per 1,000 residents in the newest published year against the municipality, a trend (±10%) and the top 3 kinds. Road accidents are not counted. A buurt under 200 residents uses its wijk (`level: wijk`) | none |
 | free.nearby | Per kind: Mapbox Tilequery `transit_stop_label` (metro, tram, bus within 1 km); Mapbox Search Box category search (train station 3 km, supermarket 1 km, park 1.5 km). `free.nearbySearched` lists every kind and radius, so "none within" can be shown | `MAPBOX_SERVER_TOKEN` |
 
 The report is split into `free` and `pass` (SPEC v2 §11). Phase 2 is live: `pass` is only returned with a verified
@@ -57,7 +60,7 @@ A section whose key is empty is `null` without calling its API. A section whose 
 `sources` entry with `"status": "unavailable"`, and the report is not cached, so the next request tries again.
 `sources` lists name and `asOf` for each section present. See `docs/decisions.md`.
 
-Not built yet: per-home WOZ (`free.valueLatest`, `value.woz`: the waardeloket forbids automated retrieval),
+Not built yet: `schools[].inspection` (the Inspectie's open verdicts entries in the data.overheid.nl catalogue list no files and were last changed in 2020–2022), `internationalSchools` (no open dataset; see `docs/decisions.md`), `works`, per-home WOZ (`free.valueLatest`, `value.woz`: the waardeloket forbids automated retrieval),
 `risks.heatStress` and `risks.foundationRisk` (no open national source with a clear licence; the Klimaateffectatlas
 is not used, see `docs/decisions.md`), `expat.erfpacht` (Amsterdam data API). `BAG_API_KEY` is read but unused: the keyless OGC API covers the building facts.
 
@@ -130,7 +133,7 @@ Build the image locally with `docker build -t stoep-api backend`.
 | `src/main/kotlin/app/stoep/sources` | One client per upstream source |
 | `src/main/kotlin/app/stoep/resolve` | Listing URL parser (port of `Shared/ListingURLParser.swift`) and candidate matching |
 | `src/main/kotlin/app/stoep/report` | Report model and assembly |
-| `src/main/kotlin/app/stoep/imports` | Import job: Leefbaarometer load into PostGIS, Mapbox tileset publishing |
+| `src/main/kotlin/app/stoep/imports` | Import job: Leefbaarometer and DUO school loads into PostGIS, Mapbox tileset publishing |
 | `src/main/kotlin/app/stoep/pass` | `X-Stoep-Pass` verification (StoreKit 2 JWS, Apple root chain, expiry) |
 | `src/main/kotlin/app/stoep/cache` | `report` table cache (PostgreSQL) with an in-memory fallback |
 | `src/main/resources/db/schema.sql` | Schema, applied at startup |

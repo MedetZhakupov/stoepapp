@@ -38,3 +38,17 @@ CREATE TABLE IF NOT EXISTS layer_import (
     row_count   integer     NOT NULL,
     imported_at timestamptz NOT NULL
 );
+
+-- Schools loaded by `./gradlew importSchools`: DUO open data (CC BY 4.0), located through the BAG address of each vestiging.
+CREATE TABLE IF NOT EXISTS school (
+    id           text PRIMARY KEY,
+    name         text             NOT NULL,
+    type         text             NOT NULL,
+    levels       text             NOT NULL DEFAULT '',
+    denomination text,
+    lat          double precision NOT NULL,
+    lon          double precision NOT NULL,
+    geom         geometry(Point, 4326) NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS school_geom_idx ON school USING gist (geom);
