@@ -1,0 +1,68 @@
+{
+ "response": {
+  "numFound": 78872,
+  "start": 0,
+  "maxScore": 11.487455,
+  "numFoundExact": true,
+  "docs": [
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Rode Kruisbuurt",
+    "weergavenaam": "Rode Kruisstraat 40, 1025KN Amsterdam",
+    "buurtcode": "BU0363NH06",
+    "postcode": "1025KN",
+    "centroide_ll": "POINT(4.92710887 52.39608496)",
+    "adresseerbaarobject_id": "0363010000794532",
+    "huisnummer": 40,
+    "straatnaam": "Rode Kruisstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Rode Kruisbuurt",
+    "weergavenaam": "Rode Kruisstraat 22A, 1025KN Amsterdam",
+    "buurtcode": "BU0363NH06",
+    "huisletter": "A",
+    "postcode": "1025KN",
+    "centroide_ll": "POINT(4.92836435 52.39544272)",
+    "adresseerbaarobject_id": "0363010000794515",
+    "huisnummer": 22,
+    "straatnaam": "Rode Kruisstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Rode Kruisbuurt",
+    "weergavenaam": "Rode Kruisstraat 22B, 1025KN Amsterdam",
+    "buurtcode": "BU0363NH06",
+    "huisletter": "B",
+    "postcode": "1025KN",
+    "centroide_ll": "POINT(4.92858425 52.39548851)",
+    "adresseerbaarobject_id": "0363010000794516",
+    "huisnummer": 22,
+    "straatnaam": "Rode Kruisstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Rode Kruisbuurt",
+    "weergavenaam": "Rode Kruisstraat 22C, 1025KN Amsterdam",
+    "buurtcode": "BU0363NH06",
+    "huisletter": "C",
+    "postcode": "1025KN",
+    "centroide_ll": "POINT(4.92859904 52.39547958)",
+    "adresseerbaarobject_id": "0363010000794517",
+    "huisnummer": 22,
+    "straatnaam": "Rode Kruisstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Rode Kruisbuurt",
+    "weergavenaam": "Rode Kruisstraat 2, 1025KN Amsterdam",
+    "buurtcode": "BU0363NH06",
+    "postcode": "1025KN",
+    "centroide_ll": "POINT(4.93430159 52.39366385)",
+    "adresseerbaarobject_id": "0363010012132799",
+    "huisnummer": 2,
+    "straatnaam": "Rode Kruisstraat"
+   }
+  ]
+ }
+}

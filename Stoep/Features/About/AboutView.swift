@@ -120,6 +120,8 @@ struct DataSource: Identifiable {
         DataSource(name: "Kadaster BAG", feeds: "Build year, living area, use", licence: "© Kadaster, CC0 1.0"),
         DataSource(name: "EP-Online (RVO)", feeds: "Energy labels", licence: "© RVO, CC0 1.0"),
         DataSource(name: "CBS Kerncijfers wijken en buurten", feeds: "Neighbourhood figures", licence: "© CBS, CC BY 4.0"),
+        DataSource(name: "DUO Open Onderwijsdata", feeds: "School locations", licence: "© DUO, CC BY 4.0"),
+        DataSource(name: "Politie, geregistreerde misdrijven", feeds: "Registered crime", licence: "© Politie, CC BY 4.0"),
         DataSource(name: "Leefbaarometer", feeds: "Liveability score", licence: "© Ministerie van BZK, CC0 1.0"),
         DataSource(name: "Rijkswaterstaat flood maps (ROR)", feeds: "Flood depth", licence: "© Rijkswaterstaat, Public Domain Mark 1.0"),
         DataSource(name: "Atlas Leefomgeving (RIVM)", feeds: "Road traffic noise", licence: "© RIVM, Public Domain Mark 1.0"),

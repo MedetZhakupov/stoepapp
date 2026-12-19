@@ -1,0 +1,69 @@
+{
+ "response": {
+  "numFound": 8675,
+  "start": 0,
+  "maxScore": 12.950813,
+  "numFoundExact": true,
+  "docs": [
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Anjeliersbuurt-Zuid",
+    "weergavenaam": "Anjeliersstraat 157, 1015NG Amsterdam",
+    "buurtcode": "BU0363AB05",
+    "postcode": "1015NG",
+    "centroide_ll": "POINT(4.88067777 52.37712921)",
+    "adresseerbaarobject_id": "0363010001021249",
+    "huisnummer": 157,
+    "straatnaam": "Anjeliersstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Anjeliersbuurt-Zuid",
+    "weergavenaam": "Anjeliersstraat 149-H, 1015NG Amsterdam",
+    "huisnummertoevoeging": "H",
+    "buurtcode": "BU0363AB05",
+    "postcode": "1015NG",
+    "centroide_ll": "POINT(4.88142487 52.37729418)",
+    "adresseerbaarobject_id": "0363010000569955",
+    "huisnummer": 149,
+    "straatnaam": "Anjeliersstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Anjeliersbuurt-Zuid",
+    "weergavenaam": "Anjeliersstraat 167-H, 1015NG Amsterdam",
+    "huisnummertoevoeging": "H",
+    "buurtcode": "BU0363AB05",
+    "postcode": "1015NG",
+    "centroide_ll": "POINT(4.88045801 52.37708333)",
+    "adresseerbaarobject_id": "0363010000569966",
+    "huisnummer": 167,
+    "straatnaam": "Anjeliersstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Anjeliersbuurt-Zuid",
+    "weergavenaam": "Anjeliersstraat 169-H, 1015NG Amsterdam",
+    "huisnummertoevoeging": "H",
+    "buurtcode": "BU0363AB05",
+    "postcode": "1015NG",
+    "centroide_ll": "POINT(4.88039957 52.37705612)",
+    "adresseerbaarobject_id": "0363010000569969",
+    "huisnummer": 169,
+    "straatnaam": "Anjeliersstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Anjeliersbuurt-Zuid",
+    "weergavenaam": "Anjeliersstraat 171A, 1015NG Amsterdam",
+    "buurtcode": "BU0363AB05",
+    "huisletter": "A",
+    "postcode": "1015NG",
+    "centroide_ll": "POINT(4.88034104 52.37703789)",
+    "adresseerbaarobject_id": "0363010000608632",
+    "huisnummer": 171,
+    "straatnaam": "Anjeliersstraat"
+   }
+  ]
+ }
+}

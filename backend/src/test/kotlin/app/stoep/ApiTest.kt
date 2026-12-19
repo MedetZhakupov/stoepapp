@@ -5,6 +5,7 @@ import app.stoep.report.CandidatesResponse
 import app.stoep.report.Report
 import app.stoep.sources.LiveabilityLookup
 import app.stoep.sources.LiveabilityScore
+import app.stoep.sources.SchoolLookup
 import app.stoep.sources.upstreamClient
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -15,7 +16,10 @@ import io.ktor.http.encodeURLParameter
 import io.ktor.server.testing.ApplicationTestBuilder
 import io.ktor.server.testing.testApplication
 import kotlinx.serialization.json.jsonObject
+import java.time.Clock
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneOffset
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -33,9 +37,11 @@ class ApiTest {
         config: Config = Config(),
         cache: InMemoryReportCache = InMemoryReportCache(),
         liveability: LiveabilityLookup? = null,
+        schools: SchoolLookup? = null,
+        clock: Clock = Clock.fixed(Instant.parse("2026-12-19T12:00:00Z"), ZoneOffset.UTC),
         block: suspend ApplicationTestBuilder.() -> Unit,
     ) = testApplication {
-        application { stoep(Dependencies.create(upstreamClient(fixtures.engine), config, cache, liveability, apple.verifier())) }
+        application { stoep(Dependencies.create(upstreamClient(fixtures.engine), config, cache, liveability, apple.verifier(), schools, clock)) }
         block()
         assertEquals(emptyList(), fixtures.unmatched, "Requests without a fixture")
     }
@@ -124,7 +130,7 @@ class ApiTest {
             assertNull(report.free.nearby)
             assertTrue(fixtures.requests.none { it.url.host == "public.ep-online.nl" || it.url.host == "api.mapbox.com" })
 
-            assertEquals(listOf("building", "value", "neighbourhood", "risks", "expat"), report.sources.map { it.section })
+            assertEquals(listOf("building", "value", "neighbourhood", "risks", "safety", "expat"), report.sources.map { it.section })
             assertEquals("Kadaster BAG", report.sources[0].name)
             assertEquals("CBS Kerncijfers wijken en buurten", report.sources[2].name)
             assertEquals(LocalDate.parse("2026-10-15"), report.sources[2].asOf)
@@ -212,7 +218,7 @@ class ApiTest {
                 report.free.nearbySearched.orEmpty().map { it.type to it.radiusM },
             )
             assertTrue(report.free.nearbySearched.orEmpty().all { it.status == null })
-            assertEquals(listOf("building", "energy", "value", "neighbourhood", "risks", "nearby", "expat"), report.sources.map { it.section })
+            assertEquals(listOf("building", "energy", "value", "neighbourhood", "risks", "safety", "nearby", "expat"), report.sources.map { it.section })
         }
     }
 
@@ -346,7 +352,7 @@ class ApiTest {
         val source = report.sources.single { it.section == "liveability" }
         assertEquals("Leefbaarometer 3.0 (BZK)", source.name)
         assertEquals(LocalDate.parse("2020-01-01"), source.asOf)
-        assertEquals(listOf("building", "value", "neighbourhood", "liveability", "risks", "expat"), report.sources.map { it.section })
+        assertEquals(listOf("building", "value", "neighbourhood", "liveability", "risks", "safety", "expat"), report.sources.map { it.section })
     }
 
     @Test

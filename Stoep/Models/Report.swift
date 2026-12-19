@@ -87,7 +87,10 @@ extension Report {
         var name: String
         /// `primary`, `secondary_vmbo`, `secondary_havo_vwo`, `special`.
         var type: String
+        /// `public`, `roman_catholic`, `protestant`, `reformed`, `islamic`, `anthroposophic`, `interconfessional`, `general_special`, `other`.
         var denomination: String?
+        /// Secondary schools: the levels taught, from `vmbo`, `pro`, `havo`, `vwo`, `bridge`.
+        var levels: [String]?
         var distanceM: Int
         /// `good`, `sufficient`, `insufficient`, `very_weak`, `none`.
         var inspection: String?

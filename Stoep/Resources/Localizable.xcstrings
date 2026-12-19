@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ per 1,000 residents" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ per 1.000 inwoners"
+          }
+        }
+      }
+    },
     "%@ vs %@ city average" : {
       "localizations" : {
         "nl" : {
@@ -131,6 +141,46 @@
         }
       }
     },
+    "%lld schools within 1 km" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld school within 1 km"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld schools within 1 km"
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld school binnen 1 km"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld scholen binnen 1 km"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "180 days, one payment" : {
       "localizations" : {
         "nl" : {
@@ -231,6 +281,16 @@
         }
       }
     },
+    "About the same" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ongeveer gelijk"
+          }
+        }
+      }
+    },
     "Active until %@." : {
       "localizations" : {
         "nl" : {
@@ -291,6 +351,16 @@
         }
       }
     },
+    "Anthroposophic" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antroposofisch"
+          }
+        }
+      }
+    },
     "Applied for" : {
       "localizations" : {
         "nl" : {
@@ -327,6 +397,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In de buurt"
+          }
+        }
+      }
+    },
+    "Arson and explosions" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brandstichting en ontploffing"
+          }
+        }
+      }
+    },
+    "Assault" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mishandeling"
           }
         }
       }
@@ -421,12 +511,32 @@
         }
       }
     },
+    "Bicycle and moped theft" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fiets- en bromfietsdiefstal"
+          }
+        }
+      }
+    },
     "Bidding above the asking price, common in tight markets." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meer bieden dan de vraagprijs, gebruikelijk als er weinig aanbod is."
+          }
+        }
+      }
+    },
+    "Bridge year" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brugklas"
           }
         }
       }
@@ -497,6 +607,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bushalte"
+          }
+        }
+      }
+    },
+    "Business burglary" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inbraak bij bedrijven"
           }
         }
       }
@@ -581,6 +701,16 @@
         }
       }
     },
+    "Compared with the year before" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergeleken met het jaar ervoor"
+          }
+        }
+      }
+    },
     "Connect to the internet and try again." : {
       "localizations" : {
         "nl" : {
@@ -617,6 +747,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De App Store is niet bereikbaar. Probeer het zo opnieuw."
+          }
+        }
+      }
+    },
+    "Crimes recorded by the police in the latest full year, per 1,000 residents, without road accidents. Busy areas with many visitors score higher than their residents alone explain." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Door de politie geregistreerde misdrijven in het laatste volledige jaar, per 1.000 inwoners, zonder verkeersongevallen. Drukke gebieden met veel bezoekers scoren hoger dan alleen de inwoners verklaren."
           }
         }
       }
@@ -677,6 +817,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sleep om te draaien"
+          }
+        }
+      }
+    },
+    "Drug and alcohol nuisance" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drugs- en drankoverlast"
+          }
+        }
+      }
+    },
+    "Drug dealing" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drugshandel"
           }
         }
       }
@@ -821,6 +981,16 @@
         }
       }
     },
+    "Figures for the wider district, because this neighbourhood is small." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cijfers voor de hele wijk, omdat deze buurt klein is."
+          }
+        }
+      }
+    },
     "Flood" : {
       "localizations" : {
         "nl" : {
@@ -877,6 +1047,246 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gratis rapport. Betaal één keer voor de rest."
+          }
+        }
+      }
+    },
+    "Garage or shed burglary" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inbraak in garage of schuur"
+          }
+        }
+      }
+    },
+    "General (non-denominational)" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algemeen bijzonder"
+          }
+        }
+      }
+    },
+    "Higher" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoger"
+          }
+        }
+      }
+    },
+    "Home burglary" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woninginbraak"
+          }
+        }
+      }
+    },
+    "Homicide" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moord en doodslag"
+          }
+        }
+      }
+    },
+    "Interconfessional" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interconfessioneel"
+          }
+        }
+      }
+    },
+    "Islamic" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Islamitisch"
+          }
+        }
+      }
+    },
+    "Lower" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lager"
+          }
+        }
+      }
+    },
+    "Most common" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meest voorkomend"
+          }
+        }
+      }
+    },
+    "Municipality average" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemiddelde van de gemeente"
+          }
+        }
+      }
+    },
+    "Neighbour disputes" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Burengerucht"
+          }
+        }
+      }
+    },
+    "No schools within 1 km" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen scholen binnen 1 km"
+          }
+        }
+      }
+    },
+    "None within 1.5 km" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen binnen 1,5 km"
+          }
+        }
+      }
+    },
+    "None within 3 km" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen binnen 3 km"
+          }
+        }
+      }
+    },
+    "Pickpocketing" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zakkenrollerij"
+          }
+        }
+      }
+    },
+    "Primary and secondary schools nearby" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basis- en middelbare scholen in de buurt"
+          }
+        }
+      }
+    },
+    "Primary schools" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basisscholen"
+          }
+        }
+      }
+    },
+    "Protestant" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protestants-christelijk"
+          }
+        }
+      }
+    },
+    "Public" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Openbaar"
+          }
+        }
+      }
+    },
+    "Public violence" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Openlijk geweld"
+          }
+        }
+      }
+    },
+    "Reformed" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gereformeerd"
+          }
+        }
+      }
+    },
+    "Registered crime" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geregistreerde misdrijven"
+          }
+        }
+      }
+    },
+    "Registered crimes" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geregistreerde misdrijven"
+          }
+        }
+      }
+    },
+    "Registered crimes compared with the municipality" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geregistreerde misdrijven vergeleken met de gemeente"
           }
         }
       }
@@ -1791,6 +2201,36 @@
         }
       }
     },
+    "Robbery" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Straatroof en overval"
+          }
+        }
+      }
+    },
+    "Roman Catholic" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rooms-katholiek"
+          }
+        }
+      }
+    },
+    "Safety" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veiligheid"
+          }
+        }
+      }
+    },
     "Sample" : {
       "localizations" : {
         "nl" : {
@@ -1831,6 +2271,26 @@
         }
       }
     },
+    "School locations" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schoollocaties"
+          }
+        }
+      }
+    },
+    "Schools" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scholen"
+          }
+        }
+      }
+    },
     "Search an address" : {
       "localizations" : {
         "nl" : {
@@ -1847,6 +2307,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoek handmatig"
+          }
+        }
+      }
+    },
+    "Secondary schools" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Middelbare scholen"
           }
         }
       }
@@ -1881,6 +2351,16 @@
         }
       }
     },
+    "Sexual offences" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zedenmisdrijven"
+          }
+        }
+      }
+    },
     "Share a listing to Stoep or paste a link, then tap Save on the report." : {
       "localizations" : {
         "nl" : {
@@ -1907,6 +2387,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aandeel huishoudens met thuiswonende kinderen (CBS)."
+          }
+        }
+      }
+    },
+    "Shoplifting" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Winkeldiefstal"
           }
         }
       }
@@ -1991,6 +2481,16 @@
         }
       }
     },
+    "Special education" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speciaal onderwijs"
+          }
+        }
+      }
+    },
     "Status unknown" : {
       "localizations" : {
         "nl" : {
@@ -2057,6 +2557,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stoep Pass actief"
+          }
+        }
+      }
+    },
+    "Straight-line distances. Quality ratings from the Inspectorate are not included." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afstanden hemelsbreed. Oordelen van de Inspectie zijn niet opgenomen."
           }
         }
       }
@@ -2261,6 +2771,16 @@
         }
       }
     },
+    "Theft from vehicles" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diefstal uit of van voertuigen"
+          }
+        }
+      }
+    },
     "This address has more than one home." : {
       "localizations" : {
         "nl" : {
@@ -2291,6 +2811,16 @@
         }
       }
     },
+    "Threats" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedreiging"
+          }
+        }
+      }
+    },
     "Time of day" : {
       "localizations" : {
         "nl" : {
@@ -2317,6 +2847,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tramhalte"
+          }
+        }
+      }
+    },
+    "Trespassing" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huisvredebreuk"
           }
         }
       }
@@ -2407,6 +2947,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Waardegeschiedenis, buurtcijfers en risico's"
+          }
+        }
+      }
+    },
+    "Vandalism" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vernieling"
+          }
+        }
+      }
+    },
+    "Vehicle theft" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voertuigdiefstal"
           }
         }
       }

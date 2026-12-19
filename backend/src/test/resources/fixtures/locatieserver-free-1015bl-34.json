@@ -1,0 +1,69 @@
+{
+ "response": {
+  "numFound": 90246,
+  "start": 0,
+  "maxScore": 11.544213,
+  "numFoundExact": true,
+  "docs": [
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Langestraat e.o.",
+    "weergavenaam": "Herengracht 34, 1015BL Amsterdam",
+    "buurtcode": "BU0363AC01",
+    "postcode": "1015BL",
+    "centroide_ll": "POINT(4.89073936 52.3782863)",
+    "adresseerbaarobject_id": "0363010000664365",
+    "huisnummer": 34,
+    "straatnaam": "Herengracht"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Langestraat e.o.",
+    "weergavenaam": "Herengracht 34G, 1015BL Amsterdam",
+    "buurtcode": "BU0363AC01",
+    "huisletter": "G",
+    "postcode": "1015BL",
+    "centroide_ll": "POINT(4.89097523 52.37823442)",
+    "adresseerbaarobject_id": "0363020001024625",
+    "huisnummer": 34,
+    "straatnaam": "Herengracht"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Langestraat e.o.",
+    "weergavenaam": "Herengracht 20A, 1015BL Amsterdam",
+    "buurtcode": "BU0363AC01",
+    "huisletter": "A",
+    "postcode": "1015BL",
+    "centroide_ll": "POINT(4.89104394 52.37862911)",
+    "adresseerbaarobject_id": "0363010000664320",
+    "huisnummer": 20,
+    "straatnaam": "Herengracht"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Langestraat e.o.",
+    "weergavenaam": "Herengracht 20B, 1015BL Amsterdam",
+    "buurtcode": "BU0363AC01",
+    "huisletter": "B",
+    "postcode": "1015BL",
+    "centroide_ll": "POINT(4.89104394 52.37862911)",
+    "adresseerbaarobject_id": "0363010000990115",
+    "huisnummer": 20,
+    "straatnaam": "Herengracht"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Langestraat e.o.",
+    "weergavenaam": "Herengracht 20C, 1015BL Amsterdam",
+    "buurtcode": "BU0363AC01",
+    "huisletter": "C",
+    "postcode": "1015BL",
+    "centroide_ll": "POINT(4.89104394 52.37862911)",
+    "adresseerbaarobject_id": "0363010000990116",
+    "huisnummer": 20,
+    "straatnaam": "Herengracht"
+   }
+  ]
+ }
+}

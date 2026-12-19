@@ -1,0 +1,890 @@
+{
+ "odata.metadata": "https://dataderden.cbs.nl/ODataApi/OData/47018NED/$metadata#Cbs.OData.WebAPI.TypedDataSet&$select=SoortMisdrijf,Perioden,GeregistreerdeMisdrijven_1",
+ "value": [
+  {
+   "SoortMisdrijf": "0.0.0 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 271
+  },
+  {
+   "SoortMisdrijf": "0.0.0 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 251
+  },
+  {
+   "SoortMisdrijf": "0.0.0 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 287
+  },
+  {
+   "SoortMisdrijf": "1.1.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 5
+  },
+  {
+   "SoortMisdrijf": "1.1.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 12
+  },
+  {
+   "SoortMisdrijf": "1.1.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 9
+  },
+  {
+   "SoortMisdrijf": "1.1.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.1.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.1.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 1
+  },
+  {
+   "SoortMisdrijf": "1.2.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 63
+  },
+  {
+   "SoortMisdrijf": "1.2.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 59
+  },
+  {
+   "SoortMisdrijf": "1.2.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 73
+  },
+  {
+   "SoortMisdrijf": "1.2.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 1
+  },
+  {
+   "SoortMisdrijf": "1.2.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 2
+  },
+  {
+   "SoortMisdrijf": "1.2.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 3
+  },
+  {
+   "SoortMisdrijf": "1.2.3 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 34
+  },
+  {
+   "SoortMisdrijf": "1.2.3 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 35
+  },
+  {
+   "SoortMisdrijf": "1.2.3 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 60
+  },
+  {
+   "SoortMisdrijf": "1.2.4 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 31
+  },
+  {
+   "SoortMisdrijf": "1.2.4 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 17
+  },
+  {
+   "SoortMisdrijf": "1.2.4 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 18
+  },
+  {
+   "SoortMisdrijf": "1.2.5 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 7
+  },
+  {
+   "SoortMisdrijf": "1.2.5 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 7
+  },
+  {
+   "SoortMisdrijf": "1.2.5 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 8
+  },
+  {
+   "SoortMisdrijf": "1.3.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 17
+  },
+  {
+   "SoortMisdrijf": "1.3.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 12
+  },
+  {
+   "SoortMisdrijf": "1.3.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 6
+  },
+  {
+   "SoortMisdrijf": "1.4.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": null
+  },
+  {
+   "SoortMisdrijf": "1.4.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": null
+  },
+  {
+   "SoortMisdrijf": "1.4.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": null
+  },
+  {
+   "SoortMisdrijf": "1.4.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.4.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 1
+  },
+  {
+   "SoortMisdrijf": "1.4.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.4.3 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.4.3 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.4.3 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.4.4 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 6
+  },
+  {
+   "SoortMisdrijf": "1.4.4 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 2
+  },
+  {
+   "SoortMisdrijf": "1.4.4 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.4.5 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 11
+  },
+  {
+   "SoortMisdrijf": "1.4.5 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 4
+  },
+  {
+   "SoortMisdrijf": "1.4.5 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 9
+  },
+  {
+   "SoortMisdrijf": "1.4.6 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 2
+  },
+  {
+   "SoortMisdrijf": "1.4.6 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 7
+  },
+  {
+   "SoortMisdrijf": "1.4.6 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 1
+  },
+  {
+   "SoortMisdrijf": "1.4.7 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.4.7 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.4.7 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.5.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 1
+  },
+  {
+   "SoortMisdrijf": "1.5.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.5.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 2
+  },
+  {
+   "SoortMisdrijf": "1.6.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.6.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.6.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.6.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 30
+  },
+  {
+   "SoortMisdrijf": "1.6.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 38
+  },
+  {
+   "SoortMisdrijf": "1.6.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 39
+  },
+  {
+   "SoortMisdrijf": "1.6.3 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.6.3 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "1.6.3 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.1.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.1.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.1.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.2.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 10
+  },
+  {
+   "SoortMisdrijf": "2.2.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 17
+  },
+  {
+   "SoortMisdrijf": "2.2.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 17
+  },
+  {
+   "SoortMisdrijf": "2.4.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.4.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.4.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.4.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.4.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.4.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.5.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 7
+  },
+  {
+   "SoortMisdrijf": "2.5.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 8
+  },
+  {
+   "SoortMisdrijf": "2.5.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 14
+  },
+  {
+   "SoortMisdrijf": "2.5.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 5
+  },
+  {
+   "SoortMisdrijf": "2.5.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 4
+  },
+  {
+   "SoortMisdrijf": "2.5.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.3 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.3 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.3 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.4 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.4 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.4 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.5 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.5 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.5 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.7 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.7 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.7 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.8 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.8 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.8 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.9 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.9 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.9 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.10",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.10",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.10",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.11",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.11",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.11",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.12",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.12",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.12",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.13",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.13",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.13",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.14",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.14",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.6.14",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.7.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 1
+  },
+  {
+   "SoortMisdrijf": "2.7.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.7.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 1
+  },
+  {
+   "SoortMisdrijf": "2.7.3 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.7.3 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "2.7.3 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.1.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 6
+  },
+  {
+   "SoortMisdrijf": "3.1.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 7
+  },
+  {
+   "SoortMisdrijf": "3.1.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 2
+  },
+  {
+   "SoortMisdrijf": "3.1.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.1.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.1.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.1.3 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.1.3 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 1
+  },
+  {
+   "SoortMisdrijf": "3.1.3 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.2.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": null
+  },
+  {
+   "SoortMisdrijf": "3.2.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": null
+  },
+  {
+   "SoortMisdrijf": "3.2.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": null
+  },
+  {
+   "SoortMisdrijf": "3.2.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": null
+  },
+  {
+   "SoortMisdrijf": "3.2.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": null
+  },
+  {
+   "SoortMisdrijf": "3.2.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": null
+  },
+  {
+   "SoortMisdrijf": "3.3.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.3.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.3.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.3.5 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.3.5 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.3.5 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.4.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.4.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.4.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.5.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 10
+  },
+  {
+   "SoortMisdrijf": "3.5.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 4
+  },
+  {
+   "SoortMisdrijf": "3.5.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.5.5 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.5.5 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 4
+  },
+  {
+   "SoortMisdrijf": "3.5.5 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.6.4 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 1
+  },
+  {
+   "SoortMisdrijf": "3.6.4 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.6.4 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.7.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.7.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 2
+  },
+  {
+   "SoortMisdrijf": "3.7.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 1
+  },
+  {
+   "SoortMisdrijf": "3.7.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.7.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.7.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.7.3 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": null
+  },
+  {
+   "SoortMisdrijf": "3.7.3 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": null
+  },
+  {
+   "SoortMisdrijf": "3.7.3 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": null
+  },
+  {
+   "SoortMisdrijf": "3.7.4 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.7.4 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 1
+  },
+  {
+   "SoortMisdrijf": "3.7.4 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 3
+  },
+  {
+   "SoortMisdrijf": "3.9.1 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 16
+  },
+  {
+   "SoortMisdrijf": "3.9.1 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 3
+  },
+  {
+   "SoortMisdrijf": "3.9.1 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 17
+  },
+  {
+   "SoortMisdrijf": "3.9.2 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 1
+  },
+  {
+   "SoortMisdrijf": "3.9.2 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.9.2 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.9.3 ",
+   "Perioden": "2023JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.9.3 ",
+   "Perioden": "2024JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  },
+  {
+   "SoortMisdrijf": "3.9.3 ",
+   "Perioden": "2025JJ00",
+   "GeregistreerdeMisdrijven_1": 0
+  }
+ ]
+}

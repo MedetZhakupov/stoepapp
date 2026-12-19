@@ -3,6 +3,90 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Data layers · schools and safety (2026-12-19)
+
+Goal: fill `pass.schools` and `pass.safety` (the report contract had the fields, nothing filled them) from open sources
+whose licence clearly allows use in a paid app. Checked live on 2026-12-19. Licences are as recorded in the
+data.overheid.nl catalogue and the publishers' own catalogues (DUO's CKAN, the police's StatLine table description); I
+did not read the licence deeds beyond the catalogue entries.
+
+**What is built**
+
+| Section | Source | Licence | How it is read |
+| --- | --- | --- | --- |
+| `pass.schools` | DUO Open Onderwijsdata: `adressen_bo`, `adressen_vo`, `adressen_so` (vestigingen of primary, secondary and special schools) | CC BY 4.0 (DUO CKAN `license_id: cc-by`, catalogue entry agrees) | PostGIS, loaded by `./gradlew importSchools` |
+| `pass.safety` | Police "Geregistreerde misdrijven; soort misdrijf, wijk, buurt, jaarcijfers" (`47018NED`, police StatLine API on `dataderden.cbs.nl`) | CC BY 4.0 (catalogue), source line "© Politie" | Live OData query per report |
+| residents for `per1000` | CBS Kerncijfers wijken en buurten 2025/2024/2023 (already used) | CC BY 4.0 | Live OData query per report |
+
+Both CC BY sources need attribution: every report section carries a `sources` entry that the app prints as "Source: name,
+date", and the About screen lists both with their licence.
+
+**Left out, with the sections kept empty rather than guessed**
+- **School inspection verdicts (`schools[].inspection`).** The Inspectie's "Oordelen" entries in the catalogue are Public
+  Domain Mark, but they list no files and were last changed in 2020–2022, so there is nothing current to import. A
+  verdict that is years old on a school is worse than none. `inspection` stays absent; the app says quality ratings are
+  not included.
+- **`internationalSchools`.** No open national register of international schools exists (DUO's data has no such flag).
+  The usual lists are commercial or scraped from school sites, which I did not use. `null`, no `sources` entry.
+- **Municipal or regional crime and "feeling safe" surveys.** The CBS victim surveys (85322NED and others) are by region,
+  not by buurt, so they would not answer "this street". Not used.
+
+**Schools**
+- DUO publishes addresses, not coordinates. `importSchools` looks each distinct postcode and house number up in the BAG
+  through the PDOK Locatieserver (the same keyless service the resolver uses) and stores the point. Ran against the
+  real data: 8,616 vestigingen read, 8,533 placed in about 3.5 minutes, 83 skipped because the BAG search found no
+  address with that postcode and number (reasons not investigated). The job aborts if fewer than 90% are placed, so a PDOK outage cannot wipe the
+  table. A re-run replaces the table in one transaction.
+- **Radius.** Primary and special schools within 1.5 km, secondary within 3 km (children cycle further to those), at most
+  6 per group, nearest first, straight-line metres. `free.teasers.schoolsWithin1km` counts every kind within 1 km. These
+  are product choices, easy to change in `PostgisSchools`.
+- **Secondary level.** The contract has one `type` per school (`secondary_vmbo` or `secondary_havo_vwo`), but most (about 70% of
+  the 1,633 vestigingen in DUO's file) teach several levels. `type` is `secondary_havo_vwo` if the school teaches any HAVO or VWO, and
+  an **additive optional field `levels`** (`vmbo`, `pro`, `havo`, `vwo`, `bridge`) says exactly which, so a broad school
+  is not shown as a pure gymnasium. The iOS model gained the same optional field.
+- **Denomination** is returned as a code (`public`, `roman_catholic`, `protestant`, `reformed`, `islamic`,
+  `anthroposophic`, `interconfessional`, `general_special`, `other`); the app translates the known ones and shows nothing
+  for `other`, because DUO's free text is messy ("Samenwerking PC, RK", truncated names).
+- School names are shown as DUO publishes them (they are names, not sentences).
+- Not offered without a database (`DATABASE_URL`), like liveability; also not offered before the first import
+  (`layer_import` has no `schools` row), so a fresh deployment shows locked rows without a count rather than "0 schools".
+
+**Safety**
+- **The figure** is crimes recorded by the police per 1,000 residents in the newest year with a published total (2025 on
+  2026-12-19), the municipality's figure on the same basis, a trend and the three most common kinds as a share of the total.
+  The trend compares with the year before: more than 10% either way is `up`/`down`, otherwise `flat`; a year with under 20
+  crimes gives no trend.
+- **Road accidents are not counted** (category `1.3.1`, "Ongevallen (weg)", is in the police total but is not a crime);
+  taken off buurt and municipality alike. Sexual offences are hidden by the police at buurt level for privacy and
+  are simply absent from the numbers.
+- **Small areas.** A buurt with under 200 residents swings too much from year to year, so its wijk is used (`level: wijk`;
+  the app says so). If the wijk is also under 200 or the police publish nothing, `safety` is `null` and the section is
+  left out.
+- **Residents** come from the Kerncijfers table of the same year (1 January), so the rate is consistent with the buurt
+  boundaries. CBS and the police both use the 2026 buurt boundaries, matching the buurt code Locatieserver returns.
+- **Category codes** are mapped from the police's numeric categories to codes the app labels (`bicycle_theft`,
+  `home_burglary`, …, see `PoliceSafety.CATEGORY_CODES`). Environmental and administrative categories count towards the
+  total but are never listed as a top category. Unknown codes are not shown by the app.
+- **Caveat for the owner:** rates are per *resident*. City-centre buurten with many visitors, shops and bars score high
+  (Keizersgracht 130C's buurt: 154 per 1,000 against 81 for Amsterdam) because the crime count includes incidents
+  involving non-residents. The app's info text says so; a "safe/unsafe" label is deliberately not given.
+
+**Pass gating and caching**
+- Both sections live in the `pass` part, so they are removed per request without a verified Stoep Pass; `sources` and
+  `free.teasers` (a school count, `safetyAvailable`) stay free, which is what the locked rows use. The cached report holds
+  everything; reports cached before this change gain the sections after their 7 days expire.
+- A failing lookup (police API down) marks `safety` unavailable and the report is not cached; a section with no data for
+  the address is simply absent.
+
+**Tests** run on recorded fixtures: `police-47018NED-*` (live responses for BU0363AC02, municipality totals, table info),
+`duo-vestigingen{bo,vo,so}.csv` (excerpts of the open CSVs) and the matching `locatieserver-free-*` geocodes. The
+PostGIS tests (import, distance lookup) run with `TEST_DATABASE_URL`.
+
+**Not done / to confirm**
+- The iOS code is written but **not compiled or run in this session** (no Xcode on this machine, and no hosted iOS runtime
+  available); the Swift tests and the screenshots are for the pull request reviewer to run.
+- `importSchools` needs a scheduled run (DUO updates monthly); nothing schedules it yet, same as `importLayers`.
+
 ## Erfpacht (leasehold) · not built, licence not clearly allowed (2026-12-19)
 
 Goal: fill `free.expat.erfpacht` for Amsterdam addresses from the Amsterdam data API, after checking the licence. The
