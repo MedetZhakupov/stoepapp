@@ -125,6 +125,58 @@ Environment variables (see `.env.example`; never commit values):
 Any container host with PostGIS works the same way (`docker build backend`, set the variables, health check `/health`).
 Build the image locally with `docker build -t stoep-api backend`.
 
+## Data imports (run once after the first deploy)
+
+A fresh database has no liveability scores and no schools, so those report sections stay empty until the imports have
+run. The workflow `.github/workflows/backend-imports.yml` runs them against the deployed database from GitHub, so nothing
+needs to run on your machine. Flood and noise (`risks`) and safety are live queries: there is nothing to import for them.
+
+**1. Add the secrets** in the repo under **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Secret | Value | Used by |
+| --- | --- | --- |
+| `DATABASE_URL` | The database's **External** connection string (below) | all three jobs |
+| `MAPBOX_SECRET_TOKEN` | Mapbox secret token (`sk.…`) with the `tilesets:read`, `tilesets:write` and `tilesets:list` scopes. If you named it `MAPBOX_SERVER_TOKEN`, that is accepted too, but it must start with `sk.`: the public `pk.` token the API uses for nearby places cannot publish | tilesets |
+| `MAPBOX_USERNAME` | Your Mapbox account name: the part before the dot in `owner.stoep-liveability` | tilesets |
+
+Nothing else is needed: the imports use no other key (PDOK and DUO are keyless). Do not put these in `render.yaml` or in a
+file in the repo.
+
+**Where to find the connection string:** Render dashboard → the Stoep PostgreSQL database → **Connect** (or **Info**) →
+**External Database URL**, starting `postgresql://` and ending in `.frankfurt-postgres.render.com/<db>`. Use the external one:
+the *Internal* URL only resolves inside Render, so a GitHub runner cannot reach it. If the database has an IP allow list
+(Networking → Inbound), it must allow GitHub's runners (the default, all addresses, does).
+
+**2. Run it:** **Actions → Backend data imports → Run workflow**, keep `all`, Run. Three jobs start:
+
+1. **Liveability** (`importLayers`, a few minutes) and **Schools** (`importSchools`, about 4 minutes) run in parallel.
+2. **Mapbox liveability tileset** (`importTilesets`) runs after Liveability, because it publishes those scores. It still
+   runs if Liveability failed (it then publishes the previous load).
+
+Each job is independent: one failing does not stop the others, and you can re-run just the failed job from the run page, or
+pick `layers`, `schools` or `tilesets` in the Run workflow form. The first import needs the API to have been deployed once (it creates
+the tables at startup; the import creates them too if missing). A job with a missing secret fails at once with a message
+naming it, without printing any value.
+
+**3. Check the data landed.** The report is cached for 7 days, so a report built before the import keeps its old
+shape until it expires; pick an address you have not requested yet, or check the counts directly:
+
+```bash
+# Liveability and the school and safety teasers are free (no Stoep Pass needed); `sources` shows which sections were built.
+curl -s https://stoep-api.onrender.com/v1/report/0363010001025352 |
+  jq '{liveability: .free.liveability, teasers: .free.teasers, sources: [.sources[] | select(.section | IN("liveability","schools","risks","safety")) | {section, status}]}'
+```
+
+Expect `liveability` to be an object with a score (not `null`), `teasers.schoolsWithin1km` to be a number (0 is possible, `null`
+means the schools import has not run), `teasers.safetyAvailable` `true`, and `sources` to list `liveability`, `schools`, `risks`
+and `safety` without `"status": "unavailable"`. The risks numbers (`pass.risks`) and the full school and safety lists need a
+Stoep Pass, so only their `sources` entries show here; `teasers.risksMediumOrHigh` is not filled yet. `liveability: null` or no school entry means the import has not finished or the API cannot reach the
+database; the first request after a Render sleep can also take about a minute. If you do not have `jq`, drop the last line and read the JSON.
+
+**Monthly refresh (off by default):** DUO and the Leefbaarometer change rarely. To run all three on the 1st of each month at
+04:00 UTC, add the repository **variable** (not a secret) `STOEP_MONTHLY_IMPORTS` = `true` under Settings → Secrets and
+variables → Actions → Variables. Delete it to switch the schedule off. GitHub runs schedules from the default branch only.
+
 ## Layout
 
 | Path | What |

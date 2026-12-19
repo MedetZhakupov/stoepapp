@@ -1,0 +1,91 @@
+# Loads the open-data layers into the deployed PostGIS database and publishes the Mapbox tileset.
+# Run it by hand: Actions > "Backend data imports" > Run workflow. Secrets and order: backend/README.md > "Data imports".
+name: Backend data imports
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Which imports to run
+        type: choice
+        default: all
+        options: [all, layers, schools, tilesets]
+  # Monthly (DUO and the Leefbaarometer update rarely). Off until the repository variable
+  # STOEP_MONTHLY_IMPORTS is set to "true" (Settings > Secrets and variables > Actions > Variables).
+  # Scheduled runs only ever start from the default branch.
+  schedule:
+    - cron: "0 4 1 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-imports
+  cancel-in-progress: false
+
+jobs:
+  # One job per import: a failure in one does not stop the others.
+  layers:
+    name: Liveability (Leefbaarometer)
+    if: github.event_name != 'schedule' && contains(fromJSON('["all","layers"]'), inputs.run) || github.event_name == 'schedule' && vars.STOEP_MONTHLY_IMPORTS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        run: test -n "$DATABASE_URL" || { echo "::error::Repository secret DATABASE_URL is not set (backend/README.md > Data imports)"; exit 1; }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: ./gradlew importLayers
+        working-directory: backend
+        run: ./gradlew importLayers --no-daemon --console=plain
+
+  schools:
+    name: Schools (DUO)
+    if: github.event_name != 'schedule' && contains(fromJSON('["all","schools"]'), inputs.run) || github.event_name == 'schedule' && vars.STOEP_MONTHLY_IMPORTS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        run: test -n "$DATABASE_URL" || { echo "::error::Repository secret DATABASE_URL is not set (backend/README.md > Data imports)"; exit 1; }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: ./gradlew importSchools
+        working-directory: backend
+        run: ./gradlew importSchools --no-daemon --console=plain
+
+  tilesets:
+    name: Mapbox liveability tileset
+    # Reads the liveability scores from the database, so it goes after "layers" when both run, but still runs if
+    # "layers" failed or was skipped (the previous load is then published).
+    needs: [layers]
+    if: ${{ !cancelled() && (github.event_name != 'schedule' && contains(fromJSON('["all","tilesets"]'), inputs.run) || github.event_name == 'schedule' && vars.STOEP_MONTHLY_IMPORTS == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      # The tileset API needs a secret token (sk.…, tilesets:read/write/list). MAPBOX_SERVER_TOKEN is accepted as a fallback
+      # name for it; a public pk. token fails the job's own check.
+      MAPBOX_SECRET_TOKEN: ${{ secrets.MAPBOX_SECRET_TOKEN || secrets.MAPBOX_SERVER_TOKEN }}
+      MAPBOX_USERNAME: ${{ secrets.MAPBOX_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        run: |
+          for name in DATABASE_URL MAPBOX_SECRET_TOKEN MAPBOX_USERNAME; do
+            test -n "${!name}" || { echo "::error::Repository secret $name is not set (backend/README.md > Data imports)"; exit 1; }
+          done
+          case "$MAPBOX_SECRET_TOKEN" in sk.*) ;; *) echo "::error::The Mapbox token must be a secret token starting with sk."; exit 1 ;; esac
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: ./gradlew importTilesets
+        working-directory: backend
+        run: ./gradlew importTilesets --no-daemon --console=plain
