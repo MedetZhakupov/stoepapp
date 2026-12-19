@@ -90,7 +90,7 @@ struct ValueSection: View {
         } else if let value = report.value {
             ReportSectionView(title: "Value", systemImage: "eurosign.circle", source: report.source(for: .value)) {
                 if let low = value.estimateLow, let high = value.estimateHigh {
-                    FactRow(label: "Estimate", info: "The latest WOZ value indexed with the CBS house price index. A rough guide, not a valuation.") {
+                    FactRow(label: "Estimate", info: "The neighbourhood's average WOZ value, moved to today with the CBS house price index. Not specific to this home: a rough guide, not a valuation.") {
                         ValueRangeText(low: low, high: high)
                             .foregroundStyle(.stoepAccentText)
                     }

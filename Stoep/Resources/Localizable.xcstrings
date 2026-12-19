@@ -2191,12 +2191,12 @@
         }
       }
     },
-    "The latest WOZ value indexed with the CBS house price index. A rough guide, not a valuation." : {
+    "The neighbourhood's average WOZ value, moved to today with the CBS house price index. Not specific to this home: a rough guide, not a valuation." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De laatste WOZ-waarde, geïndexeerd met de CBS-prijsindex voor woningen. Een grove indicatie, geen taxatie."
+            "value" : "De gemiddelde WOZ-waarde van de buurt, bijgewerkt met de CBS-prijsindex voor woningen. Niet specifiek voor deze woning: een grove indicatie, geen taxatie."
           }
         }
       }
