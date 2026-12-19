@@ -21,6 +21,13 @@ Recorded on 2026-10-25 from the live, keyless services (no live calls run in tes
 - `leefbaarometer-*`: excerpts of the BZK open data, measurement 2020 (CC0): `buurt 2020.gpkg` reduced to three buurten
   (Leliegracht e.o., Felix Meritisbuurt, and Bosplan Tuikwerderrak, whose score is `NA`), and the matching rows of the buurt
   and gemeente score CSVs for 2018 and 2020.
+- `police-47018NED-*`: police open data "Geregistreerde misdrijven per wijk en buurt" (CBS StatLine API on
+  `dataderden.cbs.nl`), `TypedDataSet` rows for BU0363AC02 (2023-2025, every category) and the municipality totals
+  (`0.0.0` and road accidents `1.3.1` for GM0363), and `TableInfos` without the long texts. `cbs-86165NED-GM0363.json`: its
+  residents. Recorded 2026-12-19.
+- `duo-vestigingen{bo,vo,so}.csv`: rows of DUO's open `vestigingen*.csv` (adressen_bo, adressen_vo, adressen_so; CC BY 4.0)
+  for ten schools in Amsterdam, with the full header. `locatieserver-free-{postcode}-{number}.json`: the PDOK search for
+  each of their addresses. Recorded 2026-12-19.
 
 Written by hand from the published schema:
 

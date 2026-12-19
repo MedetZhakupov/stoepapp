@@ -17,12 +17,14 @@ extension Report {
     /// With the `pass` part present they are the sections it holds. Without it (the backend withholds it without a
     /// verified pass) `sources` says which sections have data: it lists them whether or not the pass part is sent.
     var lockedSections: Set<ReportSection> {
-        let candidates: [ReportSection] = [.value, .neighbourhood, .risks]
+        let candidates: [ReportSection] = [.value, .neighbourhood, .risks, .schools, .safety]
         if let pass {
             var sections = Set<ReportSection>()
             if pass.value != nil { sections.insert(.value) }
             if pass.neighbourhood != nil { sections.insert(.neighbourhood) }
             if pass.risks != nil { sections.insert(.risks) }
+            if pass.schools != nil { sections.insert(.schools) }
+            if pass.safety != nil { sections.insert(.safety) }
             return sections
         }
         return Set(candidates.filter { section in

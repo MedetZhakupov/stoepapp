@@ -1,0 +1,68 @@
+{
+ "response": {
+  "numFound": 217120,
+  "start": 0,
+  "maxScore": 11.729824,
+  "numFoundExact": true,
+  "docs": [
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Elandsgrachtbuurt",
+    "weergavenaam": "Konijnenstraat 7, 1016SL Amsterdam",
+    "buurtcode": "BU0363AB10",
+    "postcode": "1016SL",
+    "centroide_ll": "POINT(4.88177405 52.37113909)",
+    "adresseerbaarobject_id": "0363010001027310",
+    "huisnummer": 7,
+    "straatnaam": "Konijnenstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Elandsgrachtbuurt",
+    "weergavenaam": "Konijnenstraat 1-H, 1016SL Amsterdam",
+    "huisnummertoevoeging": "H",
+    "buurtcode": "BU0363AB10",
+    "postcode": "1016SL",
+    "centroide_ll": "POINT(4.88160997 52.37136308)",
+    "adresseerbaarobject_id": "0363010001026056",
+    "huisnummer": 1,
+    "straatnaam": "Konijnenstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Elandsgrachtbuurt",
+    "weergavenaam": "Konijnenstraat 16A, 1016SL Amsterdam",
+    "buurtcode": "BU0363AB10",
+    "huisletter": "A",
+    "postcode": "1016SL",
+    "centroide_ll": "POINT(4.88160846 52.37109104)",
+    "adresseerbaarobject_id": "0363010012116234",
+    "huisnummer": 16,
+    "straatnaam": "Konijnenstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Elandsgrachtbuurt",
+    "weergavenaam": "Konijnenstraat 16B, 1016SL Amsterdam",
+    "buurtcode": "BU0363AB10",
+    "huisletter": "B",
+    "postcode": "1016SL",
+    "centroide_ll": "POINT(4.88164256 52.37104892)",
+    "adresseerbaarobject_id": "0363010012116235",
+    "huisnummer": 16,
+    "straatnaam": "Konijnenstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Elandsgrachtbuurt",
+    "weergavenaam": "Konijnenstraat 9, 1016SL Amsterdam",
+    "buurtcode": "BU0363AB10",
+    "postcode": "1016SL",
+    "centroide_ll": "POINT(4.88189336 52.37097782)",
+    "adresseerbaarobject_id": "0363010001027311",
+    "huisnummer": 9,
+    "straatnaam": "Konijnenstraat"
+   }
+  ]
+ }
+}

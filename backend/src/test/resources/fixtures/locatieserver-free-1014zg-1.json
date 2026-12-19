@@ -1,0 +1,69 @@
+{
+ "response": {
+  "numFound": 374336,
+  "start": 0,
+  "maxScore": 9.138315,
+  "numFoundExact": true,
+  "docs": [
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Houthavens-West",
+    "weergavenaam": "Revaleiland 1, 1014ZG Amsterdam",
+    "buurtcode": "BU0363EC01",
+    "postcode": "1014ZG",
+    "centroide_ll": "POINT(4.87845386 52.39264819)",
+    "adresseerbaarobject_id": "0363010012076120",
+    "huisnummer": 1,
+    "straatnaam": "Revaleiland"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Houthavens-West",
+    "weergavenaam": "Revaleiland 3A, 1014ZG Amsterdam",
+    "buurtcode": "BU0363EC01",
+    "huisletter": "A",
+    "postcode": "1014ZG",
+    "centroide_ll": "POINT(4.87883529 52.39307778)",
+    "adresseerbaarobject_id": "0363010012133433",
+    "huisnummer": 3,
+    "straatnaam": "Revaleiland"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Houthavens-West",
+    "weergavenaam": "Revaleiland 3B, 1014ZG Amsterdam",
+    "buurtcode": "BU0363EC01",
+    "huisletter": "B",
+    "postcode": "1014ZG",
+    "centroide_ll": "POINT(4.87884881 52.39306748)",
+    "adresseerbaarobject_id": "0363010012133434",
+    "huisnummer": 3,
+    "straatnaam": "Revaleiland"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Houthavens-West",
+    "weergavenaam": "Revaleiland 3C, 1014ZG Amsterdam",
+    "buurtcode": "BU0363EC01",
+    "huisletter": "C",
+    "postcode": "1014ZG",
+    "centroide_ll": "POINT(4.87886233 52.39305848)",
+    "adresseerbaarobject_id": "0363010012133435",
+    "huisnummer": 3,
+    "straatnaam": "Revaleiland"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Houthavens-West",
+    "weergavenaam": "Revaleiland 6A, 1014ZG Amsterdam",
+    "buurtcode": "BU0363EC01",
+    "huisletter": "A",
+    "postcode": "1014ZG",
+    "centroide_ll": "POINT(4.87917385 52.39283327)",
+    "adresseerbaarobject_id": "0363010012133438",
+    "huisnummer": 6,
+    "straatnaam": "Revaleiland"
+   }
+  ]
+ }
+}

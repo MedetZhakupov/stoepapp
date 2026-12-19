@@ -58,7 +58,7 @@ tasks.named<JavaExec>("run") {
 }
 
 // The import job (see imports/ImportJob.kt). Reads backend/.env like the server.
-for (step in listOf("layers", "tilesets", "all")) {
+for (step in listOf("layers", "schools", "tilesets", "all")) {
     tasks.register<JavaExec>("import" + step.replaceFirstChar { it.uppercase() }) {
         group = "stoep"
         description = "Layer import job: $step"

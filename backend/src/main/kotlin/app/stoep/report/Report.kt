@@ -181,7 +181,10 @@ data class School(
     val name: String,
     /** `primary`, `secondary_vmbo`, `secondary_havo_vwo`, `special`. */
     val type: String,
+    /** `public`, `roman_catholic`, `protestant`, `reformed`, `islamic`, `anthroposophic`, `interconfessional`, `general_special` or `other`. */
     val denomination: String? = null,
+    /** Secondary only: the levels the school teaches, from `vmbo` (VBO/MAVO), `pro`, `havo`, `vwo`, `bridge` (brugklas). `type` is `secondary_havo_vwo` if any of `havo`/`vwo` is among them. */
+    val levels: List<String>? = null,
     val distanceM: Int,
     /** `good`, `sufficient`, `insufficient`, `very_weak`, `none`. */
     val inspection: String? = null,

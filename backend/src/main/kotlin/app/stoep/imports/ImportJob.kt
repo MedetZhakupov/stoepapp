@@ -2,6 +2,7 @@ package app.stoep.imports
 
 import app.stoep.Config
 import app.stoep.cache.connectDataSource
+import app.stoep.sources.Locatieserver
 import app.stoep.sources.upstreamClient
 import kotlinx.coroutines.runBlocking
 import org.slf4j.LoggerFactory
@@ -11,17 +12,19 @@ import kotlin.system.exitProcess
  * The layer import job, run on demand or on a schedule (`./gradlew importLayers`, `./gradlew importTilesets`).
  *
  * - `layers`: loads the Leefbaarometer buurt scores and shapes into PostGIS (needs `DATABASE_URL`).
+ * - `schools`: loads DUO's school locations into PostGIS and places them through the PDOK Locatieserver (needs `DATABASE_URL`).
  * - `tilesets`: publishes the liveability tileset from PostGIS to Mapbox (needs `MAPBOX_SECRET_TOKEN`, `MAPBOX_USERNAME`).
- * - `all`: both, in that order.
+ * - `all`: layers, schools, then tilesets.
  */
 fun main(args: Array<String>) {
     val log = LoggerFactory.getLogger("app.stoep.imports")
     val steps = when (args.firstOrNull()) {
         "layers" -> setOf("layers")
+        "schools" -> setOf("schools")
         "tilesets" -> setOf("tilesets")
-        "all" -> setOf("layers", "tilesets")
+        "all" -> setOf("layers", "schools", "tilesets")
         else -> {
-            System.err.println("Usage: import <layers|tilesets|all>")
+            System.err.println("Usage: import <layers|schools|tilesets|all>")
             exitProcess(2)
         }
     }
@@ -35,6 +38,10 @@ fun main(args: Array<String>) {
         if ("layers" in steps) {
             val loaded = LeefbaarometerImport(dataSource).run()
             log.info("Leefbaarometer: {} buurten loaded", loaded)
+        }
+        if ("schools" in steps) {
+            val loaded = runBlocking { SchoolImport(dataSource, Locatieserver(upstreamClient(requestTimeoutMillis = 30_000))).run() }
+            log.info("Schools: {} vestigingen loaded", loaded)
         }
         if ("tilesets" in steps) {
             check(config.mapboxSecretToken.startsWith("sk.")) { "MAPBOX_SECRET_TOKEN (sk.…, tilesets:write) is not set" }

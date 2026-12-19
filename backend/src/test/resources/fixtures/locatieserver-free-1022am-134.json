@@ -1,0 +1,69 @@
+{
+ "response": {
+  "numFound": 12107,
+  "start": 0,
+  "maxScore": 13.55236,
+  "numFoundExact": true,
+  "docs": [
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Vliegenbos",
+    "weergavenaam": "Meeuwenlaan 134, 1022AM Amsterdam",
+    "buurtcode": "BU0363NL02",
+    "postcode": "1022AM",
+    "centroide_ll": "POINT(4.92551532 52.39032289)",
+    "adresseerbaarobject_id": "0363010012606499",
+    "huisnummer": 134,
+    "straatnaam": "Meeuwenlaan"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Vliegenbos",
+    "weergavenaam": "Meeuwenlaan 132A, 1022AM Amsterdam",
+    "buurtcode": "BU0363NL02",
+    "huisletter": "A",
+    "postcode": "1022AM",
+    "centroide_ll": "POINT(4.92659497 52.38906137)",
+    "adresseerbaarobject_id": "0363010012576410",
+    "huisnummer": 132,
+    "straatnaam": "Meeuwenlaan"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Vliegenbos",
+    "weergavenaam": "Meeuwenlaan 136A, 1022AM Amsterdam",
+    "buurtcode": "BU0363NL02",
+    "huisletter": "A",
+    "postcode": "1022AM",
+    "centroide_ll": "POINT(4.92511947 52.39061791)",
+    "adresseerbaarobject_id": "0363010012160113",
+    "huisnummer": 136,
+    "straatnaam": "Meeuwenlaan"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Vliegenbos",
+    "weergavenaam": "Meeuwenlaan 138A, 1022AM Amsterdam",
+    "buurtcode": "BU0363NL02",
+    "huisletter": "A",
+    "postcode": "1022AM",
+    "centroide_ll": "POINT(4.92793096 52.39062279)",
+    "adresseerbaarobject_id": "0363010012076416",
+    "huisnummer": 138,
+    "straatnaam": "Meeuwenlaan"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Vliegenbos",
+    "weergavenaam": "Meeuwenlaan 138B, 1022AM Amsterdam",
+    "buurtcode": "BU0363NL02",
+    "huisletter": "B",
+    "postcode": "1022AM",
+    "centroide_ll": "POINT(4.92768229 52.39084222)",
+    "adresseerbaarobject_id": "0363010012071177",
+    "huisnummer": 138,
+    "straatnaam": "Meeuwenlaan"
+   }
+  ]
+ }
+}

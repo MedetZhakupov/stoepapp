@@ -1,0 +1,69 @@
+{
+ "response": {
+  "numFound": 19912,
+  "start": 0,
+  "maxScore": 12.60617,
+  "numFoundExact": true,
+  "docs": [
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Elandsgrachtbuurt",
+    "weergavenaam": "Elandsstraat 99, 1016RX Amsterdam",
+    "buurtcode": "BU0363AB10",
+    "postcode": "1016RX",
+    "centroide_ll": "POINT(4.8809449 52.37045248)",
+    "adresseerbaarobject_id": "0363010000590068",
+    "huisnummer": 99,
+    "straatnaam": "Elandsstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Elandsgrachtbuurt",
+    "weergavenaam": "Elandsstraat 35A, 1016RX Amsterdam",
+    "buurtcode": "BU0363AB10",
+    "huisletter": "A",
+    "postcode": "1016RX",
+    "centroide_ll": "POINT(4.88135439 52.37059803)",
+    "adresseerbaarobject_id": "0363010001018125",
+    "huisnummer": 35,
+    "straatnaam": "Elandsstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Elandsgrachtbuurt",
+    "weergavenaam": "Elandsstraat 35B, 1016RX Amsterdam",
+    "buurtcode": "BU0363AB10",
+    "huisletter": "B",
+    "postcode": "1016RX",
+    "centroide_ll": "POINT(4.88135439 52.37059803)",
+    "adresseerbaarobject_id": "0363010001018126",
+    "huisnummer": 35,
+    "straatnaam": "Elandsstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Elandsgrachtbuurt",
+    "weergavenaam": "Elandsstraat 35C, 1016RX Amsterdam",
+    "buurtcode": "BU0363AB10",
+    "huisletter": "C",
+    "postcode": "1016RX",
+    "centroide_ll": "POINT(4.88135439 52.37059803)",
+    "adresseerbaarobject_id": "0363010001018127",
+    "huisnummer": 35,
+    "straatnaam": "Elandsstraat"
+   },
+   {
+    "woonplaatsnaam": "Amsterdam",
+    "buurtnaam": "Elandsgrachtbuurt",
+    "weergavenaam": "Elandsstraat 35D, 1016RX Amsterdam",
+    "buurtcode": "BU0363AB10",
+    "huisletter": "D",
+    "postcode": "1016RX",
+    "centroide_ll": "POINT(4.88135439 52.37059803)",
+    "adresseerbaarobject_id": "0363010001018128",
+    "huisnummer": 35,
+    "straatnaam": "Elandsstraat"
+   }
+  ]
+ }
+}
