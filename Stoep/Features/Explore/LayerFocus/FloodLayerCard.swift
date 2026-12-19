@@ -43,6 +43,11 @@ struct FloodLayerCard: View {
                 .fixedSize(horizontal: false, vertical: true)
 
                 FloodScale(depth: depth)
+            } else if report?.risks == nil {
+                // No `risks` means the backend withheld `pass` (or the source failed): don't claim there are no zones.
+                Text("Not available right now")
+                    .font(.stoep(.body))
+                    .foregroundStyle(.stoepInkSecondary)
             } else {
                 Text("No zones within 1 km")
                     .font(.stoep(.body))
