@@ -133,12 +133,17 @@
       },
       {
         "section": "neighbourhood",
-        "name": "CBS, Leefbaarometer",
+        "name": "CBS Kerncijfers wijken en buurten",
         "asOf": "2025-07-01"
       },
       {
+        "section": "liveability",
+        "name": "Leefbaarometer 3.0 (BZK)",
+        "asOf": "2020-01-01"
+      },
+      {
         "section": "risks",
-        "name": "Klimaateffectatlas, RIVM",
+        "name": "Rijkswaterstaat ROR overstromingsgevaarkaarten; RIVM Atlas Leefomgeving",
         "asOf": "2026-09-01"
       },
       {
@@ -287,12 +292,17 @@
       },
       {
         "section": "neighbourhood",
-        "name": "CBS, Leefbaarometer",
+        "name": "CBS Kerncijfers wijken en buurten",
         "asOf": "2025-07-01"
       },
       {
+        "section": "liveability",
+        "name": "Leefbaarometer 3.0 (BZK)",
+        "asOf": "2020-01-01"
+      },
+      {
         "section": "risks",
-        "name": "Klimaateffectatlas, RIVM",
+        "name": "Rijkswaterstaat ROR overstromingsgevaarkaarten; RIVM Atlas Leefomgeving",
         "asOf": "2026-09-01"
       },
       {
@@ -441,12 +451,17 @@
       },
       {
         "section": "neighbourhood",
-        "name": "CBS, Leefbaarometer",
+        "name": "CBS Kerncijfers wijken en buurten",
         "asOf": "2025-07-01"
       },
       {
+        "section": "liveability",
+        "name": "Leefbaarometer 3.0 (BZK)",
+        "asOf": "2020-01-01"
+      },
+      {
         "section": "risks",
-        "name": "Klimaateffectatlas, RIVM",
+        "name": "Rijkswaterstaat ROR overstromingsgevaarkaarten; RIVM Atlas Leefomgeving",
         "asOf": "2026-09-01"
       },
       {
@@ -595,12 +610,17 @@
       },
       {
         "section": "neighbourhood",
-        "name": "CBS, Leefbaarometer",
+        "name": "CBS Kerncijfers wijken en buurten",
         "asOf": "2025-07-01"
       },
       {
+        "section": "liveability",
+        "name": "Leefbaarometer 3.0 (BZK)",
+        "asOf": "2020-01-01"
+      },
+      {
         "section": "risks",
-        "name": "Klimaateffectatlas, RIVM",
+        "name": "Rijkswaterstaat ROR overstromingsgevaarkaarten; RIVM Atlas Leefomgeving",
         "asOf": "2026-09-01"
       },
       {

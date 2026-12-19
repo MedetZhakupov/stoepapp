@@ -3,6 +3,87 @@
 Notes per build step of SPEC v2 (26 Oct 2026). Newest first. Each entry says what was decided, why, and what was
 confirmed against the live source.
 
+## Data layers · flood, noise and liveability (2026-12-18)
+
+Goal: build the data behind the Flood, Noise and Liveability layers and report sections, from open, licence-clean
+sources only. Checked live on 2026-12-18 against Keizersgracht 130C.
+
+**What is built**
+
+| Section | Source | Licence (as recorded in the data.overheid.nl catalogue) | How it is read |
+| --- | --- | --- | --- |
+| `risks.floodDepthM` | Rijkswaterstaat ROR3 flood-hazard maps, "kleine kans" (about 1 in 1,000 years) maximum water depth | Public Domain Mark 1.0 | Live WFS point query (`ldo-geoserver.lizard.net`, run by Nelen & Schuurmans) |
+| `risks.noiseDb` | RIVM Atlas Leefomgeving, Lden road traffic 2020 | Public Domain Mark 1.0 | Live WMS GetFeatureInfo, the layer the app already draws |
+| `free.liveability` | Leefbaarometer 3.0, measurement 2020 (BZK), buurt scores and shapes, municipality score | CC0 1.0 | PostGIS, loaded by `./gradlew importLayers` |
+| Liveability map layer | The same scores as a Mapbox vector tileset | CC0 1.0 | `./gradlew importTilesets` publishes `<owner>.stoep-liveability` |
+| Flood map layer | The same ROR3 flood-depth map as live WMS raster tiles | Public Domain Mark 1.0 | `MapLayerCatalog.rasterTiles`, no import |
+
+**Klimaateffectatlas: not used. Licence not clearly allowed.** The atlas FAQ says its data is CC BY 4.0 with
+attribution ("Klimaateffectatlas, 2026") and that GIS files (GeoPackage, GeoTIFF) are free on request. But the
+Esri Nederland web services that serve the flood-depth layer say separate "Esri Nederland Terms of Use" apply, and the
+FAQ gives no licence per layer ("Some datasets have another licence"). I read this from the atlas FAQ and the
+catalogue pages, not from the Esri terms themselves, and calling the services from a paid app is not clearly
+covered. So flood depth uses ROR3 instead, and heat stress is left out (below). **Decision needed from the owner:** if
+the heat map (2 m perceived temperature) is wanted, request the GeoPackage from the atlas ("Retrieving data" tab,
+CC BY 4.0) and confirm the licence of that layer in writing.
+
+**Left out, with the sections kept empty rather than guessed**
+- **`heatStress`:** no open national source found. The Klimaateffectatlas heat map is the one above. Provincial heat
+  maps (Zuid-Holland, Zeeland, Overijssel) are open but regional only, so a national lookup would mix methods. `null`,
+  no `sources` entry.
+- **`foundationRisk`:** found no open national dataset in the catalogue (the foundation-risk data sits with KCAF and
+  municipalities). `null`, no `sources` entry.
+- **Risk teasers** (`teasers.risksMediumOrHigh`) stay empty. The levels are set in the app, and two of the four risks
+  have no data, so a count would be wrong.
+
+**Deviations from "PostGIS layer import"**
+- **Flood and noise are point lookups, not imports.** The ROR3 depth map is 7.0 million cells of 5 m for one scenario,
+  and the noise map is a national 10 m raster (about 94 MB zipped). A point lookup against the publishers' own
+  services gives the same number, needs no GDAL and no multi-GB table, and matches how RCE monuments are read. The
+  cost is a dependency on two live services at report time (neither states an SLA); a failed lookup marks the
+  section unavailable and the report is not cached. Revisit with an import if either service proves unreliable.
+- **Liveability is imported into PostGIS and matched by location, not by buurt code.** The open scores use the 2020 CBS
+  buurt codes (`BU03630201`); Locatieserver returns today's codes (`BU0363AC02`), and Amsterdam was renumbered, so a
+  code join finds nothing. `ST_Contains` on the 2020 shapes finds Keizersgracht 130C in "Leliegracht e.o." (4.62
+  against Amsterdam 4.18), the same buurt name CBS gives. A buurt split or merged since 2020 gets the score of the
+  2020 area it lies in.
+
+**Numbers**
+- **Flood depth is a class midpoint.** ROR3 gives six depth classes (under 0.5 m, 0.5–1, 1–1.5, 1.5–2, 2–5, over 5),
+  not metres. The report returns 0.25, 0.75, 1.25, 1.75, 3.5 and 5.0. An address outside every cell has no flooding
+  in this scenario and gets `floodDepthM: null` (the app shows "No zones within 1 km"). Cells can overlap; the deepest
+  class counts. The scenario is a product choice: "kleine kans" stands for the major flood the app describes.
+- **Noise uses the 2020 Lden layer, not the newer 2022 one.** The app's map tiles come from a WMTS cache that only
+  has the 2020 layer; the 2022 layer reads differently at the same point (56 against 49 dB). The report reads the
+  layer the map draws so the number matches the colours. A value under 35 dB is treated as "no value" (`null`).
+- **Liveability is the 2020 measurement.** Scores run 3.36–4.69 across buurten, so the app's 1–5 scale holds. BZK
+  has published later measurements, but I found only the 2020 CSV and GeoPackage as open downloads in the
+  catalogue. Buurten with under 100 residents have no score (`NA`) and are left out: no section, no `sources` entry.
+- `sources` gets a `liveability` section (new; the app's `ReportSection` gains the case) and a `risks` entry that names
+  both flood and noise sources. Without PostgreSQL the liveability section is not offered at all.
+
+**Import job** (`app.stoep.imports`, Gradle tasks `importLayers`, `importTilesets`, `importAll`)
+- `layers` streams the open-data zip only as far as the buurt GeoPackage (the zip is 670 MB; the grid files are
+  never read), takes scores from the CSVs, and replaces the `liveability_*` tables in one transaction. Ran against the
+  real data: 11,447 buurten and 355 municipalities in about 16 s.
+- `tilesets` exports the buurten from PostGIS (simplified to 5 m, WGS84) and publishes through the Mapbox Tiling
+  Service: tileset source, recipe, publish, then polls the job. **Not run against Mapbox**: it needs a secret token
+  with `tilesets:write` and the account name (`MAPBOX_SECRET_TOKEN`, `MAPBOX_USERNAME`), which this session does not
+  have. The calls follow Mapbox's published API and are tested against hand-written responses only. Tiling Service
+  processing is billed per tileset area; check against the Mapbox plan.
+- **App:** `MapLayerCatalog` now has `vectorTilesets` (liveability, owner from `MBXTilesetOwner`) and `rasterTiles`
+  (flood). The liveability layer draws buurt polygons red to green on the same 3.5–5 scale as the sample map. Until the
+  job has run and `MAPBOX_TILESET_OWNER` is set, liveability has no overlay (only the label), as before. Flood tiles
+  are live from the same service as the number.
+- About screen licences corrected: Leefbaarometer is CC0 (was shown as CC BY 4.0), RIVM noise and the new
+  Rijkswaterstaat row are Public Domain Mark; the Klimaateffectatlas row is gone.
+- **HTTP engine changed from CIO to the JDK client.** Ktor's CIO TLS stack failed the handshake with `data.rivm.nl`
+  while curl worked, so the noise lookup failed in the running server. All sources were re-checked live afterwards.
+
+**Not verified:** the Swift changes were not compiled or run (no Xcode in this session; Revyl is not available), and
+the Mapbox publish was not run. Backend tests (71, no network) pass; the PostGIS import and lookup tests run when
+`TEST_DATABASE_URL` is set and were run against PostgreSQL 14 with PostGIS 3.2 here.
+
 ## Backend · hosting and pass gating phase 2 (2026-12-18)
 
 - **Hosting: Render**, as a Docker web service plus managed PostgreSQL with PostGIS, in Frankfurt (`backend/render.yaml`,
@@ -307,5 +388,4 @@ and iOS (`Stoep/Models/Report.swift`), following §11. Types for the new section
 | EP-Online | API v5, `Authorization` header = key. 401 without key. Fields `Energieklasse`, `Registratiedatum`. |
 | Mapbox | Tilequery on `mapbox.mapbox-streets-v8` (`transit_stop_label`, `poi_label`) for nearby places; server token. |
 
-Still to confirm in later steps: Leefbaarometer, Klimaateffectatlas licence (flood depth is
-Esri-licensed), Officiële Bekendmakingen, DSO, DUO, Inspectie, police/CBS crime, brand colours.
+Still to confirm in later steps: Officiële Bekendmakingen, DSO, DUO, Inspectie, police/CBS crime, brand colours.

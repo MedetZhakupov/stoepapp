@@ -23,10 +23,11 @@ dependencies {
     implementation("io.ktor:ktor-server-status-pages:$ktorVersion")
     implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
     implementation("io.ktor:ktor-client-core:$ktorVersion")
-    implementation("io.ktor:ktor-client-cio:$ktorVersion")
+    implementation("io.ktor:ktor-client-java:$ktorVersion")
     implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
     implementation("org.postgresql:postgresql:42.7.4")
     implementation("com.zaxxer:HikariCP:6.2.1")
+    implementation("org.xerial:sqlite-jdbc:3.46.1.3")
     implementation("ch.qos.logback:logback-classic:1.5.32")
 
     testImplementation(kotlin("test"))
@@ -54,6 +55,18 @@ application {
 tasks.named<JavaExec>("run") {
     // Reads backend/.env relative to the project directory.
     workingDir = projectDir
+}
+
+// The import job (see imports/ImportJob.kt). Reads backend/.env like the server.
+for (step in listOf("layers", "tilesets", "all")) {
+    tasks.register<JavaExec>("import" + step.replaceFirstChar { it.uppercase() }) {
+        group = "stoep"
+        description = "Layer import job: $step"
+        classpath = sourceSets.main.get().runtimeClasspath
+        mainClass = "app.stoep.imports.ImportJobKt"
+        args(step)
+        workingDir = projectDir
+    }
 }
 
 tasks.test {

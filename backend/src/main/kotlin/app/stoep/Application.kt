@@ -2,6 +2,7 @@ package app.stoep
 
 import app.stoep.cache.InMemoryReportCache
 import app.stoep.cache.PostgresReportCache
+import app.stoep.cache.connectDataSource
 import app.stoep.cache.ReportCache
 import app.stoep.pass.PassVerifier
 import app.stoep.report.CandidatesResponse
@@ -11,11 +12,16 @@ import app.stoep.sources.BagClient
 import app.stoep.sources.CbsNeighbourhoods
 import app.stoep.sources.CbsPriceIndex
 import app.stoep.sources.EpOnline
+import app.stoep.sources.LiveabilityLookup
 import app.stoep.sources.Locatieserver
 import app.stoep.sources.MapboxNearby
+import app.stoep.sources.PostgisLiveability
 import app.stoep.sources.RceMonuments
+import app.stoep.sources.RivmNoise
+import app.stoep.sources.RorFlood
 import app.stoep.sources.UpstreamException
 import app.stoep.sources.upstreamClient
+import com.zaxxer.hikari.HikariDataSource
 import io.ktor.client.HttpClient
 import io.netty.handler.codec.http.HttpServerCodec
 import io.ktor.http.HttpHeaders
@@ -54,7 +60,8 @@ private data class ErrorResponse(val error: String)
 fun main() {
     val config = Config.load()
     val log = LoggerFactory.getLogger("app.stoep")
-    val cache = reportCache(config)
+    val database = connectDatabase(config)
+    val cache = database?.let { PostgresReportCache(it, apiJson) } ?: InMemoryReportCache()
     val http = upstreamClient()
     log.info(
         "Energy labels {}, nearby places {}",
@@ -72,22 +79,22 @@ fun main() {
             httpServerCodec = { HttpServerCodec(4096, 32 * 1024, 8192) }
         },
     ) {
-        stoep(Dependencies.create(http, config, cache))
+        stoep(Dependencies.create(http, config, cache, liveability = database?.let(::PostgisLiveability)))
     }.start(wait = true)
 }
 
-/** PostgreSQL when it is reachable, otherwise an in-memory cache so local runs work without Docker. */
-private fun reportCache(config: Config): ReportCache {
+/** PostgreSQL when it is reachable; without it reports are cached in memory and liveability is not offered. */
+private fun connectDatabase(config: Config): HikariDataSource? {
     val log = LoggerFactory.getLogger("app.stoep")
     if (config.databaseUrl.isBlank()) {
-        log.warn("DATABASE_URL is empty: caching reports in memory")
-        return InMemoryReportCache()
+        log.warn("DATABASE_URL is empty: caching reports in memory, no liveability scores")
+        return null
     }
     return try {
-        PostgresReportCache.connect(config.databaseUrl, apiJson).also { log.info("Caching reports in PostgreSQL") }
+        connectDataSource(config.databaseUrl).also { log.info("Caching reports in PostgreSQL") }
     } catch (e: Exception) {
-        log.warn("PostgreSQL unavailable ({}): caching reports in memory. Start it with `docker compose up -d`.", e.message)
-        InMemoryReportCache()
+        log.warn("PostgreSQL unavailable ({}): caching reports in memory, no liveability scores. Start it with `docker compose up -d`.", e.message)
+        null
     }
 }
 
@@ -97,6 +104,7 @@ class Dependencies(val resolver: AddressResolver, val reports: ReportService, va
             http: HttpClient,
             config: Config,
             cache: ReportCache,
+            liveability: LiveabilityLookup? = null,
             passVerifier: PassVerifier? = null,
         ): Dependencies {
             val locatieserver = Locatieserver(http)
@@ -111,6 +119,9 @@ class Dependencies(val resolver: AddressResolver, val reports: ReportService, va
                     priceIndex = CbsPriceIndex(http),
                     epOnline = EpOnline(http, config.epOnlineApiKey),
                     mapbox = MapboxNearby(http, config.mapboxServerToken),
+                    flood = RorFlood(http),
+                    noise = RivmNoise(http),
+                    liveability = liveability,
                     cache = cache,
                 ),
             )

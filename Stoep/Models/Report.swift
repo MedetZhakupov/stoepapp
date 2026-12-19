@@ -20,7 +20,7 @@ nonisolated struct Report: Codable, Hashable, Identifiable, Sendable {
 }
 
 nonisolated enum ReportSection: String, CaseIterable, Sendable {
-    case building, energy, value, neighbourhood, risks, works, schools, safety, nearby, expat
+    case building, energy, value, neighbourhood, liveability, risks, works, schools, safety, nearby, expat
 }
 
 extension Report {

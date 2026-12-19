@@ -3,6 +3,8 @@ package app.stoep
 import app.stoep.cache.InMemoryReportCache
 import app.stoep.report.CandidatesResponse
 import app.stoep.report.Report
+import app.stoep.sources.LiveabilityLookup
+import app.stoep.sources.LiveabilityScore
 import app.stoep.sources.upstreamClient
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -30,9 +32,10 @@ class ApiTest {
         fixtures: Fixtures = Fixtures(),
         config: Config = Config(),
         cache: InMemoryReportCache = InMemoryReportCache(),
+        liveability: LiveabilityLookup? = null,
         block: suspend ApplicationTestBuilder.() -> Unit,
     ) = testApplication {
-        application { stoep(Dependencies.create(upstreamClient(fixtures.engine), config, cache, apple.verifier())) }
+        application { stoep(Dependencies.create(upstreamClient(fixtures.engine), config, cache, liveability, apple.verifier())) }
         block()
         assertEquals(emptyList(), fixtures.unmatched, "Requests without a fixture")
     }
@@ -121,7 +124,7 @@ class ApiTest {
             assertNull(report.free.nearby)
             assertTrue(fixtures.requests.none { it.url.host == "public.ep-online.nl" || it.url.host == "api.mapbox.com" })
 
-            assertEquals(listOf("building", "value", "neighbourhood", "expat"), report.sources.map { it.section })
+            assertEquals(listOf("building", "value", "neighbourhood", "risks", "expat"), report.sources.map { it.section })
             assertEquals("Kadaster BAG", report.sources[0].name)
             assertEquals("CBS Kerncijfers wijken en buurten", report.sources[2].name)
             assertEquals(LocalDate.parse("2026-10-15"), report.sources[2].asOf)
@@ -209,7 +212,7 @@ class ApiTest {
                 report.free.nearbySearched.orEmpty().map { it.type to it.radiusM },
             )
             assertTrue(report.free.nearbySearched.orEmpty().all { it.status == null })
-            assertEquals(listOf("building", "energy", "value", "neighbourhood", "nearby", "expat"), report.sources.map { it.section })
+            assertEquals(listOf("building", "energy", "value", "neighbourhood", "risks", "nearby", "expat"), report.sources.map { it.section })
         }
     }
 
@@ -304,6 +307,101 @@ class ApiTest {
             val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
             assertNull(report.free.nearby)
             assertEquals("unavailable", report.sources.single { it.section == "nearby" }.status)
+        }
+    }
+
+    private val amsterdamLiveability = object : LiveabilityLookup {
+        override suspend fun at(lat: Double, lon: Double) = LiveabilityScore(4.62, 4.18, LocalDate.parse("2020-01-01"))
+    }
+
+    @Test
+    fun reportHasNoiseAndNoFloodDepthForADryAddress() = api {
+        val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
+        val risks = assertNotNull(report.pass?.risks)
+        // Keizersgracht is outside every cell of the 1-in-1,000-years flood map; RIVM reads 49 dB (Lden, road traffic).
+        assertNull(risks.floodDepthM)
+        assertEquals(49, risks.noiseDb)
+        // Heat and foundation have no open source, so they stay out rather than being guessed.
+        assertNull(risks.heatStress)
+        assertNull(risks.foundationRisk)
+        val source = report.sources.single { it.section == "risks" }
+        assertNull(source.status)
+        assertEquals("Rijkswaterstaat ROR overstromingsgevaarkaarten; RIVM Atlas Leefomgeving", source.name)
+        assertNull(report.free.teasers.risksMediumOrHigh)
+    }
+
+    @Test
+    fun floodDepthComesFromTheDeepestClassAtThePoint() {
+        api(Fixtures(floodFixture = "ror3-4.9722-51.8319.json")) {
+            val risks = assertNotNull(client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report().pass?.risks)
+            assertEquals(3.5, risks.floodDepthM)
+        }
+    }
+
+    @Test
+    fun liveabilityIsOfferedWhenTheLayerIsImported() = api(liveability = amsterdamLiveability) {
+        val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
+        assertEquals(4.62, report.free.liveability?.score)
+        assertEquals(4.18, report.free.liveability?.cityAvg)
+        val source = report.sources.single { it.section == "liveability" }
+        assertEquals("Leefbaarometer 3.0 (BZK)", source.name)
+        assertEquals(LocalDate.parse("2020-01-01"), source.asOf)
+        assertEquals(listOf("building", "value", "neighbourhood", "liveability", "risks", "expat"), report.sources.map { it.section })
+    }
+
+    @Test
+    fun liveabilityIsLeftOutWithoutADatabaseAndWhenNoBuurtMatches() {
+        api {
+            val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
+            assertNull(report.free.liveability)
+            assertTrue(report.sources.none { it.section == "liveability" })
+        }
+        val none = object : LiveabilityLookup {
+            override suspend fun at(lat: Double, lon: Double): LiveabilityScore? = null
+        }
+        val cache = InMemoryReportCache()
+        api(liveability = none, cache = cache) {
+            val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
+            assertNull(report.free.liveability)
+            assertTrue(report.sources.none { it.section == "liveability" })
+            assertNotNull(cache.get(bagId), "A point outside every buurt is an answer, not a failure")
+        }
+    }
+
+    @Test
+    fun failedLiveabilityLookupIsMarkedUnavailable() {
+        val broken = object : LiveabilityLookup {
+            override suspend fun at(lat: Double, lon: Double): LiveabilityScore? = throw java.sql.SQLException("connection refused")
+        }
+        val cache = InMemoryReportCache()
+        api(liveability = broken, cache = cache) {
+            val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
+            assertNull(report.free.liveability)
+            assertEquals("unavailable", report.sources.single { it.section == "liveability" }.status)
+            assertNull(cache.get(bagId))
+        }
+    }
+
+    @Test
+    fun halfFailedRisksKeepTheOtherNumberAndAreNotCached() {
+        val cache = InMemoryReportCache()
+        api(Fixtures(failingHosts = setOf("ldo-geoserver.lizard.net")), cache = cache) {
+            val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
+            assertEquals(49, report.pass?.risks?.noiseDb)
+            assertNull(report.pass?.risks?.floodDepthM)
+            assertNull(report.sources.single { it.section == "risks" }.status)
+            assertNull(cache.get(bagId), "Flood is retried on the next request")
+        }
+    }
+
+    @Test
+    fun risksAreUnavailableWhenBothSourcesFail() {
+        val cache = InMemoryReportCache()
+        api(Fixtures(failingHosts = setOf("ldo-geoserver.lizard.net", "data.rivm.nl")), cache = cache) {
+            val report = client.get("/v1/report/$bagId") { header(PASS_HEADER, passHeader) }.report()
+            assertNull(report.pass?.risks)
+            assertEquals("unavailable", report.sources.single { it.section == "risks" }.status)
+            assertNull(cache.get(bagId))
         }
     }
 }

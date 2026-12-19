@@ -13,6 +13,8 @@ data class Config(
     val mapboxServerToken: String = "",
     /** Import job only (tileset publishing); the API server never uses it. */
     val mapboxSecretToken: String = "",
+    /** Mapbox account that owns the published tilesets (the part before the dot in `owner.tileset`). */
+    val mapboxUsername: String = "",
     val databaseUrl: String = "",
     /** The app's bundle ID; a signed transaction for any other app is ignored. */
     val bundleId: String = "com.medetzhakupov.stoep",
@@ -29,6 +31,7 @@ data class Config(
                 epOnlineApiKey = value("EP_ONLINE_API_KEY"),
                 mapboxServerToken = value("MAPBOX_SERVER_TOKEN"),
                 mapboxSecretToken = value("MAPBOX_SECRET_TOKEN"),
+                mapboxUsername = value("MAPBOX_USERNAME"),
                 databaseUrl = value("DATABASE_URL"),
                 bundleId = value("STOEP_BUNDLE_ID").ifEmpty { "com.medetzhakupov.stoep" },
                 passEnvironments = value("STOEP_PASS_ENVIRONMENTS").split(',').map { it.trim() }.filter { it.isNotEmpty() }

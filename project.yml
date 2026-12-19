@@ -49,6 +49,7 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         UIAppFonts: [Manrope-VariableFont_wght.ttf]
         MBXAccessToken: $(MAPBOX_ACCESS_TOKEN)
+        MBXTilesetOwner: $(MAPBOX_TILESET_OWNER)
         StoepAPIBaseURL: $(STOEP_API_BASE_URL)
         CFBundleURLTypes:
           - CFBundleURLName: com.medetzhakupov.stoep

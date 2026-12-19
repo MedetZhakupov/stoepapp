@@ -1,12 +1,10 @@
 package app.stoep.cache
 
 import app.stoep.report.Report
-import com.zaxxer.hikari.HikariConfig
 import com.zaxxer.hikari.HikariDataSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import java.net.URI
 import java.sql.Timestamp
 import java.time.Clock
 import java.time.Duration
@@ -75,27 +73,7 @@ class PostgresReportCache(
 
     companion object {
         /** Connects and creates the schema. Accepts `postgresql://user:pass@host:port/db` or a `jdbc:` URL. */
-        fun connect(databaseUrl: String, json: Json): PostgresReportCache {
-            val config = HikariConfig().apply {
-                if (databaseUrl.startsWith("jdbc:")) {
-                    jdbcUrl = databaseUrl
-                } else {
-                    val uri = URI(databaseUrl)
-                    val port = if (uri.port > 0) uri.port else 5432
-                    jdbcUrl = "jdbc:postgresql://${uri.host}:$port${uri.path}"
-                    uri.userInfo?.split(":", limit = 2)?.let { parts ->
-                        username = parts[0]
-                        if (parts.size > 1) password = parts[1]
-                    }
-                }
-                maximumPoolSize = 5
-                connectionTimeout = 3_000
-                initializationFailTimeout = 3_000
-            }
-            val dataSource = HikariDataSource(config)
-            val schema = PostgresReportCache::class.java.getResource("/db/schema.sql")!!.readText()
-            dataSource.connection.use { connection -> connection.createStatement().use { it.execute(schema) } }
-            return PostgresReportCache(dataSource, json)
-        }
+        fun connect(databaseUrl: String, json: Json): PostgresReportCache =
+            PostgresReportCache(connectDataSource(databaseUrl), json)
     }
 }

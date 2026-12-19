@@ -10,7 +10,9 @@ It never requests a listing page: links are parsed from the URL path alone.
 cp .env.example .env              # optional: keys switch on energy labels and nearby places
 docker compose up -d --wait       # PostgreSQL 16 + PostGIS (optional: without it reports are cached in memory)
 ./gradlew run                     # http://localhost:8080
-./gradlew test                    # recorded fixtures only, no network
+./gradlew test                    # recorded fixtures only, no network (TEST_DATABASE_URL=postgresql://… also runs the PostGIS tests)
+./gradlew importLayers            # load the Leefbaarometer buurt scores into PostGIS (needs DATABASE_URL)
+./gradlew importTilesets          # publish the liveability tileset to Mapbox (needs MAPBOX_SECRET_TOKEN, MAPBOX_USERNAME)
 ```
 
 Needs JDK 17+. Point the app at it with `STOEP_API_BASE_URL = http:/$()/localhost:8080` in `Config/Secrets.xcconfig`.
@@ -39,19 +41,25 @@ Unknown or malformed BAG IDs return 404. An upstream outage during resolve/sugge
 | pass.value (indicative range) | CBS Kerncijfers buurt average WOZ value x CBS price index of existing homes (85773NED, OData); not per home, see `docs/decisions.md` | none |
 | free.expat.vveLikely | BAG: more than one unit in the pand | none |
 | free.energy | EP-Online API v5 | `EP_ONLINE_API_KEY` |
+| free.liveability | Leefbaarometer 3.0, measurement 2020 (BZK, CC0): buurt shapes and scores, municipality score as `cityAvg`. Matched by location in PostGIS, loaded by `importLayers`. Left out without a database | `DATABASE_URL` |
+| pass.risks.noiseDb | RIVM Atlas Leefomgeving, Lden road traffic 2020: WMS GetFeatureInfo on the layer the app draws (Public Domain Mark) | none |
+| pass.risks.floodDepthM | Rijkswaterstaat ROR3 maximum water depth, 1-in-1,000-years scenario: WFS point query, class midpoint in metres (Public Domain Mark). `null` outside every flood cell | none |
 | free.nearby | Per kind: Mapbox Tilequery `transit_stop_label` (metro, tram, bus within 1 km); Mapbox Search Box category search (train station 3 km, supermarket 1 km, park 1.5 km). `free.nearbySearched` lists every kind and radius, so "none within" can be shown | `MAPBOX_SERVER_TOKEN` |
 
 The report is split into `free` and `pass` (SPEC v2 §11). Phase 2 is live: `pass` is only returned with a verified
 `X-Stoep-Pass` header (below); otherwise it is left out (`pass: null`). `sources` still lists every section, so the
 app knows where to draw a lock.
 
+A risks section is unavailable only when both flood and noise fail; if one fails the other number is returned and the
+report is not cached.
+
 A section whose key is empty is `null` without calling its API. A section whose source fails is `null`, gets a
 `sources` entry with `"status": "unavailable"`, and the report is not cached, so the next request tries again.
 `sources` lists name and `asOf` for each section present. See `docs/decisions.md`.
 
-Not built yet: per-home WOZ (`free.valueLatest`, `value.woz`: the waardeloket forbids automated retrieval), `risks` (flood depth is Esri-licensed;
-heat, foundation and noise need the PostGIS layer import), `liveability` (Leefbaarometer bulk load), `expat.erfpacht`
-(Amsterdam data API). `BAG_API_KEY` is read but unused: the keyless OGC API covers the building facts.
+Not built yet: per-home WOZ (`free.valueLatest`, `value.woz`: the waardeloket forbids automated retrieval),
+`risks.heatStress` and `risks.foundationRisk` (no open national source with a clear licence; the Klimaateffectatlas
+is not used, see `docs/decisions.md`), `expat.erfpacht` (Amsterdam data API). `BAG_API_KEY` is read but unused: the keyless OGC API covers the building facts.
 
 ## Stoep Pass (`X-Stoep-Pass`)
 
@@ -106,6 +114,7 @@ Environment variables (see `.env.example`; never commit values):
 | `MAPBOX_SERVER_TOKEN` | yes | Nearby places. Empty = section off |
 | `BAG_API_KEY` | yes | Unused |
 | `MAPBOX_SECRET_TOKEN` | yes | Import job only; do not set on the API service |
+| `MAPBOX_USERNAME` | no | Import job only: the account that owns the published tilesets |
 | `STOEP_BUNDLE_ID` | no | Default `com.medetzhakupov.stoep` |
 | `STOEP_PASS_ENVIRONMENTS` | no | Default `Production,Sandbox` |
 | `PORT` | no | Set by the host; default 8080 |
@@ -121,6 +130,7 @@ Build the image locally with `docker build -t stoep-api backend`.
 | `src/main/kotlin/app/stoep/sources` | One client per upstream source |
 | `src/main/kotlin/app/stoep/resolve` | Listing URL parser (port of `Shared/ListingURLParser.swift`) and candidate matching |
 | `src/main/kotlin/app/stoep/report` | Report model and assembly |
+| `src/main/kotlin/app/stoep/imports` | Import job: Leefbaarometer load into PostGIS, Mapbox tileset publishing |
 | `src/main/kotlin/app/stoep/pass` | `X-Stoep-Pass` verification (StoreKit 2 JWS, Apple root chain, expiry) |
 | `src/main/kotlin/app/stoep/cache` | `report` table cache (PostgreSQL) with an in-memory fallback |
 | `src/main/resources/db/schema.sql` | Schema, applied at startup |

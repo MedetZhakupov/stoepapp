@@ -4,5 +4,7 @@
 // Stoep backend. Empty = bundled sample data (see SampleStoepAPI).
 STOEP_API_BASE_URL =
 MAPBOX_ACCESS_TOKEN =
+// Mapbox account that owns the tilesets the backend import job publishes. Empty = no liveability map overlay.
+MAPBOX_TILESET_OWNER =
 
 #include? "Secrets.xcconfig"

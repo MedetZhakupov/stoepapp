@@ -14,6 +14,14 @@ Recorded on 2026-10-25 from the live, keyless services (no live calls run in tes
 - `cbs-85773NED-*`: CBS OData v3 price index of existing owner-occupied homes (2020=100), months from 2022-01, and
   `TableInfos` (recorded 2026-12-18).
 
+- `ror3-{lon}-{lat}.json`: Rijkswaterstaat ROR3 WFS `t1000_maximale_waterdiepte` point query (Keizersgracht 130C, dry; a
+  Gorinchem polder point, class 5). `rivm-noise-{lat}-{lon}.json`: RIVM WMS GetFeatureInfo on
+  `rivm_20220601_Geluid_lden_wegverkeer_2020` (Keizersgracht 130C 49 dB, 37 dB, and 0 over the IJsselmeer). All recorded
+  2026-12-18; the `timeStamp` field is removed.
+- `leefbaarometer-*`: excerpts of the BZK open data, measurement 2020 (CC0): `buurt 2020.gpkg` reduced to three buurten
+  (Leliegracht e.o., Felix Meritisbuurt, and Bosplan Tuikwerderrak, whose score is `NA`), and the matching rows of the buurt
+  and gemeente score CSVs for 2018 and 2020.
+
 Written by hand from the published schema:
 
 - `ep-online-*`: EP-Online API v5 `PandEnergielabel/AdresseerbaarObject` (schema `PandEnergielabelV5`).

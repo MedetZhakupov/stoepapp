@@ -41,7 +41,7 @@ struct LiveabilityLayerCard: View {
                 .foregroundStyle(.stoepInk)
                 .fixedSize(horizontal: false, vertical: true)
 
-            if let source = report?.source(for: .neighbourhood) {
+            if let source = report?.source(for: .liveability) {
                 SourceFootnote(source: source)
             }
         }
