@@ -62,7 +62,7 @@ A section whose key is empty is `null` without calling its API. A section whose 
 
 Not built yet: `schools[].inspection` (the Inspectie's open verdicts entries in the data.overheid.nl catalogue list no files and were last changed in 2020–2022), `internationalSchools` (no open dataset; see `docs/decisions.md`), `works`, per-home WOZ (`free.valueLatest`, `value.woz`: the waardeloket forbids automated retrieval),
 `risks.heatStress` and `risks.foundationRisk` (no open national source with a clear licence; the Klimaateffectatlas
-is not used, see `docs/decisions.md`), `expat.erfpacht` (Amsterdam data API). `BAG_API_KEY` is read but unused: the keyless OGC API covers the building facts.
+is not used, see `docs/decisions.md`), `expat.erfpacht` (the Amsterdam data API has no erfpacht dataset with a stated licence; `brk2` has none, so it is left off, see `docs/decisions.md`). `BAG_API_KEY` is read but unused: the keyless OGC API covers the building facts.
 
 ## Stoep Pass (`X-Stoep-Pass`)
 

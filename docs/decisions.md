@@ -87,6 +87,38 @@ PostGIS tests (import, distance lookup) run with `TEST_DATABASE_URL`.
   available); the Swift tests and the screenshots are for the pull request reviewer to run.
 - `importSchools` needs a scheduled run (DUO updates monthly); nothing schedules it yet, same as `importLayers`.
 
+## Erfpacht (leasehold) · not built, licence not clearly allowed (2026-12-19)
+
+Goal: fill `free.expat.erfpacht` for Amsterdam addresses from the Amsterdam data API, after checking the licence. The
+check failed, so nothing is shipped: `expat.erfpacht` stays `null` for every city and has no `sources` entry.
+
+**What I checked** (live, 2026-12-19, `https://api.data.amsterdam.nl/v1/`, the dataset catalogue of 122 datasets)
+- There is **no dedicated erfpacht dataset**. No dataset id, name or description in the catalogue mentions
+  erfpacht except `brk2` (Basisregistratie Kadaster 2, copied into the Amsterdam API), which holds "beperkte rechten
+  (zoals recht van erfpacht, opstal en vruchtgebruik)" and `erfpachtcanons` per cadastral object.
+- **`brk2` has no licence.** The catalogue gives `terms_of_use.license: null`, the OpenAPI document gives
+  `license.name: ""`, and its documentation page shows "Licentie: -". "Openbaar" appears there only as the
+  authentication level (no key needed), which says who may call the API, not what a commercial app may do with the
+  data. Compare `amsterdamCanon` and `huishoudelijkafval`, which do state a licence.
+- The data is Kadaster's. The Kadaster sells per-parcel right and canon information; the BRK is also linked to owners
+  (natural persons). Bulk or per-address reuse in a paid app would need the Kadaster's terms, which I did not find
+  for this copy.
+- Even with a licence, `brk2` would only give a cadastral right of erfpacht on the parcel. It does not say whether the
+  canon is bought off ("afgekocht"), the tariff, or the end date. The app's yes/no would mix those cases, and a
+  wrong "No" for an apartment right (appartementsrecht, with the erfpacht on the whole complex) is likely.
+
+**Decision:** do not call the API, do not store anything from it. The contract field and the app row stay; the app
+already hides the row when `erfpacht` is `null`, so no wrong "No" is shown for any city, Amsterdam included.
+- The About screen listed "Gemeente Amsterdam · Erfpacht areas · CC BY 4.0" since the scaffold. I could not find
+  that licence on any Amsterdam erfpacht dataset, and no data from it is used, so the line is removed.
+- The sample reports (`SampleReports.json`) keep their `erfpacht` values; they are bundled demo data, not source data.
+
+**Decision needed from the owner:** to ship this, get written confirmation from Gemeente Amsterdam (datapunt@amsterdam.nl)
+or the Kadaster that the `brk2` rights and canon data may be used in a paid app, and decide what to show for
+apartment rights. Then the plan is: query by BAG verblijfsobject to cadastral object, return `true` for Amsterdam
+addresses with an erfpacht right, `false` only when the parcel is known and has none, and `null` ("no data") for every
+other municipality (Locatieserver `gemeentecode` is not `0363`), tests on recorded fixtures.
+
 ## Data layers · flood, noise and liveability (2026-12-18)
 
 Goal: build the data behind the Flood, Noise and Liveability layers and report sections, from open, licence-clean

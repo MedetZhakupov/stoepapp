@@ -148,7 +148,9 @@ struct OnTheMapSection: View {
     }
 
     private var floodFact: Text {
-        guard let depth = report.risks?.floodDepthM else { return Text("No zones within 1 km") }
+        // Without `risks` (the backend withholds `pass` without a verified pass) nothing is known, not "no zones".
+        guard let risks = report.risks else { return Text(verbatim: "–") }
+        guard let depth = risks.floodDepthM else { return Text("No zones within 1 km") }
         return Text(depth.formattedDepth) + Text(verbatim: " · ") + Text(RiskLevel(floodDepthM: depth).title)
     }
 }
